@@ -1040,7 +1040,11 @@ export const MCP_RESOURCES = [
 ];
 
 export function buildMcpServerCard() {
-  const endpoint = `${SITE_URL}/api/mcp`;
+  // On static hosting /api/mcp is not served; point MCP_ENDPOINT_URL at the
+  // running Node server (e.g. a Cloud Run URL) when building for that host.
+  const endpoint = (
+    process.env.MCP_ENDPOINT_URL || `${SITE_URL}/api/mcp`
+  ).replace(/\/+$/, "");
   return {
     $schema: "https://modelcontextprotocol.io/schemas/server-card/v1.json",
     version: "1.0",

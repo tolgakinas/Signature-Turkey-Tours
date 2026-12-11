@@ -3,6 +3,7 @@ import { EXPERIENCES_DATA } from '../data/experiencesData';
 import type { TourPackage } from '../types';
 
 let registered = false;
+let listenersAttached = false;
 
 /**
  * Registers WebMCP tools with navigator.modelContext on page load so in-browser
@@ -15,17 +16,33 @@ export function registerWebMcpTools(getTours?: () => TourPackage[]): void {
 
   const modelContext = navigator.modelContext;
   if (!modelContext || typeof modelContext.registerTool !== 'function') {
+    if (!listenersAttached && typeof window !== 'undefined') {
+      listenersAttached = true;
+      const retry = () => registerWebMcpTools(getTours);
+      window.addEventListener('DOMContentLoaded', retry, { once: true });
+      window.addEventListener('load', retry, { once: true });
+    }
     return;
   }
 
   registered = true;
+
+  const safeRegister = (
+    tool: Parameters<NonNullable<typeof navigator.modelContext>['registerTool']>[0]
+  ) => {
+    try {
+      modelContext.registerTool(tool);
+    } catch {
+      // Ignore duplicate or unsupported registration errors
+    }
+  };
 
   const resolveTours = (): TourPackage[] => {
     const dynamic = getTours?.();
     return dynamic && dynamic.length > 0 ? dynamic : TOURS_DATA;
   };
 
-  modelContext.registerTool({
+  safeRegister({
     name: 'search_turkey_tours',
     description:
       'Search Signature Turkey Tours 100% private itineraries by destination, maximum duration in days, or accommodation tier.',
@@ -94,7 +111,7 @@ export function registerWebMcpTools(getTours?: () => TourPackage[]): void {
     },
   });
 
-  modelContext.registerTool({
+  safeRegister({
     name: 'get_tour_details',
     description:
       'Get the full day-by-day itinerary, highlights, inclusions, and tier pricing for a specific private Turkey tour.',
@@ -148,7 +165,7 @@ export function registerWebMcpTools(getTours?: () => TourPackage[]): void {
     },
   });
 
-  modelContext.registerTool({
+  safeRegister({
     name: 'calculate_private_trip_estimate',
     description:
       'Calculate estimated USD pricing for a custom private Turkey itinerary based on duration, travelers, hotel tier, and optional VIP add-ons.',
@@ -216,7 +233,7 @@ export function registerWebMcpTools(getTours?: () => TourPackage[]): void {
     },
   });
 
-  modelContext.registerTool({
+  safeRegister({
     name: 'submit_booking_inquiry',
     description:
       'Submit a private Turkey tour booking inquiry to Signature Turkey Tours specialists for a tailored quotation within 2 hours.',

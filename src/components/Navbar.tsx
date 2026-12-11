@@ -50,13 +50,22 @@ export const Navbar: React.FC<NavbarProps> = ({
   const { user, signInWithGoogle, logout } = useAuth();
 
   useEffect(() => {
-    // Check initial theme
-    if (localStorage.theme === 'light' || (!('theme' in localStorage) && !window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    // Check initial theme safely (sandboxed/headless browsers may restrict localStorage)
+    try {
+      const savedTheme = window.localStorage.getItem('theme');
+      const prefersDark =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
+        setIsDarkMode(false);
+        document.documentElement.classList.remove('dark');
+      } else {
+        setIsDarkMode(true);
+        document.documentElement.classList.add('dark');
+      }
+    } catch {
       setIsDarkMode(false);
       document.documentElement.classList.remove('dark');
-    } else {
-      setIsDarkMode(true);
-      document.documentElement.classList.add('dark');
     }
 
     const handleScroll = () => {
@@ -73,11 +82,19 @@ export const Navbar: React.FC<NavbarProps> = ({
   const toggleTheme = () => {
     if (isDarkMode) {
       document.documentElement.classList.remove('dark');
-      localStorage.theme = 'light';
+      try {
+        window.localStorage.setItem('theme', 'light');
+      } catch {
+        // Ignore storage errors
+      }
       setIsDarkMode(false);
     } else {
       document.documentElement.classList.add('dark');
-      localStorage.theme = 'dark';
+      try {
+        window.localStorage.setItem('theme', 'dark');
+      } catch {
+        // Ignore storage errors
+      }
       setIsDarkMode(true);
     }
   };

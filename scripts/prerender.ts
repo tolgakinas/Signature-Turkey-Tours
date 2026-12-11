@@ -100,24 +100,33 @@ AddCharset utf-8 .md .txt .json .xml .html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Always serve static agent-discovery files directly
+  RewriteRule ^(\\.well-known/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|assets/) - [L]
+
   # Serve Markdown when an agent asks for it (Accept: text/markdown or ?format=markdown)
   RewriteCond %{QUERY_STRING} (^|&)format=markdown(&|$) [OR]
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
   RewriteCond %{REQUEST_FILENAME}/index.md -f
   RewriteRule ^(.*?)/?$ $1/index.md [L]
 
-  # Pre-rendered pages: /about -> /about/index.html (no trailing-slash redirect)
+  # Pre-rendered pages: /tours -> /tours/index.html (no trailing-slash redirect)
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(.*?)/?$ $1/index.html [L]
+
+  # SPA fallback for dynamic client routes
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ /index.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>
   <FilesMatch "\\.(html|md)$">
-    Header always set Link "${linkHeader.replace(/"/g, '\\"')}"
+    Header always set Link '${linkHeader}'
     Header always merge Vary "Accept"
   </FilesMatch>
   <FilesMatch "server-card\\.json$">
+    Header always set Content-Type "application/json; charset=utf-8"
     Header always set Access-Control-Allow-Origin "*"
   </FilesMatch>
 </IfModule>

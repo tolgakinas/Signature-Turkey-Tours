@@ -1349,7 +1349,11 @@ Keep answers concise (2-4 paragraphs), warm, elegant, accurate, and helpful. Inc
         );
         template = await vite.transformIndexHtml(req.originalUrl, rawTemplate);
       } else {
-        template = fs.readFileSync(path.join(distPath, "index.html"), "utf-8");
+        const shellPath = path.join(distPath, "app-shell.html");
+        template = fs.readFileSync(
+          fs.existsSync(shellPath) ? shellPath : path.join(distPath, "index.html"),
+          "utf-8"
+        );
       }
 
       const renderedHtml = injectPageIntoHtml(template, page);

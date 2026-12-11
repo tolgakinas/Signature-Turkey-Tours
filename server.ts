@@ -1,4 +1,5 @@
 import express from "express";
+import fs from "fs";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
@@ -14,6 +15,17 @@ import {
   buildLookbookEmail,
   buildTestEmail,
 } from "./server/email";
+import {
+  buildRobotsTxt,
+  buildSitemapXml,
+  buildLlmsTxt,
+  buildMcpServerCard,
+  buildLinkHeader,
+  wantsMarkdown,
+  buildPageData,
+  injectPageIntoHtml,
+  handleMcpJsonRpc,
+} from "./server/agentReady";
 
 dotenv.config();
 
@@ -221,7 +233,104 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  app.use(express.json());
+  app.use(express.json({ limit: "1mb" }));
+  app.use(express.urlencoded({ extended: true, limit: "1mb" }));
+
+  // ================= AGENT-READY DISCOVERY & PROTOCOL ROUTES =================
+
+  // 1, 2, 4: robots.txt with Content-Signal & Sitemap pointer
+  app.get("/robots.txt", (_req, res) => {
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    res.send(buildRobotsTxt());
+  });
+
+  // 3: XML Sitemap
+  app.get("/sitemap.xml", (_req, res) => {
+    res.setHeader("Content-Type", "application/xml; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    res.send(buildSitemapXml(mockTours));
+  });
+
+  // 15: llms.txt
+  app.get("/llms.txt", (_req, res) => {
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    res.send(buildLlmsTxt(mockTours, mockExperiences));
+  });
+
+  // 19: SEP-1649 MCP Server Card
+  app.get("/.well-known/mcp/server-card.json", (_req, res) => {
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    res.json(buildMcpServerCard());
+  });
+
+  // MCP Streamable HTTP JSON-RPC 2.0 endpoint
+  app.options("/api/mcp", (_req, res) => {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, Mcp-Session-Id");
+    res.status(204).end();
+  });
+
+  app.get("/api/mcp", (_req, res) => {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.json(buildMcpServerCard());
+  });
+
+  app.post("/api/mcp", async (req, res) => {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    try {
+      const response = await handleMcpJsonRpc(req.body, {
+        tours: mockTours,
+        experiences: mockExperiences,
+        createInquiry: async (payload) => {
+          const travelers = Number(payload.travelersCount) || 2;
+          const tier = String(payload.accommodationTier || "comfort");
+          const budget = tier === "luxury" ? 6800 : tier === "comfort" ? 4500 : 3200;
+          const inquiry = {
+            id: "STT-" + Math.floor(1000 + Math.random() * 9000),
+            fullName: String(payload.fullName || "Valued Guest"),
+            email: String(payload.email || ""),
+            phoneOrWhatsApp: String(payload.phoneOrWhatsApp || ""),
+            country: "International",
+            tourName: String(payload.tourName || "Custom Bespoke Itinerary"),
+            tourId: "custom-itinerary",
+            travelDate: String(payload.travelDate || "Flexible"),
+            durationDays: 10,
+            travelersCount: travelers,
+            adultsCount: travelers,
+            childrenCount: 0,
+            accommodationTier: tier,
+            balloonAddon: false,
+            bosphorusYachtAddon: false,
+            destinationsInterested: ["Istanbul", "Cappadocia"],
+            specialRequests: String(payload.specialRequests || ""),
+            estimatedBudgetPerPerson: budget,
+            status: "new",
+            assignedAgent: "Aylin Demir",
+            depositPaidUSD: 0,
+            totalQuoteUSD: budget * travelers,
+            paymentStatus: "unpaid",
+            notes: "Submitted via MCP agent endpoint",
+            createdAt: new Date().toISOString(),
+          };
+          mockInquiries.unshift(inquiry);
+          return { id: inquiry.id };
+        },
+      });
+      res.json(response);
+    } catch (err: any) {
+      res.status(400).json({
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32700, message: err?.message || "Invalid request" },
+      });
+    }
+  });
 
   // API Routes
   app.get("/api/health", (_req, res) => {
@@ -1200,20 +1309,59 @@ Keep answers concise (2-4 paragraphs), warm, elegant, accurate, and helpful. Inc
     }
   });
 
-  // Vite middleware for development
+  // Vite middleware for development & static assets for production
+  let vite: Awaited<ReturnType<typeof createViteServer>> | null = null;
+  const distPath = path.join(process.cwd(), "dist");
+
   if (process.env.NODE_ENV !== "production") {
-    const vite = await createViteServer({
+    vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: "spa",
+      appType: "custom",
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
-    app.get("*", (_req, res) => {
-      res.sendFile(path.join(distPath, "index.html"));
-    });
+    app.use(express.static(distPath, { index: false }));
   }
+
+  // Server-Rendered HTML + Markdown Content Negotiation + RFC 8288 Link Headers
+  app.get("*", async (req, res, next) => {
+    if (req.path.startsWith("/api/")) {
+      return next();
+    }
+
+    try {
+      const page = buildPageData(req.path, mockTours, mockExperiences);
+      res.setHeader("Link", buildLinkHeader(req.path));
+      res.setHeader("Vary", "Accept");
+
+      // 16: Serve clean Markdown when agent sends Accept: text/markdown (or ?format=markdown)
+      if (wantsMarkdown(req)) {
+        res.status(200).setHeader("Content-Type", "text/markdown; charset=utf-8");
+        return res.send(page.markdown);
+      }
+
+      // 5, 6, 7, 8, 9-14: Server-rendered HTML with canonical, JSON-LD, single <h1>, and semantic content
+      let template: string;
+      if (vite) {
+        const rawTemplate = fs.readFileSync(
+          path.join(process.cwd(), "index.html"),
+          "utf-8"
+        );
+        template = await vite.transformIndexHtml(req.originalUrl, rawTemplate);
+      } else {
+        template = fs.readFileSync(path.join(distPath, "index.html"), "utf-8");
+      }
+
+      const renderedHtml = injectPageIntoHtml(template, page);
+      res.status(200).setHeader("Content-Type", "text/html; charset=utf-8");
+      return res.send(renderedHtml);
+    } catch (err) {
+      if (vite && err instanceof Error) {
+        vite.ssrFixStacktrace(err);
+      }
+      return next(err);
+    }
+  });
 
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`Signature Turkey Tours Server running on http://0.0.0.0:${PORT}`);

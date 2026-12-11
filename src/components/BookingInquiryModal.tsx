@@ -171,7 +171,12 @@ export const BookingInquiryModal: React.FC<BookingInquiryModalProps> = ({
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form
+              onSubmit={handleSubmit}
+              toolname="request_private_tour_quote"
+              tooldescription="Submit a private Turkey tour booking inquiry with traveler details, dates, and hotel tier preference"
+              className="space-y-4"
+            >
               {errorMsg && (
                 <div className="p-3 rounded-xl bg-rose-950/60 text-rose-200 text-xs border border-rose-800">
                   {errorMsg}

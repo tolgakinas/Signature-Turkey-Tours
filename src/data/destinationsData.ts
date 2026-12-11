@@ -1,4 +1,6 @@
 import { Destination } from '../types';
+// @ts-ignore
+import pamukkaleImage from '../assets/images/regenerated_image_1787586262798.png';
 
 export const DESTINATIONS_DATA: Destination[] = [
   {
@@ -59,9 +61,9 @@ export const DESTINATIONS_DATA: Destination[] = [
     turkishName: 'Pamukkale & Hierapolis',
     tagline: 'The Cotton Castle Travertine Pools & Ancient Thermal Roman Baths',
     description: 'Cascading white calcium-carbonate terraces filled with mineral-rich thermal waters, crowned by the ancient Greco-Roman spa city of Hierapolis with its immense necropolis and Cleopatra’s sunken-column antique pool.',
-    image: 'https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1000&q=80',
+    image: pamukkaleImage,
     gallery: [
-      'https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1000&q=80',
+      pamukkaleImage,
     ],
     topSights: ['White Travertine Terraces', 'Cleopatra’s Antique Thermal Pool', 'Hierapolis Grand Roman Amphitheater', 'Ancient Necropolis', 'Plutonium (Gate to the Underworld)'],
     bestMonths: 'March to November',

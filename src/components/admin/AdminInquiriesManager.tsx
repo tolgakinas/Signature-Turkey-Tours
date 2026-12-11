@@ -27,6 +27,8 @@ import {
   Plane,
   HeartHandshake
 } from 'lucide-react';
+import { doc, updateDoc, deleteDoc, setDoc } from 'firebase/firestore';
+import { db } from '../../lib/firebase';
 import { AdminInquiryLead, InquiryStatus, PaymentStatus, AccommodationTierType } from '../../types';
 
 interface AdminInquiriesManagerProps {
@@ -110,21 +112,12 @@ export const AdminInquiriesManager: React.FC<AdminInquiriesManagerProps> = ({
   const handleUpdateLeadStatus = async (leadId: string, updates: Partial<AdminInquiryLead>) => {
     try {
       setIsSaving(true);
-      const res = await fetch(`/api/admin/inquiries/${leadId}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(updates),
-      });
-      const data = await res.json();
-      if (data.success) {
-        onShowToast(`Lead #${leadId} updated successfully.`);
-        if (currentLead && currentLead.id === leadId) {
-          setCurrentLead(data.lead);
-        }
-        onRefresh();
-      } else {
-        onShowToast(`Update failed: ${data.error}`);
+      await updateDoc(doc(db, 'inquiries', leadId), updates);
+      onShowToast(`Lead #${leadId} updated successfully.`);
+      if (currentLead && currentLead.id === leadId) {
+        setCurrentLead({ ...currentLead, ...updates } as AdminInquiryLead);
       }
+      onRefresh();
     } catch (err) {
       onShowToast('Failed to update lead');
     } finally {
@@ -136,16 +129,13 @@ export const AdminInquiriesManager: React.FC<AdminInquiriesManagerProps> = ({
   const handleDeleteLead = async (leadId: string) => {
     if (!window.confirm(`Are you sure you want to permanently delete lead #${leadId}?`)) return;
     try {
-      const res = await fetch(`/api/admin/inquiries/${leadId}`, { method: 'DELETE' });
-      const data = await res.json();
-      if (data.success) {
-        onShowToast(`Lead #${leadId} deleted.`);
-        if (currentLead && currentLead.id === leadId) {
-          setCurrentLead(null);
-          onClearSelectedLead();
-        }
-        onRefresh();
+      await deleteDoc(doc(db, 'inquiries', leadId));
+      onShowToast(`Lead #${leadId} deleted.`);
+      if (currentLead && currentLead.id === leadId) {
+        setCurrentLead(null);
+        onClearSelectedLead();
       }
+      onRefresh();
     } catch (err) {
       onShowToast('Failed to delete lead');
     }
@@ -155,40 +145,49 @@ export const AdminInquiriesManager: React.FC<AdminInquiriesManagerProps> = ({
   const handleCreateLead = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch('/api/admin/inquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(newLeadForm),
-      });
-      const data = await res.json();
-      if (data.success) {
-        onShowToast(`New VIP booking lead #${data.lead.id} created!`);
-        onCloseNewLeadModal();
-        onRefresh();
-        setCurrentLead(data.lead);
-      }
+      const id = 'VIP-' + Math.floor(Math.random() * 10000);
+      const lead = { ...newLeadForm, id, createdAt: new Date().toISOString() };
+      await setDoc(doc(db, 'inquiries', id), lead);
+      onShowToast(`New VIP booking lead #${id} created!`);
+      onCloseNewLeadModal();
+      onRefresh();
+      setCurrentLead(lead as unknown as AdminInquiryLead);
     } catch (err) {
       onShowToast('Failed to create booking lead');
     }
   };
 
-  // Dispatch quote simulation
+  // Dispatch quote via Resend Email or WhatsApp
   const handleDispatchQuote = async (channel: 'WhatsApp' | 'Email') => {
     if (!currentLead) return;
     try {
-      const res = await fetch('/api/admin/dispatch-quote', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          inquiryId: currentLead.id,
-          channel,
-        }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        onShowToast(data.message);
-        handleUpdateLeadStatus(currentLead.id, { status: 'quoted' });
+      if (channel === 'Email') {
+        onShowToast(`Sending formal quotation to ${currentLead.email} via Resend...`);
+        const res = await fetch('/api/admin/dispatch-quote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            inquiryId: currentLead.id,
+            channel: 'Email',
+            leadData: currentLead,
+            customMessage: `Dear ${currentLead.fullName}, your custom tailored quotation for ${currentLead.tourName} has been prepared.`,
+          }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          onShowToast(`Quote proposal successfully emailed to ${currentLead.email}!`);
+        } else {
+          onShowToast(data.error || 'Failed to deliver quote email');
+        }
+      } else {
+        const text = encodeURIComponent(
+          `Hello ${currentLead.fullName}, Signature Turkey Tours has prepared your bespoke itinerary quotation for ${currentLead.tourName}. Reference: #${currentLead.id}. May we review the details together?`
+        );
+        const cleanPhone = (currentLead.phoneOrWhatsApp || '').replace(/[^0-9]/g, '');
+        window.open(`https://wa.me/${cleanPhone}?text=${text}`, '_blank');
+        onShowToast(`WhatsApp concierge link opened for #${currentLead.id}!`);
       }
+      handleUpdateLeadStatus(currentLead.id, { status: 'quoted' });
     } catch (err) {
       onShowToast('Failed to dispatch quote');
     }

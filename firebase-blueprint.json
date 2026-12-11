@@ -1,0 +1,27 @@
+{
+  "collections": [
+    {
+      "name": "users",
+      "description": "Traveler user profiles",
+      "fields": [
+        { "name": "name", "type": "string" },
+        { "name": "email", "type": "string" },
+        { "name": "photoURL", "type": "string" },
+        { "name": "role", "type": "string" },
+        { "name": "createdAt", "type": "timestamp" }
+      ]
+    },
+    {
+      "name": "bookings",
+      "description": "Tour bookings made by travelers",
+      "fields": [
+        { "name": "userId", "type": "string" },
+        { "name": "tourName", "type": "string" },
+        { "name": "date", "type": "string" },
+        { "name": "status", "type": "string" },
+        { "name": "travelers", "type": "number" },
+        { "name": "createdAt", "type": "timestamp" }
+      ]
+    }
+  ]
+}

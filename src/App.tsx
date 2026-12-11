@@ -50,12 +50,26 @@ import { BookingInquiryModal } from './components/BookingInquiryModal';
 import { AIConciergeModal } from './components/AIConciergeModal';
 import { Footer } from './components/Footer';
 import { AdminLayout } from './components/admin/AdminLayout';
+import { TravelerDashboard } from './components/TravelerDashboard';
+import { InfoPageView, InfoPageType } from './components/InfoPages';
+
+function getInfoPageFromPath(pathname: string): InfoPageType | null {
+  const clean = pathname.replace(/\/+$/, '').toLowerCase();
+  if (clean === '/about') return 'about';
+  if (clean === '/contact') return 'contact';
+  if (clean === '/terms') return 'terms';
+  if (clean === '/privacy') return 'privacy';
+  return null;
+}
 
 export function App() {
   // View Router State: 'public' | 'admin'
   const [currentView, setCurrentView] = useState<'public' | 'admin'>(() => {
     return window.location.hash === '#admin' ? 'admin' : 'public';
   });
+  const [activeInfoPage, setActiveInfoPage] = useState<InfoPageType | null>(() =>
+    getInfoPageFromPath(window.location.pathname)
+  );
 
   // Dynamic Tours & Experiences State (Synced with Admin + Server API)
   const [tours, setTours] = useState<TourPackage[]>(() => getInitialTours());
@@ -72,6 +86,7 @@ export function App() {
   const [activeTourDetail, setActiveTourDetail] = useState<TourPackage | null>(null);
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
   const [conciergeModalOpen, setConciergeModalOpen] = useState(false);
+  const [dashboardOpen, setDashboardOpen] = useState(false);
 
   // Inquiry pre-fill data
   const [inquiryTourTitle, setInquiryTourTitle] = useState<string | undefined>(undefined);
@@ -90,6 +105,35 @@ export function App() {
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, [currentView]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setActiveInfoPage(getInfoPageFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigateToInfoPage = (page: InfoPageType | null) => {
+    const nextPath = page ? `/${page}` : '/';
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+    setActiveInfoPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Deep-link /tours/:id to open the corresponding tour detail modal
+  useEffect(() => {
+    const match = window.location.pathname.match(/^\/tours\/([^/]+)\/?$/);
+    if (match) {
+      const slug = decodeURIComponent(match[1]);
+      const found = tours.find((t) => t.id === slug);
+      if (found) {
+        setActiveTourDetail(found);
+      }
+    }
+  }, [tours]);
 
   // Initial fetch from backend API
   useEffect(() => {
@@ -204,12 +248,22 @@ export function App() {
   return (
     <div className="min-h-screen bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 font-sans selection:bg-amber-500 selection:text-stone-950 flex flex-col">
       {/* Top Luxury Navigation */}
+      <TravelerDashboard 
+        isOpen={dashboardOpen} 
+        onClose={() => setDashboardOpen(false)} 
+        onOpenConcierge={() => setConciergeModalOpen(true)}
+      />
       <Navbar
         activeCurrency={activeCurrency}
+        onOpenDashboard={() => setDashboardOpen(true)}
         onSelectCurrency={setActiveCurrency}
         onOpenCustomPlanner={() => {
           const el = document.getElementById('custom-planner');
-          el?.scrollIntoView({ behavior: 'smooth' });
+          if (el) {
+            const yOffset = -70;
+            const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
         }}
         onOpenInquiryModal={(tourTitle) => {
           setInquiryTourTitle(tourTitle);
@@ -220,7 +274,14 @@ export function App() {
         activeSection="home"
       />
 
-      {/* Main Hero with Cinematic Imagery & Search */}
+      {/* Main Hero with Cinematic Imagery & Search (or About/Contact/Legal Page) */}
+      {activeInfoPage ? (
+        <InfoPageView
+          page={activeInfoPage}
+          onNavigateHome={() => navigateToInfoPage(null)}
+          onNavigatePage={(p) => navigateToInfoPage(p)}
+        />
+      ) : (
       <main className="flex-1">
         <HeroSection
           activeCurrency={activeCurrency}
@@ -426,16 +487,25 @@ export function App() {
         {/* TRAVEL GUIDE, PACKING & FAQS */}
         <TravelGuideFaq />
       </main>
+      )}
 
       {/* LUXURY FOOTER */}
       <Footer
         onOpenCustomPlanner={() => {
+          if (activeInfoPage) {
+            navigateToInfoPage(null);
+            setTimeout(() => {
+              document.getElementById('custom-planner')?.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+            return;
+          }
           const el = document.getElementById('custom-planner');
           el?.scrollIntoView({ behavior: 'smooth' });
         }}
         onOpenInquiryModal={() => setInquiryModalOpen(true)}
         onOpenConcierge={() => setConciergeModalOpen(true)}
         onOpenAdmin={handleSwitchToAdmin}
+        onNavigatePage={(page) => navigateToInfoPage(page)}
       />
 
       {/* MODAL 1: Day-by-Day Tour Detail Modal */}

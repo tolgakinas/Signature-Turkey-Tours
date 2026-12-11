@@ -279,17 +279,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span>Interactive Private Tour Finder</span>
           </div>
 
-          <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+          <form
+            onSubmit={handleSearchSubmit}
+            toolname="filter_turkey_tours"
+            tooldescription="Filter Signature Turkey Tours private itineraries by Turkish destination and trip duration"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center"
+          >
             {/* Destination Selector */}
             <div className="flex flex-col gap-1.5 text-left">
-              <label className="text-xs font-semibold text-stone-500 dark:text-stone-400 flex items-center gap-1.5">
+              <label htmlFor="hero-dest-filter" className="text-xs font-semibold text-stone-500 dark:text-stone-400 flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-amber-600 dark:text-[#D4AF37]" />
                 <span>Destinations</span>
               </label>
               <select
                 id="hero-dest-filter"
+                name="destination"
                 value={selectedDestination}
                 onChange={(e) => setSelectedDestination(e.target.value)}
+                toolparamdescription="Destination in Turkey to filter tours by (e.g. Istanbul, Cappadocia, Ephesus, Pamukkale, Antalya, Bodrum)"
                 className="bg-stone-50 dark:bg-[#0A0E14] border border-stone-200 dark:border-white/10 text-stone-900 dark:text-white rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-amber-600 dark:border-[#D4AF37] font-medium"
               >
                 <option value="All">All Turkey Destinations</option>
@@ -305,14 +312,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Duration Selector */}
             <div className="flex flex-col gap-1.5 text-left">
-              <label className="text-xs font-semibold text-stone-500 dark:text-stone-400 flex items-center gap-1.5">
+              <label htmlFor="hero-duration-filter" className="text-xs font-semibold text-stone-500 dark:text-stone-400 flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-amber-600 dark:text-[#D4AF37]" />
                 <span>Trip Duration</span>
               </label>
               <select
                 id="hero-duration-filter"
+                name="duration"
                 value={selectedDuration}
                 onChange={(e) => setSelectedDuration(e.target.value)}
+                toolparamdescription="Preferred trip duration bracket: All, 3-5, 7-10, or 12-21 days"
                 className="bg-stone-50 dark:bg-[#0A0E14] border border-stone-200 dark:border-white/10 text-stone-900 dark:text-white rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-amber-600 dark:border-[#D4AF37] font-medium"
               >
                 <option value="All">Any Duration</option>

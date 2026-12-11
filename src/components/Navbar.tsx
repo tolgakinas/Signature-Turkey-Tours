@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { CurrencyCode } from '../types';
 import { CURRENCIES } from '../utils/currency';
+import { useAuth } from '../contexts/AuthContext';
 
 interface NavbarProps {
   activeCurrency: CurrencyCode;
@@ -26,6 +27,7 @@ interface NavbarProps {
   onOpenInquiryModal: (tourTitle?: string) => void;
   onOpenConcierge: () => void;
   onOpenAdmin?: () => void;
+  onOpenDashboard?: () => void;
   activeSection: string;
 }
 
@@ -36,12 +38,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenInquiryModal,
   onOpenConcierge,
   onOpenAdmin,
+  onOpenDashboard,
   activeSection,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currencyDropdownOpen, setCurrencyDropdownOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(true);
+  const { user, signInWithGoogle, logout } = useAuth();
 
   useEffect(() => {
     // Check initial theme
@@ -83,19 +87,16 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   const primaryLinks: NavLink[] = [
-    { label: 'Signature Tours', href: '#tours' },
+    { label: 'Tours', href: '#tours' },
     { label: 'Destinations', href: '#destinations' },
-    { label: 'AI Trip Designer', href: '#custom-planner', highlight: true },
+    { label: 'Map', href: '#routes-map' },
+    { label: 'Balloons', href: '#balloons' },
+    { label: 'Tiers', href: '#tiers' },
+    { label: 'Reviews', href: '#reviews' },
+    { label: 'Guide', href: '#guide' },
   ];
 
-  const moreLinks: NavLink[] = [
-    { label: 'Interactive Map', href: '#routes-map' },
-    { label: 'Hot Air Balloons', href: '#balloons' },
-    { label: 'Hotel Tiers', href: '#tiers' },
-    { label: 'Reviews', href: '#reviews' },
-    { label: 'Why Choose Us', href: '#why-us' },
-    { label: 'Travel Guide', href: '#guide' },
-  ];
+  const moreLinks: NavLink[] = [];
 
   return (
     <>
@@ -105,12 +106,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400 font-medium">
               <ShieldCheck className="w-3.5 h-3.5" />
-              TÜRSAB Licensed Tour Operator (License #15764-A)
+              TÜRSAB Licensed Tour Operator (#A-15764)
             </span>
             <span className="hidden md:inline text-stone-500">|</span>
             <span className="hidden md:flex items-center gap-1 text-stone-600 dark:text-stone-300">
               <Star className="w-3 h-3 text-amber-600 dark:text-amber-400 fill-amber-400" />
-              5.0 / 5.0 Rating from 450+ Verified Private Travelers
+              5.0 / 5.0 Rating from 450+ Verified Travelers
             </span>
           </div>
 
@@ -122,20 +123,35 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
             >
               <Phone className="w-3 h-3" />
-              <span>WhatsApp Concierge: +90 544 836 28 45</span>
+              <span>WhatsApp: +90 544 836 28 45</span>
             </a>
 
-            {/* Admin Portal Button */}
-            {onOpenAdmin && (
+            {/* Traveler Login / Dashboard */}
+            {user ? (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onOpenDashboard}
+                  className="flex items-center gap-1.5 text-stone-900 bg-amber-400 hover:bg-amber-300 px-3 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <Award className="w-3.5 h-3.5" />
+                  <span>Traveler Dashboard</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="text-stone-500 hover:text-stone-700 dark:text-stone-400 dark:hover:text-stone-200 text-xs font-medium cursor-pointer"
+                >
+                  Sign Out
+                </button>
+              </div>
+            ) : (
               <button
                 type="button"
-                id="admin-portal-top-btn"
-                onClick={onOpenAdmin}
-                className="flex items-center gap-1 text-amber-700 dark:text-amber-300 hover:text-amber-200 bg-amber-950/60 hover:bg-amber-900/80 px-2.5 py-0.5 rounded border border-amber-600/50 text-xs font-bold transition-colors cursor-pointer"
-                title="Open Operations Admin Panel & Dashboard"
+                onClick={signInWithGoogle}
+                className="flex items-center gap-1.5 text-stone-900 bg-amber-400 hover:bg-amber-300 px-3 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer"
               >
-                <Award className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-                <span>Admin Panel</span>
+                <span>Sign In / Register</span>
               </button>
             )}
 
@@ -211,7 +227,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium">
             {primaryLinks.map((link) => (
               <a
                 key={link.href}
@@ -219,7 +235,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className={`transition-colors py-1 ${
                   link.highlight
                     ? 'text-amber-700 dark:text-amber-300 hover:text-amber-200 flex items-center gap-1 font-semibold'
-                    : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:text-white'
+                    : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white'
                 }`}
               >
                 {link.highlight && <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 animate-pulse" />}
@@ -227,25 +243,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </a>
             ))}
 
-            {/* "More" Dropdown */}
-            <div className="relative group">
-              <button className="flex items-center gap-1 text-stone-600 dark:text-stone-300 hover:text-white transition-colors py-1 outline-none">
-                More <ChevronDown className="w-4 h-4 text-stone-500 dark:text-stone-400 group-hover:text-stone-600 dark:text-stone-300 transition-colors" />
-              </button>
-              <div className="absolute top-full right-0 pt-4 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-                <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-lg shadow-2xl py-2 flex flex-col">
-                  {moreLinks.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      className="px-4 py-2 text-stone-600 dark:text-stone-300 hover:text-amber-700 dark:text-amber-300 hover:bg-stone-200 dark:hover:bg-stone-800 transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
+
           </nav>
 
           {/* Right Action Buttons */}
@@ -254,7 +252,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               id="concierge-nav-btn"
               onClick={onOpenConcierge}
-              className="flex items-center gap-1.5 text-xs text-stone-600 dark:text-stone-300 hover:text-white bg-stone-100 dark:bg-stone-800/80 hover:bg-stone-200 dark:hover:bg-stone-800 border border-stone-300 dark:border-stone-700 px-3 py-2 rounded-lg font-medium transition-all"
+              className="flex items-center gap-1.5 text-xs text-stone-600 dark:text-stone-300 hover:text-white bg-stone-100 dark:bg-stone-800/80 hover:bg-stone-200 dark:hover:bg-stone-800 border border-stone-300 dark:border-stone-700 px-3 py-2 rounded-lg font-medium transition-all cursor-pointer"
             >
               <MessageSquare className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
               <span>Ask AI Concierge</span>
@@ -264,7 +262,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               id="tailor-trip-nav-btn"
               onClick={onOpenCustomPlanner}
-              className="flex items-center gap-1.5 text-xs font-semibold text-stone-950 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 px-4 py-2 rounded-lg shadow-md shadow-amber-900/30 hover:shadow-lg transition-all"
+              className="flex items-center gap-1.5 text-xs font-semibold text-stone-950 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 px-4 py-2 rounded-lg shadow-md shadow-amber-900/30 hover:shadow-lg transition-all cursor-pointer active:scale-95"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Tailor My Private Trip</span>

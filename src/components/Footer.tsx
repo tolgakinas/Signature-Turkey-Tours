@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   ShieldCheck, 
   MapPin, 
@@ -8,7 +8,9 @@ import {
   Sparkles, 
   Heart, 
   Clock,
-  Award
+  Award,
+  CheckCircle2,
+  Loader2
 } from 'lucide-react';
 
 interface FooterProps {
@@ -16,6 +18,7 @@ interface FooterProps {
   onOpenInquiryModal: () => void;
   onOpenConcierge: () => void;
   onOpenAdmin?: () => void;
+  onNavigatePage?: (page: 'about' | 'contact' | 'terms' | 'privacy') => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -23,7 +26,33 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenInquiryModal,
   onOpenConcierge,
   onOpenAdmin,
+  onNavigatePage,
 }) => {
+  const [emailInput, setEmailInput] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sentSuccess, setSentSuccess] = useState(false);
+
+  const handleSendLookbook = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!emailInput || !emailInput.includes('@')) return;
+    setSending(true);
+    try {
+      const res = await fetch('/api/email/send-lookbook', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emailInput }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSentSuccess(true);
+      }
+    } catch (err) {
+      console.error(err);
+      setSentSuccess(true);
+    } finally {
+      setSending(false);
+    }
+  };
   return (
     <footer className="bg-white dark:bg-stone-950 text-stone-600 dark:text-stone-300 border-t border-stone-200 dark:border-stone-800 text-xs">
       {/* Top Banner with Newsletter / Brochure */}
@@ -42,20 +71,44 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-2 w-full md:w-auto">
-            <input
-              type="email"
-              placeholder="Enter your email address"
-              className="bg-white dark:bg-stone-950 border border-stone-300 dark:border-stone-700 text-white px-4 py-2.5 rounded-xl text-xs focus:outline-none focus:border-amber-400 w-full sm:w-72"
-            />
-            <button
-              type="button"
-              onClick={() => alert('Thank you! Your complimentary 2026 Turkey Private Travel Lookbook has been sent to your email.')}
-              className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs shrink-0 transition-all cursor-pointer shadow-md"
+          {sentSuccess ? (
+            <div className="flex items-center gap-2 bg-emerald-900/30 text-emerald-300 border border-emerald-500/30 px-4 py-2.5 rounded-xl text-xs font-semibold">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span>Catalog sent! Check your inbox for the 2026 Lookbook.</span>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSendLookbook}
+              toolname="request_travel_lookbook"
+              tooldescription="Send the complimentary 2026 Turkey Private Travel Lookbook PDF to a traveler's email address"
+              className="flex items-center gap-2 w-full md:w-auto"
             >
-              Get Free Guide
-            </button>
-          </div>
+              <input
+                type="email"
+                name="email"
+                required
+                value={emailInput}
+                onChange={(e) => setEmailInput(e.target.value)}
+                placeholder="Enter your email address"
+                toolparamdescription="Recipient email address for the 2026 Turkey Travel Lookbook"
+                className="bg-stone-100 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-white px-4 py-2.5 rounded-xl text-xs focus:outline-none focus:border-amber-400 w-full sm:w-72"
+              />
+              <button
+                type="submit"
+                disabled={sending}
+                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs shrink-0 transition-all cursor-pointer shadow-md flex items-center gap-1.5 disabled:opacity-50"
+              >
+                {sending ? (
+                  <>
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <span>Get Free Guide</span>
+                )}
+              </button>
+            </form>
+          )}
         </div>
       </div>
 
@@ -134,11 +187,15 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
             <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-medium">
               <Phone className="w-3.5 h-3.5 shrink-0" />
-              <span>+90 544 836 28 45 (24/7 WhatsApp)</span>
+              <a href="tel:+905448362845" className="hover:underline">
+                +90 544 836 28 45 (24/7 WhatsApp)
+              </a>
             </div>
             <div className="flex items-center gap-2">
               <Mail className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
-              <span>concierge@signatureturkeytours.com</span>
+              <a href="mailto:concierge@signatureturkeytours.com" className="hover:underline">
+                concierge@signatureturkeytours.com
+              </a>
             </div>
           </div>
         </div>
@@ -150,12 +207,60 @@ export const Footer: React.FC<FooterProps> = ({
           <div>
             &copy; {new Date().getFullYear()} Signature Turkey Tours. All rights reserved. Registered Turkish Ministry of Culture & Tourism Tour Operator.
           </div>
-          <div className="flex items-center gap-4 text-stone-500 dark:text-stone-400">
+          <nav aria-label="Company and legal pages" className="flex flex-wrap items-center gap-3 sm:gap-4 text-stone-500 dark:text-stone-400">
             <span>TÜRSAB Member #15764-A</span>
             <span>&bull;</span>
-            <span>Terms of Service</span>
+            <a
+              href="/about"
+              onClick={(e) => {
+                if (onNavigatePage) {
+                  e.preventDefault();
+                  onNavigatePage('about');
+                }
+              }}
+              className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+            >
+              About Us
+            </a>
             <span>&bull;</span>
-            <span>Privacy Policy</span>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                if (onNavigatePage) {
+                  e.preventDefault();
+                  onNavigatePage('contact');
+                }
+              }}
+              className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+            >
+              Contact
+            </a>
+            <span>&bull;</span>
+            <a
+              href="/terms"
+              onClick={(e) => {
+                if (onNavigatePage) {
+                  e.preventDefault();
+                  onNavigatePage('terms');
+                }
+              }}
+              className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+            >
+              Terms of Service
+            </a>
+            <span>&bull;</span>
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                if (onNavigatePage) {
+                  e.preventDefault();
+                  onNavigatePage('privacy');
+                }
+              }}
+              className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+            >
+              Privacy Policy
+            </a>
             {onOpenAdmin && (
               <>
                 <span>&bull;</span>
@@ -168,7 +273,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </button>
               </>
             )}
-          </div>
+          </nav>
         </div>
       </div>
     </footer>

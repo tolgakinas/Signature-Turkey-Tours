@@ -1,10 +1,31 @@
 import express from "express";
+import fs from "fs";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import dotenv from "dotenv";
 import { TOURS_DATA } from "./src/data/toursData";
 import { EXPERIENCES_DATA } from "./src/data/experiencesData";
+import {
+  getResend,
+  EMAIL_CONFIG,
+  buildGuestInquiryEmail,
+  buildAdminLeadAlertEmail,
+  buildFormalQuotationEmail,
+  buildLookbookEmail,
+  buildTestEmail,
+} from "./server/email";
+import {
+  buildRobotsTxt,
+  buildSitemapXml,
+  buildLlmsTxt,
+  buildMcpServerCard,
+  buildLinkHeader,
+  wantsMarkdown,
+  buildPageData,
+  injectPageIntoHtml,
+  handleMcpJsonRpc,
+} from "./server/agentReady";
 
 dotenv.config();
 
@@ -210,9 +231,106 @@ let mockBalloonSlots = [
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
-  app.use(express.json());
+  app.use(express.json({ limit: "1mb" }));
+  app.use(express.urlencoded({ extended: true, limit: "1mb" }));
+
+  // ================= AGENT-READY DISCOVERY & PROTOCOL ROUTES =================
+
+  // 1, 2, 4: robots.txt with Content-Signal & Sitemap pointer
+  app.get("/robots.txt", (_req, res) => {
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    res.send(buildRobotsTxt());
+  });
+
+  // 3: XML Sitemap
+  app.get("/sitemap.xml", (_req, res) => {
+    res.setHeader("Content-Type", "application/xml; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    res.send(buildSitemapXml(mockTours));
+  });
+
+  // 15: llms.txt
+  app.get("/llms.txt", (_req, res) => {
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    res.send(buildLlmsTxt(mockTours, mockExperiences));
+  });
+
+  // 19: SEP-1649 MCP Server Card
+  app.get("/.well-known/mcp/server-card.json", (_req, res) => {
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    res.json(buildMcpServerCard());
+  });
+
+  // MCP Streamable HTTP JSON-RPC 2.0 endpoint
+  app.options("/api/mcp", (_req, res) => {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, Mcp-Session-Id");
+    res.status(204).end();
+  });
+
+  app.get("/api/mcp", (_req, res) => {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.json(buildMcpServerCard());
+  });
+
+  app.post("/api/mcp", async (req, res) => {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    try {
+      const response = await handleMcpJsonRpc(req.body, {
+        tours: mockTours,
+        experiences: mockExperiences,
+        createInquiry: async (payload) => {
+          const travelers = Number(payload.travelersCount) || 2;
+          const tier = String(payload.accommodationTier || "comfort");
+          const budget = tier === "luxury" ? 6800 : tier === "comfort" ? 4500 : 3200;
+          const inquiry = {
+            id: "STT-" + Math.floor(1000 + Math.random() * 9000),
+            fullName: String(payload.fullName || "Valued Guest"),
+            email: String(payload.email || ""),
+            phoneOrWhatsApp: String(payload.phoneOrWhatsApp || ""),
+            country: "International",
+            tourName: String(payload.tourName || "Custom Bespoke Itinerary"),
+            tourId: "custom-itinerary",
+            travelDate: String(payload.travelDate || "Flexible"),
+            durationDays: 10,
+            travelersCount: travelers,
+            adultsCount: travelers,
+            childrenCount: 0,
+            accommodationTier: tier,
+            balloonAddon: false,
+            bosphorusYachtAddon: false,
+            destinationsInterested: ["Istanbul", "Cappadocia"],
+            specialRequests: String(payload.specialRequests || ""),
+            estimatedBudgetPerPerson: budget,
+            status: "new",
+            assignedAgent: "Aylin Demir",
+            depositPaidUSD: 0,
+            totalQuoteUSD: budget * travelers,
+            paymentStatus: "unpaid",
+            notes: "Submitted via MCP agent endpoint",
+            createdAt: new Date().toISOString(),
+          };
+          mockInquiries.unshift(inquiry);
+          return { id: inquiry.id };
+        },
+      });
+      res.json(response);
+    } catch (err: any) {
+      res.status(400).json({
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32700, message: err?.message || "Invalid request" },
+      });
+    }
+  });
 
   // API Routes
   app.get("/api/health", (_req, res) => {
@@ -220,7 +338,7 @@ async function startServer() {
   });
 
   // Submit booking inquiry
-  app.post("/api/inquiries", (req, res) => {
+  app.post("/api/inquiries", async (req, res) => {
     try {
       const budget = req.body.estimatedBudgetPerPerson || 
         (req.body.accommodationTier === 'luxury' ? 6800 : req.body.accommodationTier === 'comfort' ? 4500 : 3200);
@@ -229,13 +347,13 @@ async function startServer() {
 
       const inquiry = {
         id: "STT-" + Math.floor(1000 + Math.random() * 9000),
-        fullName: req.body.fullName,
+        fullName: req.body.fullName || req.body.guestName || "Valued Guest",
         email: req.body.email,
-        phoneOrWhatsApp: req.body.phoneOrWhatsApp,
+        phoneOrWhatsApp: req.body.phoneOrWhatsApp || req.body.phone,
         country: req.body.country || "International",
-        tourName: req.body.tourName || "Tailor-Made Turkish Journey",
+        tourName: req.body.tourPackageTitle || req.body.tourName || "Tailor-Made Turkish Journey",
         tourId: req.body.tourId || "custom-itinerary",
-        travelDate: req.body.travelDate || "2026-10-01",
+        travelDate: req.body.estimatedDate || req.body.travelDate || "2026-10-01",
         durationDays: req.body.durationDays || 10,
         travelersCount: travelers,
         adultsCount: req.body.adultsCount || travelers,
@@ -247,7 +365,7 @@ async function startServer() {
         specialRequests: req.body.specialRequests || "",
         estimatedBudgetPerPerson: budget,
         status: "new",
-        assignedAgent: "Unassigned",
+        assignedAgent: "Aylin Demir",
         depositPaidUSD: 0,
         totalQuoteUSD: totalQuote,
         paymentStatus: "unpaid",
@@ -257,9 +375,72 @@ async function startServer() {
       };
       mockInquiries.unshift(inquiry);
       console.log("New booking inquiry received:", inquiry.id, inquiry.fullName, inquiry.tourName);
+
+      // Trigger Resend Emails
+      let emailStatus = { guestSent: false, adminSent: false, error: null as string | null };
+      const resend = getResend();
+      if (resend && inquiry.email) {
+        try {
+          // 1. Send confirmation to guest
+          const guestEmailContent = buildGuestInquiryEmail({
+            fullName: inquiry.fullName,
+            inquiryId: inquiry.id,
+            tourName: inquiry.tourName,
+            travelDate: inquiry.travelDate,
+            durationDays: inquiry.durationDays,
+            travelersCount: inquiry.travelersCount,
+            accommodationTier: inquiry.accommodationTier,
+            specialRequests: inquiry.specialRequests,
+            balloonAddon: inquiry.balloonAddon,
+            bosphorusYachtAddon: inquiry.bosphorusYachtAddon,
+          });
+
+          const guestResult = await resend.emails.send({
+            from: EMAIL_CONFIG.from,
+            to: [inquiry.email],
+            subject: guestEmailContent.subject,
+            html: guestEmailContent.html,
+          });
+          if (guestResult.data) {
+            emailStatus.guestSent = true;
+          }
+
+          // 2. Send operational alert to Admin / Tour Specialist
+          const adminEmailContent = buildAdminLeadAlertEmail({
+            fullName: inquiry.fullName,
+            email: inquiry.email,
+            phoneOrWhatsApp: inquiry.phoneOrWhatsApp,
+            country: inquiry.country,
+            inquiryId: inquiry.id,
+            tourName: inquiry.tourName,
+            travelDate: inquiry.travelDate,
+            durationDays: inquiry.durationDays,
+            travelersCount: inquiry.travelersCount,
+            accommodationTier: inquiry.accommodationTier,
+            estimatedBudgetPerPerson: inquiry.estimatedBudgetPerPerson,
+            specialRequests: inquiry.specialRequests,
+          });
+
+          const adminResult = await resend.emails.send({
+            from: EMAIL_CONFIG.from,
+            to: [EMAIL_CONFIG.adminEmail],
+            subject: adminEmailContent.subject,
+            html: adminEmailContent.html,
+          });
+          if (adminResult.data) {
+            emailStatus.adminSent = true;
+          }
+        } catch (mailErr: any) {
+          console.error("Resend email delivery error:", mailErr);
+          emailStatus.error = mailErr.message;
+        }
+      }
+
       res.json({
         success: true,
         referenceId: inquiry.id,
+        inquiryId: inquiry.id,
+        emailStatus,
         message: "Thank you! Our Turkey Travel Specialist will contact you via WhatsApp & Email within 2 hours with your tailored quotation.",
       });
     } catch (err: any) {
@@ -517,24 +698,186 @@ async function startServer() {
     }
   });
 
-  // 8. Quick dispatch quotation / WhatsApp notification simulation
-  app.post("/api/admin/dispatch-quote", (req, res) => {
+  // 8. Quick dispatch quotation / Email & WhatsApp notification
+  app.post("/api/admin/dispatch-quote", async (req, res) => {
     try {
-      const { inquiryId, channel, customMessage } = req.body;
-      const inquiry = mockInquiries.find((i) => i.id === inquiryId);
+      const { inquiryId, channel, customMessage, leadData } = req.body;
+      const inquiry = mockInquiries.find((i) => i.id === inquiryId) || leadData;
       
-      if (inquiry) {
+      if (inquiry && typeof inquiry === 'object') {
         inquiry.status = "quoted";
         inquiry.updatedAt = new Date().toISOString();
       }
 
+      let emailSent = false;
+      let emailError: string | null = null;
+      let emailId: string | null = null;
+
+      if (channel === 'Email') {
+        const resend = getResend();
+        const recipientEmail = inquiry?.email;
+        if (resend && recipientEmail) {
+          try {
+            const emailContent = buildFormalQuotationEmail({
+              guestName: inquiry.fullName || inquiry.guestName || "Valued Guest",
+              inquiryId: inquiryId || inquiry.id || "VIP-QUOTE",
+              tourName: inquiry.tourName || "Bespoke Turkey Tour",
+              travelDate: inquiry.travelDate,
+              durationDays: inquiry.durationDays,
+              travelersCount: inquiry.travelersCount || inquiry.pax,
+              accommodationTier: inquiry.accommodationTier,
+              totalQuoteUSD: inquiry.totalQuoteUSD || (inquiry.estimatedBudgetPerPerson ? inquiry.estimatedBudgetPerPerson * 2 : 5500),
+              depositRequiredUSD: inquiry.depositRequiredUSD,
+              assignedAgent: inquiry.assignedAgent,
+              customNotes: customMessage || inquiry.notes,
+            });
+
+            const sendResult = await resend.emails.send({
+              from: EMAIL_CONFIG.from,
+              to: [recipientEmail],
+              subject: emailContent.subject,
+              html: emailContent.html,
+            });
+
+            if (sendResult.data) {
+              emailSent = true;
+              emailId = sendResult.data.id;
+            }
+          } catch (err: any) {
+            console.error("Resend quote dispatch error:", err);
+            emailError = err.message;
+          }
+        }
+      }
+
       res.json({
         success: true,
-        message: `Tailored itinerary quotation dispatched via ${channel || "WhatsApp"} to ${inquiry?.fullName || "Guest"}!`,
+        emailSent,
+        emailId,
+        emailError,
+        message: `Tailored itinerary quotation dispatched via ${channel || "Email"} to ${inquiry?.fullName || inquiry?.guestName || "Guest"}!`,
         sentAt: new Date().toISOString(),
       });
     } catch (err: any) {
       res.status(500).json({ error: err.message || "Failed to dispatch quote" });
+    }
+  });
+
+  // ================= RESEND EMAIL MANAGEMENT ENDPOINTS =================
+
+  // Check Resend Status
+  app.get("/api/email/status", (_req, res) => {
+    res.json({
+      configured: EMAIL_CONFIG.isConfigured(),
+      fromEmail: EMAIL_CONFIG.from,
+      adminEmail: EMAIL_CONFIG.adminEmail,
+    });
+  });
+
+  // Send Test Email via Resend
+  app.post("/api/email/test", async (req, res) => {
+    try {
+      const recipient = req.body.to || EMAIL_CONFIG.adminEmail;
+      const resend = getResend();
+
+      if (!resend) {
+        return res.status(400).json({
+          success: false,
+          error: "RESEND_API_KEY is not configured in environment variables. Please add RESEND_API_KEY to your settings.",
+        });
+      }
+
+      const emailContent = buildTestEmail(recipient);
+      const result = await resend.emails.send({
+        from: EMAIL_CONFIG.from,
+        to: [recipient],
+        subject: emailContent.subject,
+        html: emailContent.html,
+      });
+
+      if (result.error) {
+        return res.status(400).json({
+          success: false,
+          error: result.error.message || "Resend error occurred",
+        });
+      }
+
+      res.json({
+        success: true,
+        message: `Test email successfully sent to ${recipient} via Resend!`,
+        data: result.data,
+      });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message || "Failed to send test email" });
+    }
+  });
+
+  // Send Lookbook / Brochure Email
+  app.post("/api/email/send-lookbook", async (req, res) => {
+    try {
+      const { email } = req.body;
+      if (!email) {
+        return res.status(400).json({ error: "Email is required" });
+      }
+
+      const resend = getResend();
+      let sent = false;
+      let error = null;
+
+      if (resend) {
+        try {
+          const content = buildLookbookEmail(email);
+          const result = await resend.emails.send({
+            from: EMAIL_CONFIG.from,
+            to: [email],
+            subject: content.subject,
+            html: content.html,
+          });
+          if (result.data) sent = true;
+        } catch (mErr: any) {
+          console.error("Lookbook send error:", mErr);
+          error = mErr.message;
+        }
+      }
+
+      res.json({
+        success: true,
+        sent,
+        error,
+        message: "Your 2026 Turkey Private Travel Lookbook is on its way to your inbox!",
+      });
+    } catch (err: any) {
+      res.status(500).json({ error: err.message || "Failed to send lookbook" });
+    }
+  });
+
+  // Send Custom Direct Email
+  app.post("/api/email/send-custom", async (req, res) => {
+    try {
+      const { to, subject, html, plainText } = req.body;
+      if (!to || (!html && !plainText)) {
+        return res.status(400).json({ error: "Recipient and message content required" });
+      }
+
+      const resend = getResend();
+      if (!resend) {
+        return res.status(400).json({ error: "RESEND_API_KEY is not configured." });
+      }
+
+      const result = await resend.emails.send({
+        from: EMAIL_CONFIG.from,
+        to: Array.isArray(to) ? to : [to],
+        subject: subject || "Message from Signature Turkey Tours",
+        html: html || `<p>${plainText}</p>`,
+      });
+
+      if (result.error) {
+        return res.status(400).json({ error: result.error.message });
+      }
+
+      res.json({ success: true, data: result.data, message: `Email delivered to ${to}` });
+    } catch (err: any) {
+      res.status(500).json({ error: err.message || "Failed to send email" });
     }
   });
 
@@ -966,20 +1309,63 @@ Keep answers concise (2-4 paragraphs), warm, elegant, accurate, and helpful. Inc
     }
   });
 
-  // Vite middleware for development
+  // Vite middleware for development & static assets for production
+  let vite: Awaited<ReturnType<typeof createViteServer>> | null = null;
+  const distPath = path.join(process.cwd(), "dist");
+
   if (process.env.NODE_ENV !== "production") {
-    const vite = await createViteServer({
+    vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: "spa",
+      appType: "custom",
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
-    app.get("*", (_req, res) => {
-      res.sendFile(path.join(distPath, "index.html"));
-    });
+    app.use(express.static(distPath, { index: false }));
   }
+
+  // Server-Rendered HTML + Markdown Content Negotiation + RFC 8288 Link Headers
+  app.get("*", async (req, res, next) => {
+    if (req.path.startsWith("/api/")) {
+      return next();
+    }
+
+    try {
+      const page = buildPageData(req.path, mockTours, mockExperiences);
+      res.setHeader("Link", buildLinkHeader(req.path));
+      res.setHeader("Vary", "Accept");
+
+      // 16: Serve clean Markdown when agent sends Accept: text/markdown (or ?format=markdown)
+      if (wantsMarkdown(req)) {
+        res.status(200).setHeader("Content-Type", "text/markdown; charset=utf-8");
+        return res.send(page.markdown);
+      }
+
+      // 5, 6, 7, 8, 9-14: Server-rendered HTML with canonical, JSON-LD, single <h1>, and semantic content
+      let template: string;
+      if (vite) {
+        const rawTemplate = fs.readFileSync(
+          path.join(process.cwd(), "index.html"),
+          "utf-8"
+        );
+        template = await vite.transformIndexHtml(req.originalUrl, rawTemplate);
+      } else {
+        const shellPath = path.join(distPath, "app-shell.html");
+        template = fs.readFileSync(
+          fs.existsSync(shellPath) ? shellPath : path.join(distPath, "index.html"),
+          "utf-8"
+        );
+      }
+
+      const renderedHtml = injectPageIntoHtml(template, page);
+      res.status(200).setHeader("Content-Type", "text/html; charset=utf-8");
+      return res.send(renderedHtml);
+    } catch (err) {
+      if (vite && err instanceof Error) {
+        vite.ssrFixStacktrace(err);
+      }
+      return next(err);
+    }
+  });
 
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`Signature Turkey Tours Server running on http://0.0.0.0:${PORT}`);

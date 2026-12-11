@@ -19,6 +19,7 @@ interface FooterProps {
   onOpenConcierge: () => void;
   onOpenAdmin?: () => void;
   onNavigatePage?: (page: 'about' | 'contact' | 'terms' | 'privacy') => void;
+  onNavigate?: (path: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -27,7 +28,14 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenConcierge,
   onOpenAdmin,
   onNavigatePage,
+  onNavigate,
 }) => {
+  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (onNavigate && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      onNavigate(path);
+    }
+  };
   const [emailInput, setEmailInput] = useState('');
   const [sending, setSending] = useState(false);
   const [sentSuccess, setSentSuccess] = useState(false);
@@ -149,25 +157,26 @@ export const Footer: React.FC<FooterProps> = ({
             Signature Itineraries
           </h4>
           <ul className="space-y-2 text-xs text-stone-500 dark:text-stone-400">
-            <li><a href="#tours" className="hover:text-amber-700 dark:text-amber-300 transition-colors">10-Day Classic Signature Turkey</a></li>
-            <li><a href="#tours" className="hover:text-amber-700 dark:text-amber-300 transition-colors">14-Day Grand Anatolian Odyssey</a></li>
-            <li><a href="#tours" className="hover:text-amber-700 dark:text-amber-300 transition-colors">7-Day Highlights of Turkey</a></li>
-            <li><a href="#tours" className="hover:text-amber-700 dark:text-amber-300 transition-colors">8-Day Turquoise Coast Gulet Cruise</a></li>
-            <li><a href="#custom-planner" className="text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:text-amber-300 font-bold flex items-center gap-1">Tailor Custom Itinerary</a></li>
+            <li><a href="/tours" onClick={(e) => handleLink(e, '/tours')} className="hover:text-amber-700 dark:hover:text-amber-300 transition-colors">All Signature Turkey Tours</a></li>
+            <li><a href="/tours/classic-turkey-10-days" onClick={(e) => handleLink(e, '/tours/classic-turkey-10-days')} className="hover:text-amber-700 dark:hover:text-amber-300 transition-colors">10-Day Classic Signature Turkey</a></li>
+            <li><a href="/tours/grand-turkey-14-days" onClick={(e) => handleLink(e, '/tours/grand-turkey-14-days')} className="hover:text-amber-700 dark:hover:text-amber-300 transition-colors">14-Day Grand Anatolian Odyssey</a></li>
+            <li><a href="/destinations" onClick={(e) => handleLink(e, '/destinations')} className="hover:text-amber-700 dark:hover:text-amber-300 transition-colors">Explore Destinations</a></li>
+            <li><a href="/custom-planner" onClick={(e) => handleLink(e, '/custom-planner')} className="text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-bold flex items-center gap-1">Tailor Custom Itinerary</a></li>
           </ul>
         </div>
 
-        {/* Col 3: Signature Experiences */}
+        {/* Col 3: Explore & Guides */}
         <div className="space-y-3">
           <h4 className="text-xs font-bold text-stone-900 dark:text-white uppercase tracking-wider">
-            Signature Experiences
+            Explore &amp; Guides
           </h4>
           <ul className="space-y-2 text-xs text-stone-500 dark:text-stone-400">
-            <li><a href="#balloons" className="hover:text-amber-700 dark:text-amber-300 transition-colors">Cappadocia Sunrise Balloon Flight</a></li>
-            <li><a href="#experiences" className="hover:text-amber-700 dark:text-amber-300 transition-colors">Private Bosphorus Yacht Charter</a></li>
-            <li><a href="#experiences" className="hover:text-amber-700 dark:text-amber-300 transition-colors">Ottoman Marble Hammam Spa</a></li>
-            <li><a href="#experiences" className="hover:text-amber-700 dark:text-amber-300 transition-colors">Two-Continent Culinary Safari</a></li>
-            <li><a href="#experiences" className="hover:text-amber-700 dark:text-amber-300 transition-colors">Whirling Dervishes Sema Ceremony</a></li>
+            <li><a href="/balloons" onClick={(e) => handleLink(e, '/balloons')} className="hover:text-amber-700 dark:hover:text-amber-300 transition-colors">Cappadocia Hot Air Balloons</a></li>
+            <li><a href="/experiences" onClick={(e) => handleLink(e, '/experiences')} className="hover:text-amber-700 dark:hover:text-amber-300 transition-colors">Curated Private Experiences</a></li>
+            <li><a href="/map" onClick={(e) => handleLink(e, '/map')} className="hover:text-amber-700 dark:hover:text-amber-300 transition-colors">Interactive Turkey Route Map</a></li>
+            <li><a href="/tiers" onClick={(e) => handleLink(e, '/tiers')} className="hover:text-amber-700 dark:hover:text-amber-300 transition-colors">Classic, Comfort &amp; Luxury Tiers</a></li>
+            <li><a href="/reviews" onClick={(e) => handleLink(e, '/reviews')} className="hover:text-amber-700 dark:hover:text-amber-300 transition-colors">Verified Traveler Reviews</a></li>
+            <li><a href="/guide" onClick={(e) => handleLink(e, '/guide')} className="hover:text-amber-700 dark:hover:text-amber-300 transition-colors">Travel Guide &amp; FAQs</a></li>
           </ul>
         </div>
 

@@ -48,6 +48,15 @@ function write(relPath: string, content: string): void {
 
 const routes = [
   "/",
+  "/tours",
+  "/destinations",
+  "/map",
+  "/balloons",
+  "/tiers",
+  "/experiences",
+  "/reviews",
+  "/guide",
+  "/custom-planner",
   "/about",
   "/contact",
   "/terms",

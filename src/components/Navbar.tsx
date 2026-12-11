@@ -29,6 +29,7 @@ interface NavbarProps {
   onOpenAdmin?: () => void;
   onOpenDashboard?: () => void;
   activeSection: string;
+  onNavigate?: (path: string) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -40,6 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAdmin,
   onOpenDashboard,
   activeSection,
+  onNavigate,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -83,20 +85,28 @@ export const Navbar: React.FC<NavbarProps> = ({
   type NavLink = {
     label: string;
     href: string;
+    pageKey: string;
     highlight?: boolean;
   };
 
   const primaryLinks: NavLink[] = [
-    { label: 'Tours', href: '#tours' },
-    { label: 'Destinations', href: '#destinations' },
-    { label: 'Map', href: '#routes-map' },
-    { label: 'Balloons', href: '#balloons' },
-    { label: 'Tiers', href: '#tiers' },
-    { label: 'Reviews', href: '#reviews' },
-    { label: 'Guide', href: '#guide' },
+    { label: 'Tours', href: '/tours', pageKey: 'tours' },
+    { label: 'Destinations', href: '/destinations', pageKey: 'destinations' },
+    { label: 'Map', href: '/map', pageKey: 'map' },
+    { label: 'Balloons', href: '/balloons', pageKey: 'balloons' },
+    { label: 'Tiers', href: '/tiers', pageKey: 'tiers' },
+    { label: 'Experiences', href: '/experiences', pageKey: 'experiences' },
+    { label: 'Reviews', href: '/reviews', pageKey: 'reviews' },
+    { label: 'Guide', href: '/guide', pageKey: 'guide' },
   ];
 
-  const moreLinks: NavLink[] = [];
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (onNavigate && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      setMobileMenuOpen(false);
+      onNavigate(href);
+    }
+  };
 
   return (
     <>
@@ -212,7 +222,11 @@ export const Navbar: React.FC<NavbarProps> = ({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
           {/* Brand Logo */}
-          <a href="#" className="flex items-center gap-3 group">
+          <a
+            href="/"
+            onClick={(e) => handleNavClick(e, '/')}
+            className="flex items-center gap-3 group shrink-0"
+          >
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-600 via-amber-500 to-amber-300 flex items-center justify-center shadow-lg shadow-amber-900/30 text-stone-950 font-display-royal font-bold text-lg border border-amber-300/40">
               ✦
             </div>
@@ -227,23 +241,28 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium">
-            {primaryLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`transition-colors py-1 ${
-                  link.highlight
-                    ? 'text-amber-700 dark:text-amber-300 hover:text-amber-200 flex items-center gap-1 font-semibold'
-                    : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white'
-                }`}
-              >
-                {link.highlight && <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 animate-pulse" />}
-                {link.label}
-              </a>
-            ))}
-
-
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-sm font-medium">
+            {primaryLinks.map((link) => {
+              const isActive = activeSection === link.pageKey;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`transition-colors py-1 whitespace-nowrap ${
+                    isActive
+                      ? 'text-amber-700 dark:text-amber-300 font-semibold border-b-2 border-amber-500'
+                      : link.highlight
+                      ? 'text-amber-700 dark:text-amber-300 hover:text-amber-200 flex items-center gap-1 font-semibold'
+                      : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white'
+                  }`}
+                >
+                  {link.highlight && <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 animate-pulse" />}
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right Action Buttons */}
@@ -287,19 +306,27 @@ export const Navbar: React.FC<NavbarProps> = ({
         {mobileMenuOpen && (
           <div className="lg:hidden bg-white dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 px-4 pt-3 pb-6 mt-3 space-y-3">
             <div className="grid grid-cols-1 gap-2 pt-2">
-              {[...primaryLinks, ...moreLinks].map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-lg text-stone-800 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-800 flex items-center justify-between text-sm"
-                >
-                  <span className={link.highlight ? 'text-amber-700 dark:text-amber-300 font-semibold flex items-center gap-1.5' : ''}>
-                    {link.highlight && <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400" />}
-                    {link.label}
-                  </span>
-                </a>
-              ))}
+              {primaryLinks.map((link) => {
+                const isActive = activeSection === link.pageKey;
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`px-3 py-2 rounded-lg flex items-center justify-between text-sm ${
+                      isActive
+                        ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold'
+                        : 'text-stone-800 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-800'
+                    }`}
+                  >
+                    <span className={link.highlight ? 'text-amber-700 dark:text-amber-300 font-semibold flex items-center gap-1.5' : ''}>
+                      {link.highlight && <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400" />}
+                      {link.label}
+                    </span>
+                  </a>
+                );
+              })}
             </div>
 
             <div className="pt-3 border-t border-stone-200 dark:border-stone-800 flex flex-col gap-2">

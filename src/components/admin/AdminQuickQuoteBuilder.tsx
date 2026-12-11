@@ -17,6 +17,8 @@ import {
   Clock,
   Printer
 } from 'lucide-react';
+import { doc, setDoc } from 'firebase/firestore';
+import { db } from '../../lib/firebase';
 import { AccommodationTierType } from '../../types';
 
 interface AdminQuickQuoteBuilderProps {
@@ -51,6 +53,7 @@ export const AdminQuickQuoteBuilder: React.FC<AdminQuickQuoteBuilderProps> = ({
   const [hamamRitual, setHamamRitual] = useState(true);
   const [domesticFlightsIncluded, setDomesticFlightsIncluded] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [emailing, setEmailing] = useState(false);
 
   // Price Calculation Math
   const baseRatePerDayPerPax = tier === 'luxury' ? 620 : tier === 'comfort' ? 420 : 310;
@@ -112,37 +115,95 @@ Direct Concierge: info@signatureturkeytours.com | WhatsApp: +90 544 836 28 45`;
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSaveAsLead = async () => {
+  const handleEmailQuote = async () => {
+    if (!clientEmail || !clientEmail.includes('@')) {
+      onShowToast('Please enter a valid guest email.');
+      return;
+    }
+    setEmailing(true);
     try {
-      const res = await fetch('/api/admin/inquiries', {
+      const id = 'VIP-' + Math.floor(1000 + Math.random() * 9000);
+      const lead = {
+        id,
+        createdAt: new Date().toISOString(),
+        fullName: clientName || 'Valued Guest',
+        email: clientEmail,
+        phoneOrWhatsApp: clientPhone,
+        country,
+        tourName: `${durationDays}-Day Bespoke Private Turkish Journey`,
+        travelDate,
+        durationDays,
+        travelersCount,
+        accommodationTier: tier,
+        balloonAddon: balloonFlight,
+        bosphorusYachtAddon: bosphorusYacht,
+        destinationsInterested: destinations,
+        specialRequests: 'Dispatched via VIP Instant Quote Engine.',
+        estimatedBudgetPerPerson: perPersonUSD,
+        totalQuoteUSD: grandTotalUSD,
+        depositRequiredUSD: depositRequiredUSD,
+        status: 'quoted',
+        assignedAgent: 'Aylin Demir (Senior Specialist)',
+        notes: `Proposal emailed to ${clientEmail}. Grand total: $${grandTotalUSD}`,
+      };
+
+      try {
+        await setDoc(doc(db, 'inquiries', id), lead);
+      } catch (fbErr) {
+        console.warn('Firestore write notice:', fbErr);
+      }
+
+      const res = await fetch('/api/admin/dispatch-quote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          fullName: clientName,
-          email: clientEmail,
-          phoneOrWhatsApp: clientPhone,
-          country,
-          tourName: `${durationDays}-Day Bespoke Private Turkish Journey`,
-          travelDate,
-          durationDays,
-          travelersCount,
-          accommodationTier: tier,
-          balloonAddon: balloonFlight,
-          bosphorusYachtAddon: bosphorusYacht,
-          destinationsInterested: destinations,
-          specialRequests: 'Generated via Instant VIP Quote Tool.',
-          estimatedBudgetPerPerson: perPersonUSD,
-          totalQuoteUSD: grandTotalUSD,
-          status: 'quoted',
-          assignedAgent: 'Aylin Demir (Senior Specialist)',
-          notes: `Itemized quote $${grandTotalUSD} sent. Deposit required: $${depositRequiredUSD}`,
+          inquiryId: id,
+          channel: 'Email',
+          leadData: lead,
         }),
       });
       const data = await res.json();
       if (data.success) {
-        onShowToast(`Quotation converted into active booking lead #${data.lead.id}!`);
+        onShowToast(`Proposal #${id} emailed to ${clientEmail} via Resend!`);
         onLeadCreated();
+      } else {
+        onShowToast(data.error || 'Failed to dispatch email');
       }
+    } catch (err: any) {
+      onShowToast('Failed to deliver email quotation');
+    } finally {
+      setEmailing(false);
+    }
+  };
+
+  const handleSaveAsLead = async () => {
+    try {
+      const id = 'VIP-' + Math.floor(Math.random() * 10000);
+      const lead = {
+        id,
+        createdAt: new Date().toISOString(),
+        fullName: clientName,
+        email: clientEmail,
+        phoneOrWhatsApp: clientPhone,
+        country,
+        tourName: `${durationDays}-Day Bespoke Private Turkish Journey`,
+        travelDate,
+        durationDays,
+        travelersCount,
+        accommodationTier: tier,
+        balloonAddon: balloonFlight,
+        bosphorusYachtAddon: bosphorusYacht,
+        destinationsInterested: destinations,
+        specialRequests: 'Generated via Instant VIP Quote Tool.',
+        estimatedBudgetPerPerson: perPersonUSD,
+        totalQuoteUSD: grandTotalUSD,
+        status: 'quoted',
+        assignedAgent: 'Aylin Demir (Senior Specialist)',
+        notes: `Itemized quote ${grandTotalUSD} sent. Deposit required: ${depositRequiredUSD}`,
+      };
+      await setDoc(doc(db, 'inquiries', id), lead);
+      onShowToast(`Quotation converted into active booking lead #${id}!`);
+      onLeadCreated();
     } catch (err) {
       onShowToast('Failed to convert quote to lead');
     }
@@ -436,6 +497,16 @@ Direct Concierge: info@signatureturkeytours.com | WhatsApp: +90 544 836 28 45`;
 
             {/* Quick Dispatch Buttons */}
             <div className="space-y-2 pt-2">
+              <button
+                type="button"
+                onClick={handleEmailQuote}
+                disabled={emailing}
+                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-700 to-indigo-700 hover:from-purple-600 hover:to-indigo-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer disabled:opacity-50"
+              >
+                <Mail className="w-4 h-4 text-amber-300" />
+                <span>{emailing ? 'Dispatching via Resend...' : `Email Proposal to ${clientEmail || 'Guest'}`}</span>
+              </button>
+
               <button
                 type="button"
                 onClick={handleCopy}

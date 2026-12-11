@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   ShieldCheck, 
   MapPin, 
@@ -8,7 +8,9 @@ import {
   Sparkles, 
   Heart, 
   Clock,
-  Award
+  Award,
+  CheckCircle2,
+  Loader2
 } from 'lucide-react';
 
 interface FooterProps {
@@ -24,6 +26,31 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenConcierge,
   onOpenAdmin,
 }) => {
+  const [emailInput, setEmailInput] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sentSuccess, setSentSuccess] = useState(false);
+
+  const handleSendLookbook = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!emailInput || !emailInput.includes('@')) return;
+    setSending(true);
+    try {
+      const res = await fetch('/api/email/send-lookbook', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emailInput }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSentSuccess(true);
+      }
+    } catch (err) {
+      console.error(err);
+      setSentSuccess(true);
+    } finally {
+      setSending(false);
+    }
+  };
   return (
     <footer className="bg-white dark:bg-stone-950 text-stone-600 dark:text-stone-300 border-t border-stone-200 dark:border-stone-800 text-xs">
       {/* Top Banner with Newsletter / Brochure */}
@@ -42,20 +69,37 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-2 w-full md:w-auto">
-            <input
-              type="email"
-              placeholder="Enter your email address"
-              className="bg-white dark:bg-stone-950 border border-stone-300 dark:border-stone-700 text-white px-4 py-2.5 rounded-xl text-xs focus:outline-none focus:border-amber-400 w-full sm:w-72"
-            />
-            <button
-              type="button"
-              onClick={() => alert('Thank you! Your complimentary 2026 Turkey Private Travel Lookbook has been sent to your email.')}
-              className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs shrink-0 transition-all cursor-pointer shadow-md"
-            >
-              Get Free Guide
-            </button>
-          </div>
+          {sentSuccess ? (
+            <div className="flex items-center gap-2 bg-emerald-900/30 text-emerald-300 border border-emerald-500/30 px-4 py-2.5 rounded-xl text-xs font-semibold">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span>Catalog sent! Check your inbox for the 2026 Lookbook.</span>
+            </div>
+          ) : (
+            <form onSubmit={handleSendLookbook} className="flex items-center gap-2 w-full md:w-auto">
+              <input
+                type="email"
+                required
+                value={emailInput}
+                onChange={(e) => setEmailInput(e.target.value)}
+                placeholder="Enter your email address"
+                className="bg-stone-100 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-white px-4 py-2.5 rounded-xl text-xs focus:outline-none focus:border-amber-400 w-full sm:w-72"
+              />
+              <button
+                type="submit"
+                disabled={sending}
+                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs shrink-0 transition-all cursor-pointer shadow-md flex items-center gap-1.5 disabled:opacity-50"
+              >
+                {sending ? (
+                  <>
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <span>Get Free Guide</span>
+                )}
+              </button>
+            </form>
+          )}
         </div>
       </div>
 

@@ -50,6 +50,7 @@ import { BookingInquiryModal } from './components/BookingInquiryModal';
 import { AIConciergeModal } from './components/AIConciergeModal';
 import { Footer } from './components/Footer';
 import { AdminLayout } from './components/admin/AdminLayout';
+import { TravelerDashboard } from './components/TravelerDashboard';
 
 export function App() {
   // View Router State: 'public' | 'admin'
@@ -72,6 +73,7 @@ export function App() {
   const [activeTourDetail, setActiveTourDetail] = useState<TourPackage | null>(null);
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
   const [conciergeModalOpen, setConciergeModalOpen] = useState(false);
+  const [dashboardOpen, setDashboardOpen] = useState(false);
 
   // Inquiry pre-fill data
   const [inquiryTourTitle, setInquiryTourTitle] = useState<string | undefined>(undefined);
@@ -204,12 +206,22 @@ export function App() {
   return (
     <div className="min-h-screen bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 font-sans selection:bg-amber-500 selection:text-stone-950 flex flex-col">
       {/* Top Luxury Navigation */}
+      <TravelerDashboard 
+        isOpen={dashboardOpen} 
+        onClose={() => setDashboardOpen(false)} 
+        onOpenConcierge={() => setConciergeModalOpen(true)}
+      />
       <Navbar
         activeCurrency={activeCurrency}
+        onOpenDashboard={() => setDashboardOpen(true)}
         onSelectCurrency={setActiveCurrency}
         onOpenCustomPlanner={() => {
           const el = document.getElementById('custom-planner');
-          el?.scrollIntoView({ behavior: 'smooth' });
+          if (el) {
+            const yOffset = -70;
+            const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
         }}
         onOpenInquiryModal={(tourTitle) => {
           setInquiryTourTitle(tourTitle);

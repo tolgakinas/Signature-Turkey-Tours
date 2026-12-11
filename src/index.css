@@ -32,3 +32,18 @@
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-amber-500 dark:bg-[#D4AF37];
 }
+
+/* Prerendered agent-readable HTML (scripts/prerender.ts), shown until React mounts */
+#root > header,
+#root > main,
+#root > footer {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  line-height: 1.6;
+}
+#root > main h1 { font-size: 2rem; font-weight: 700; margin: 1rem 0; }
+#root > main h2 { font-size: 1.4rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+#root > main h3 { font-weight: 600; margin-top: 1rem; }
+#root > main ul { list-style: disc; padding-left: 1.5rem; }
+#root a { color: #b45309; }

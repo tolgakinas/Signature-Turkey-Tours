@@ -1,0 +1,62 @@
+# Signature Turkey Tours — static hosting rules (Apache / LiteSpeed).
+# Pages are prerendered to dist/ by scripts/prerender.ts:
+#   /            -> index.html  (+ index.md)
+#   /about       -> about.html  (+ about.md)
+#   /tours/<id>  -> tours/<id>.html (+ tours/<id>.md)
+
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+
+AddDefaultCharset UTF-8
+AddType "text/html; charset=utf-8" .html
+AddType "text/markdown; charset=utf-8" .md
+AddType "text/plain; charset=utf-8" .txt
+AddType "application/json; charset=utf-8" .json
+AddType "application/xml; charset=utf-8" .xml
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # MCP JSON-RPC endpoint (see api/mcp.php)
+  RewriteRule ^api/mcp/?$ api/mcp.php [L,QSA]
+
+  # Markdown for agents: "Accept: text/markdown" or "?format=markdown"
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^ - [E=WANTS_MD:1]
+  RewriteCond %{QUERY_STRING} (^|&)format=markdown(&|$) [NC]
+  RewriteRule ^ - [E=WANTS_MD:1]
+
+  RewriteCond %{ENV:WANTS_MD} =1
+  RewriteRule ^(index\.html)?$ index.md [L]
+
+  RewriteCond %{ENV:WANTS_MD} =1
+  RewriteCond %{DOCUMENT_ROOT}/$1.md -f
+  RewriteRule ^(.+?)/?$ $1.md [L]
+
+  # Prerendered HTML pages: /about -> about.html, /tours/x -> tours/x.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+
+  # SPA fallback for everything else that is not a real file
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # RFC 8288 Link header advertising agent resources on every HTML page
+  <FilesMatch "\.(html|md)$">
+    Header set Link "<https://signatureturkeytours.com/llms.txt>; rel=\"llms-txt\"; type=\"text/plain\", <https://signatureturkeytours.com/?format=markdown>; rel=\"alternate\"; type=\"text/markdown\", <https://signatureturkeytours.com/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", <https://signatureturkeytours.com/.well-known/mcp/server-card.json>; rel=\"mcp-server-card\"; type=\"application/json\""
+    Header merge Vary Accept
+  </FilesMatch>
+
+  <FilesMatch "\.(txt|json|xml|md)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>
+
+# Never serve the Node server bundle or build internals from a static host
+<FilesMatch "^(server\.cjs(\.map)?|spa-shell\.html|mcp-data\.json)$">
+  Require all denied
+</FilesMatch>

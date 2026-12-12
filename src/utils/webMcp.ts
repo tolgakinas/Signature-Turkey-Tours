@@ -21,6 +21,14 @@ export function registerWebMcpTools(getTours?: () => TourPackage[]): void {
       const retry = () => registerWebMcpTools(getTours);
       window.addEventListener('DOMContentLoaded', retry, { once: true });
       window.addEventListener('load', retry, { once: true });
+      // Agents and polyfills may install navigator.modelContext after load:
+      // keep checking for a short while so the tools still get registered.
+      let attempts = 0;
+      const timer = window.setInterval(() => {
+        attempts += 1;
+        retry();
+        if (registered || attempts >= 40) window.clearInterval(timer);
+      }, 250);
     }
     return;
   }

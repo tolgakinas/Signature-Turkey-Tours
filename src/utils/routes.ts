@@ -12,7 +12,8 @@ export type AppRoute =
   | { page: 'about' }
   | { page: 'contact' }
   | { page: 'terms' }
-  | { page: 'privacy' };
+  | { page: 'privacy' }
+  | { page: 'not-found' };
 
 export const PAGE_METADATA: Record<
   AppRoute['page'],
@@ -88,6 +89,11 @@ export const PAGE_METADATA: Record<
     breadcrumb: 'Privacy Policy',
     path: '/privacy',
   },
+  'not-found': {
+    title: 'Page Not Found (404) | Signature Turkey Tours',
+    breadcrumb: 'Page Not Found',
+    path: '/404',
+  },
 };
 
 export function parsePathname(pathname: string): AppRoute {
@@ -115,6 +121,7 @@ export function parsePathname(pathname: string): AppRoute {
   if (clean === '/contact') return { page: 'contact' };
   if (clean === '/terms') return { page: 'terms' };
   if (clean === '/privacy') return { page: 'privacy' };
+  if (clean === '/404' || clean === '/404.html') return { page: 'not-found' };
 
-  return { page: 'home' };
+  return { page: 'not-found' };
 }

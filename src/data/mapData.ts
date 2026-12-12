@@ -4,7 +4,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
   {
     id: 'istanbul',
     name: 'Istanbul Historic Peninsula & Bosphorus',
-    turkishName: 'İstanbul – Tarihi Yarımada & Boğaz',
+    turkishName: 'Istanbul – Historic Peninsula & Bosphorus',
     region: 'Marmara',
     category: 'UNESCO Wonder',
     x: 185,
@@ -33,7 +33,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
   {
     id: 'cappadocia',
     name: 'Cappadocia Valleys & Fairy Chimneys',
-    turkishName: 'Kapadokya – Peri Bacaları & Göreme',
+    turkishName: 'Cappadocia – Fairy Chimneys & Göreme',
     region: 'Central Anatolia',
     category: 'Cave & Balloon',
     x: 460,
@@ -63,7 +63,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
   {
     id: 'ephesus',
     name: 'Ephesus & Ancient Ionian Wonders',
-    turkishName: 'Efes Antik Kenti & Şirince',
+    turkishName: 'Ancient City of Ephesus & Şirince',
     region: 'Aegean',
     category: 'Ancient Monument',
     x: 135,
@@ -91,7 +91,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
   {
     id: 'pamukkale',
     name: 'Pamukkale Travertines & Hierapolis',
-    turkishName: 'Pamukkale Travertenleri & Hierapolis Antik Kenti',
+    turkishName: 'Pamukkale Travertines & Ancient Hierapolis',
     region: 'Aegean',
     category: 'Natural Wonder',
     x: 215,
@@ -118,7 +118,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
   {
     id: 'antalya',
     name: 'Antalya Turquoise Coast & Aspendos',
-    turkishName: 'Antalya – Kaleiçi & Aspendos Tiyatrosu',
+    turkishName: 'Antalya – Kaleiçi Old Town & Aspendos Theatre',
     region: 'Mediterranean',
     category: 'Coastal & Yachting',
     x: 290,
@@ -145,7 +145,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
   {
     id: 'bodrum',
     name: 'Bodrum Peninsula & St. Peter Castle',
-    turkishName: 'Bodrum & St. Peter Kalesi',
+    turkishName: 'Bodrum & Castle of St. Peter',
     region: 'Aegean',
     category: 'Coastal & Yachting',
     x: 125,
@@ -172,7 +172,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
   {
     id: 'kas-kekova',
     name: 'Kaş & Sunken City of Kekova',
-    turkishName: 'Kaş & Kekova Batık Şehir',
+    turkishName: 'Kaş & the Sunken City of Kekova',
     region: 'Mediterranean',
     category: 'Coastal & Yachting',
     x: 240,
@@ -199,7 +199,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
   {
     id: 'fethiye',
     name: 'Fethiye, Ölüdeniz & Ghost Town Kayaköy',
-    turkishName: 'Fethiye – Ölüdeniz & Kayaköy',
+    turkishName: 'Fethiye – Ölüdeniz & Kayaköy Ghost Village',
     region: 'Mediterranean',
     category: 'Natural Wonder',
     x: 195,
@@ -226,7 +226,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
   {
     id: 'gobeklitepe',
     name: 'Göbeklitepe & Şanlıurfa (Zero Point in Time)',
-    turkishName: 'Göbeklitepe – Tarihin Sıfır Noktası & Şanlıurfa',
+    turkishName: 'Göbeklitepe – Ground Zero of History & Şanlıurfa',
     region: 'Southeastern Anatolia',
     category: 'UNESCO Wonder',
     x: 650,
@@ -253,7 +253,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
   {
     id: 'nemrut',
     name: 'Mount Nemrut Giant Stone Heads of Gods',
-    turkishName: 'Nemrut Dağı – Tanrılar Mabedi',
+    turkishName: 'Mount Nemrut – Sanctuary of the Gods',
     region: 'Southeastern Anatolia',
     category: 'UNESCO Wonder',
     x: 620,
@@ -280,7 +280,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
   {
     id: 'konya',
     name: 'Konya & Whirling Dervish Mysticism',
-    turkishName: 'Konya – Mevlana Celaleddin-i Rumi',
+    turkishName: 'Konya – City of Rumi',
     region: 'Central Anatolia',
     category: 'UNESCO Wonder',
     x: 380,
@@ -307,7 +307,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
   {
     id: 'troy-gallipoli',
     name: 'Troy, Gallipoli & Canakkale Strait',
-    turkishName: 'Truva & Çanakkale Şehitlikleri',
+    turkishName: 'Troy & the Gallipoli Memorials',
     region: 'Marmara',
     category: 'Ancient Monument',
     x: 110,

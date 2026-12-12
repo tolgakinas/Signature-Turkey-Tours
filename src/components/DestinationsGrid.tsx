@@ -51,14 +51,14 @@ export const DestinationsGrid: React.FC<DestinationsGridProps> = ({
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-transparent" />
-                <div className="absolute top-3 left-3 px-2.5 py-1 rounded bg-white dark:bg-stone-900/80 backdrop-blur-md text-amber-700 dark:text-amber-300 text-xs font-bold uppercase border border-stone-300 dark:border-stone-700">
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded bg-white dark:bg-stone-900/80 backdrop-blur-md text-amber-700 dark:text-amber-300 text-[11px] font-semibold uppercase tracking-[0.12em] border border-stone-300 dark:border-stone-700">
                   {dest.turkishName}
                 </div>
                 <div className="absolute bottom-3 left-3 right-3">
-                  <h3 className="text-xl font-bold font-serif-luxury text-stone-900 dark:text-white">
+                  <h3 className="text-xl font-bold font-serif-luxury text-white">
                     {dest.name}
                   </h3>
-                  <div className="text-xs text-stone-600 dark:text-stone-300 line-clamp-1 mt-0.5">
+                  <div className="text-xs text-white/85 line-clamp-1 mt-0.5">
                     {dest.tagline}
                   </div>
                 </div>

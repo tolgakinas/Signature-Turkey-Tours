@@ -6,7 +6,7 @@ export const DESTINATIONS_DATA: Destination[] = [
   {
     id: 'istanbul',
     name: 'Istanbul',
-    turkishName: 'İstanbul',
+    turkishName: 'Istanbul',
     tagline: 'The Legendary Crossroads of Empires Where East Meets West',
     description: 'A city of eternal romance and grandeur spanning Europe and Asia. Explore Hagia Sophia, subterranean Byzantine cisterns, the Topkapi Palace Harem, and private sunset yacht cruises on the Bosphorus strait.',
     image: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1000&q=80',
@@ -24,7 +24,7 @@ export const DESTINATIONS_DATA: Destination[] = [
   {
     id: 'cappadocia',
     name: 'Cappadocia',
-    turkishName: 'Kapadokya',
+    turkishName: 'Cappadocia',
     tagline: 'Fairy Chimneys, Sunrise Balloons & Ancient Subterranean Cities',
     description: 'A surreal volcanic moonscape sculpted by wind and rain over millions of years. Sleep in luxury cave suites, float above honeycombed valleys at dawn in a hot air balloon, and descend into multi-level underground cities.',
     image: 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1000&q=80',
@@ -41,7 +41,7 @@ export const DESTINATIONS_DATA: Destination[] = [
   {
     id: 'ephesus',
     name: 'Ephesus & Aegean Coast',
-    turkishName: 'Efes & Ege',
+    turkishName: 'Ephesus & the Aegean',
     tagline: 'Greco-Roman Archaeological Marvels & Hillside Olive Groves',
     description: 'Once the second-largest city in the Roman Empire. Walk down intact marble streets, gaze upon the monumental Library of Celsus, marvel at the Roman Terrace Houses, and visit the serene House of the Virgin Mary.',
     image: 'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=1000&q=80',
@@ -75,7 +75,7 @@ export const DESTINATIONS_DATA: Destination[] = [
   {
     id: 'antalya',
     name: 'Antalya & Mediterranean Riviera',
-    turkishName: 'Antalya & Akdeniz',
+    turkishName: 'Antalya & the Mediterranean',
     tagline: 'Turquoise Waters, Roman Theatres & Majestic Taurus Mountain Cliffs',
     description: 'The crown jewel of the Turkish Riviera, boasting turquoise waters, Ottoman-era wooden mansions in Kaleiçi, dramatic cliffside waterfalls, and the acoustic perfection of the Aspendos Roman Amphitheatre.',
     image: 'https://images.unsplash.com/photo-1728603980950-ab5ec764aa1d?auto=format&fit=crop&w=1000&q=80',
@@ -92,7 +92,7 @@ export const DESTINATIONS_DATA: Destination[] = [
   {
     id: 'turquoise-coast',
     name: 'Bodrum & Turquoise Coast',
-    turkishName: 'Bodrum & Göcek & Kaş',
+    turkishName: 'Bodrum, Göcek & Kaş',
     tagline: 'Secluded Azure Bays, Wooden Gulet Sailing & Submerged Lycian Cities',
     description: 'Pine-fringed coves, glamorous seaside boutique resorts, secluded swimming bays, and the sunken ruins of Kekova accessible only by private boat charter.',
     image: 'https://images.unsplash.com/photo-1564166489229-dfb970a591bf?auto=format&fit=crop&w=1000&q=80',
@@ -109,7 +109,7 @@ export const DESTINATIONS_DATA: Destination[] = [
   {
     id: 'gobeklitepe',
     name: 'Göbeklitepe & Mesopotamia',
-    turkishName: 'Göbeklitepe & Güneydoğu',
+    turkishName: 'Göbeklitepe & Southeast Turkey',
     tagline: 'The 12,000-Year-Old Cradle of Mankind & UNESCO Culinary Capital',
     description: 'Step into prehistory at Göbeklitepe, the world’s oldest known temple that rewritten human history. Pair with Gaziantep—UNESCO World Capital of Gastronomy—for legendary pistachio baklava and kebabs.',
     image: 'https://images.unsplash.com/photo-1654346970959-efc9a1edbdc3?auto=format&fit=crop&w=1000&q=80',

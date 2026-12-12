@@ -295,23 +295,93 @@ export function wantsMarkdown(req: Request): boolean {
   return mdQ > 0 && mdQ >= htmlQ;
 }
 
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const LOGO_URL = `${SITE_URL}/logo.png`;
+
+/**
+ * Plain schema.org Organization node (exact "@type": "Organization", not only
+ * as part of a multi-type array) so every crawler and agent recognises it.
+ */
+export function buildOrganizationJsonLd() {
+  return {
+    "@type": "Organization",
+    "@id": ORGANIZATION_ID,
+    name: BUSINESS_INFO.name,
+    legalName: BUSINESS_INFO.legalName,
+    url: `${SITE_URL}/`,
+    logo: {
+      "@type": "ImageObject",
+      "@id": `${SITE_URL}/#logo`,
+      url: LOGO_URL,
+      contentUrl: LOGO_URL,
+      width: 512,
+      height: 512,
+      caption: BUSINESS_INFO.name,
+    },
+    image: { "@id": `${SITE_URL}/#logo` },
+    description: BUSINESS_INFO.description,
+    email: BUSINESS_INFO.email,
+    telephone: BUSINESS_INFO.telephone,
+    foundingDate: BUSINESS_INFO.foundedYear,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: BUSINESS_INFO.headquarters.streetAddress,
+      addressLocality: BUSINESS_INFO.headquarters.addressLocality,
+      addressRegion: BUSINESS_INFO.headquarters.addressRegion,
+      postalCode: BUSINESS_INFO.headquarters.postalCode,
+      addressCountry: BUSINESS_INFO.headquarters.addressCountry,
+    },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: BUSINESS_INFO.telephone,
+        email: BUSINESS_INFO.email,
+        contactType: "customer service",
+        availableLanguage: ["English", "Turkish"],
+        areaServed: "Worldwide",
+      },
+      {
+        "@type": "ContactPoint",
+        telephone: BUSINESS_INFO.telephone,
+        email: BUSINESS_INFO.email,
+        contactType: "reservations",
+        availableLanguage: ["English", "Turkish"],
+        areaServed: "Worldwide",
+      },
+    ],
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "license",
+      name: `TÜRSAB Class A Travel Agency License #${BUSINESS_INFO.tursabLicense}`,
+      recognizedBy: {
+        "@type": "Organization",
+        name: "Association of Turkish Travel Agencies (TÜRSAB)",
+        url: "https://www.tursab.org.tr",
+      },
+    },
+    sameAs: BUSINESS_INFO.sameAs,
+  };
+}
+
 /**
  * 9, 10, 11, 12, 14: Comprehensive JSON-LD graph
  */
 export function buildHomeJsonLd(tours: TourPackage[]) {
-  const orgId = `${SITE_URL}/#organization`;
+  const orgId = ORGANIZATION_ID;
   const siteId = `${SITE_URL}/#website`;
 
   return {
     "@context": "https://schema.org",
     "@graph": [
+      buildOrganizationJsonLd(),
       {
-        "@type": ["TravelAgency", "LocalBusiness", "Organization"],
-        "@id": orgId,
+        "@type": ["TravelAgency", "LocalBusiness"],
+        "@id": `${SITE_URL}/#travelagency`,
+        parentOrganization: { "@id": orgId },
         name: BUSINESS_INFO.name,
         legalName: BUSINESS_INFO.legalName,
         url: SITE_URL,
-        logo: `${SITE_URL}/favicon.ico`,
+        logo: LOGO_URL,
         image:
           "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&q=85",
         description: BUSINESS_INFO.description,
@@ -1187,7 +1257,15 @@ export function injectPageIntoHtml(
   const safeTitle = escapeHtml(page.title);
   const safeDesc = escapeHtml(page.description);
   const safeCanonical = escapeHtml(page.canonical);
-  const jsonLdScript = `<script type="application/ld+json">${safeJsonLd(page.jsonLd)}</script>`;
+  const pageJsonLd = safeJsonLd(page.jsonLd);
+  let jsonLdScript = `<script type="application/ld+json">${pageJsonLd}</script>`;
+  // Add the full Organization unless the page already carries it (with its logo)
+  if (!pageJsonLd.includes(`"contentUrl":"${LOGO_URL}"`)) {
+    jsonLdScript += `\n    <script type="application/ld+json">${safeJsonLd({
+      "@context": "https://schema.org",
+      ...buildOrganizationJsonLd(),
+    })}</script>`;
+  }
 
   let html = templateHtml;
 

@@ -121,6 +121,12 @@ AddCharset utf-8 .md .txt .json .xml .html
   # MCP JSON-RPC endpoint on static hosting (see public/api/mcp.php)
   RewriteRule ^api/mcp/?$ /api/mcp.php [L]
 
+  # Booking inquiries on static hosting (see public/api/inquiries.php)
+  RewriteRule ^api/inquiries/?$ /api/inquiries.php [L]
+
+  # Shared PHP code is included by the endpoints, never requested directly
+  RewriteRule ^api/lib/ - [F,L]
+
   # Always serve static agent-discovery files directly
   RewriteRule ^(\\.well-known/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|assets/) - [L]
 

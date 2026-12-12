@@ -227,44 +227,15 @@ function clean_str($v, int $max, string $default = ''): string {
 }
 
 function submit_inquiry($id, array $args, array $data): array {
-    $fullName = clean_str($args['fullName'] ?? null, 120);
-    $email = clean_str($args['email'] ?? null, 160);
-    if ($fullName === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        return text_result($id, 'Both fullName and a valid email address are required.', true);
+    require_once __DIR__ . '/lib/inquiry.php';
+    [$status, $body] = stt_process_inquiry($args, 'MCP agent endpoint');
+    if ($status !== 200) {
+        return text_result($id, $body['error'] ?? 'The inquiry could not be submitted.', true);
     }
-    $ref = 'STT-' . random_int(1000, 9999);
-    $fields = [
-        'Reference' => $ref,
-        'Name' => $fullName,
-        'Email' => $email,
-        'Phone/WhatsApp' => clean_str($args['phoneOrWhatsApp'] ?? null, 40, '-'),
-        'Tour' => clean_str($args['tourName'] ?? null, 160, 'Custom Bespoke Itinerary'),
-        'Travel date' => clean_str($args['travelDate'] ?? null, 40, 'Flexible'),
-        'Travelers' => (string) min(30, max(1, (int) ($args['travelersCount'] ?? 0) ?: 2)),
-        'Tier' => tier_arg($args['accommodationTier'] ?? null, 'comfort'),
-        'Special requests' => is_string($args['specialRequests'] ?? null) ? mb_substr(trim($args['specialRequests']), 0, 1000) : '',
-        'Source' => 'MCP agent endpoint',
-    ];
-    $lines = [];
-    foreach ($fields as $k => $v) $lines[] = "$k: $v";
-
-    $to = $data['business']['email'];
-    $sent = function_exists('mail') && @mail(
-        $to,
-        "New agent inquiry $ref — $fullName",
-        implode("\n", $lines),
-        "From: Signature Turkey Tours <$to>\r\nReply-To: $email\r\nContent-Type: text/plain; charset=utf-8"
-    );
-
-    if (!$sent) {
-        return text_result($id, [
-            'success' => false,
-            'message' => "The inquiry could not be delivered automatically. Please email $to or message WhatsApp " . $data['business']['telephoneDisplay'] . ' directly.',
-        ], true);
-    }
+    $email = stt_str($args['email'] ?? null, 160);
     return text_result($id, [
         'success' => true,
-        'referenceId' => $ref,
-        'message' => "Inquiry #$ref received. A Signature Turkey Tours specialist will respond to $email within 2 hours.",
+        'referenceId' => $body['referenceId'],
+        'message' => "Inquiry #{$body['referenceId']} received. A Signature Turkey Tours specialist will respond to $email within 2 hours.",
     ]);
 }

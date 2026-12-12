@@ -132,7 +132,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     >
       {/* Row 1: brand + contact */}
       <div className="border-b border-stone-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[112px] lg:h-[148px] flex items-center justify-between gap-4">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-[68px] lg:h-[84px] flex items-center justify-between gap-6">
           <a
             href="/"
             onClick={(e) => go(e, '/')}
@@ -140,13 +140,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label="Signature Turkey Tours Home"
           >
             <img
-              src="/assets/aistudio/Signature_Turkey_Tours_logo_c030145f.png"
+              src="/assets/aistudio/signature-logo-tight.png"
               alt="Signature Turkey Tours"
-              className="h-24 lg:h-[124px] w-auto object-contain"
+              width={900}
+              height={435}
+              className="h-11 lg:h-[62px] w-auto object-contain"
             />
           </a>
 
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-7">
             {CurrencySelect}
 
             {user ? (
@@ -179,13 +181,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             )}
 
-            <div className="flex items-center gap-2 text-[13px] text-stone-600">
+            <div className="flex items-center gap-2.5 text-[13px] text-stone-600">
               <span>Speak to a specialist</span>
               <a
                 href={PHONE_HREF}
-                className="flex items-center gap-1.5 text-stone-900 font-semibold text-[17px] font-serif hover:text-sage"
+                className="flex items-center gap-1.5 text-stone-800 font-semibold text-[17px] tracking-[0.01em] whitespace-nowrap hover:text-sage"
               >
-                <Phone className="w-4 h-4" />
+                <Phone className="w-[18px] h-[18px] fill-current stroke-none" />
                 {PHONE_DISPLAY}
               </a>
               <span className="text-stone-400">or</span>
@@ -195,7 +197,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               id="tailor-trip-nav-btn"
               onClick={() => onOpenInquiryModal('Tailor-made Turkey journey')}
-              className="btn-azure !px-5 !py-2.5"
+              className="btn-azure !px-5 !py-2.5 whitespace-nowrap"
             >
               Request a Quote
             </button>
@@ -227,8 +229,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Row 2: primary navigation strip */}
       <div className="hidden lg:block bg-mist">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-11 flex items-center justify-between">
-          <nav aria-label="Main navigation" className="flex items-center gap-5 xl:gap-7">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-[50px] flex items-center justify-between">
+          <nav aria-label="Main navigation" className="flex items-center gap-[18px] xl:gap-7">
             {PRIMARY_LINKS.map((link) => {
               const isActive = activeSection === link.pageKey;
               return (
@@ -237,8 +239,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   href={link.href}
                   onClick={(e) => go(e, link.href)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative text-[11.5px] uppercase tracking-[0.14em] whitespace-nowrap py-3 transition-colors ${
-                    isActive ? 'text-stone-950 font-semibold' : 'text-stone-700 hover:text-stone-950'
+                  className={`relative text-[12px] xl:text-[13px] uppercase tracking-[0.11em] whitespace-nowrap py-[15px] transition-colors ${
+                    isActive ? 'text-stone-950 font-semibold' : 'text-stone-800 hover:text-stone-950'
                   }`}
                 >
                   {link.label}
@@ -250,23 +252,31 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </nav>
 
-          <div className="flex items-center gap-5 shrink-0 pl-4">
+          <div className="flex items-center gap-2 shrink-0 pl-4">
             <button
               type="button"
               onClick={onOpenCustomPlanner}
-              className="flex items-center gap-1.5 whitespace-nowrap text-[11.5px] uppercase tracking-[0.14em] text-stone-700 hover:text-stone-950 cursor-pointer"
+              title="Trip Planner"
+              aria-label="Open the trip planner"
+              className="group relative flex items-center justify-center h-9 w-9 bg-white text-stone-800 hover:text-sage cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-sage" />
-              Trip Planner
+              <Sparkles className="w-[18px] h-[18px]" />
+              <span className="pointer-events-none absolute top-full right-0 mt-2 whitespace-nowrap bg-charcoal text-white text-[11px] tracking-[0.08em] uppercase px-2.5 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity z-50">
+                Trip Planner
+              </span>
             </button>
             <button
               type="button"
               id="concierge-nav-btn"
               onClick={onOpenConcierge}
-              className="flex items-center gap-1.5 whitespace-nowrap text-[11.5px] uppercase tracking-[0.14em] text-stone-700 hover:text-stone-950 cursor-pointer"
+              title="Ask Aylin"
+              aria-label="Ask Aylin, our AI travel concierge"
+              className="group relative flex items-center justify-center h-9 w-9 bg-white text-stone-800 hover:text-sage cursor-pointer"
             >
-              <MessageSquare className="w-3.5 h-3.5 text-sage" />
-              Ask Aylin
+              <MessageSquare className="w-[18px] h-[18px]" />
+              <span className="pointer-events-none absolute top-full right-0 mt-2 whitespace-nowrap bg-charcoal text-white text-[11px] tracking-[0.08em] uppercase px-2.5 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity z-50">
+                Ask Aylin
+              </span>
             </button>
           </div>
         </div>
@@ -274,7 +284,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[112px] bottom-0 bg-white overflow-y-auto border-t border-stone-200">
+        <div className="lg:hidden fixed inset-x-0 top-[68px] bottom-0 bg-white overflow-y-auto border-t border-stone-200">
           <nav aria-label="Mobile navigation" className="px-5 py-4">
             {[...PRIMARY_LINKS, ...MOBILE_EXTRA_LINKS].map((link) => {
               const isActive = activeSection === link.pageKey;

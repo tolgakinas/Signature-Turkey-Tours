@@ -25,15 +25,12 @@ export const BUSINESS_INFO = {
   reviewCount: "450",
   foundedYear: "2014",
   headquarters: {
-    streetAddress: "Divanyolu Cad. No: 48, Sultanahmet",
-    addressLocality: "Fatih, Istanbul",
+    streetAddress: "Blackout 211-67",
+    addressLocality: "Şişli",
     addressRegion: "Istanbul",
-    postalCode: "34122",
     addressCountry: "TR",
-    latitude: 41.0082,
-    longitude: 28.9784,
   },
-  cappadociaOffice: "Bilal Köyü Yolu, Göreme, Nevşehir, Turkey",
+  addressDisplay: "Blackout 211-67, Şişli, Istanbul, Türkiye",
   sameAs: [
     "https://www.instagram.com/signatureturkeytours",
     "https://www.facebook.com/signatureturkeytours",
@@ -199,7 +196,7 @@ export function buildLlmsTxt(
 
 > ${BUSINESS_INFO.description}
 
-Signature Turkey Tours is an Association of Turkish Travel Agencies (TÜRSAB Class A #${BUSINESS_INFO.tursabLicense}) licensed luxury tour operator headquartered in Istanbul with a regional operations office in Göreme, Cappadocia. Every journey is 100% private with Ministry-licensed scholar historian guides, chauffeured Mercedes-Benz VIP vehicles, skip-the-line museum passes, domestic flight coordination, and 24/7 on-ground WhatsApp concierge support.
+Signature Turkey Tours is an Association of Turkish Travel Agencies (TÜRSAB Class A #${BUSINESS_INFO.tursabLicense}) licensed luxury tour operator based in Şişli, Istanbul. Every journey is 100% private with Ministry-licensed scholar historian guides, chauffeured Mercedes-Benz VIP vehicles, skip-the-line museum passes, domestic flight coordination, and 24/7 on-ground WhatsApp concierge support.
 
 ## Core Pages
 
@@ -214,7 +211,7 @@ Signature Turkey Tours is an Association of Turkish Travel Agencies (TÜRSAB Cla
 - [Turkey Travel Guide & FAQs](${SITE_URL}/guide): Visas, best seasons, packing advice, domestic flights, and logistics answers.
 - [AI Custom Itinerary Builder](${SITE_URL}/custom-planner): Interactive bespoke trip designer with instant multi-currency pricing.
 - [About Signature Turkey Tours](${SITE_URL}/about): Company heritage, TÜRSAB #${BUSINESS_INFO.tursabLicense} licensing, private scholar guides, and safety standards.
-- [Contact & Concierge](${SITE_URL}/contact): Direct email, 24/7 WhatsApp/telephone concierge, Istanbul HQ & Cappadocia office addresses.
+- [Contact & Concierge](${SITE_URL}/contact): Direct email, 24/7 WhatsApp/telephone concierge, office address.
 - [Terms of Service](${SITE_URL}/terms): Booking deposit policy, cancellation terms, weather refund guarantee for Cappadocia balloons, and travel insurance guidance.
 - [Privacy Policy](${SITE_URL}/privacy): Data protection, KVKK & GDPR compliance, and inquiry handling practices.
 
@@ -245,8 +242,7 @@ ${expLines}
 
 - Email: ${BUSINESS_INFO.email}
 - Phone / 24/7 WhatsApp: ${BUSINESS_INFO.telephoneDisplay}
-- Istanbul HQ: ${BUSINESS_INFO.headquarters.streetAddress}, ${BUSINESS_INFO.headquarters.addressLocality}, ${BUSINESS_INFO.headquarters.postalCode}, Turkey
-- Cappadocia Office: ${BUSINESS_INFO.cappadociaOffice}
+- Address: ${BUSINESS_INFO.addressDisplay}
 `;
 }
 
@@ -328,7 +324,6 @@ export function buildOrganizationJsonLd() {
       streetAddress: BUSINESS_INFO.headquarters.streetAddress,
       addressLocality: BUSINESS_INFO.headquarters.addressLocality,
       addressRegion: BUSINESS_INFO.headquarters.addressRegion,
-      postalCode: BUSINESS_INFO.headquarters.postalCode,
       addressCountry: BUSINESS_INFO.headquarters.addressCountry,
     },
     contactPoint: [
@@ -398,13 +393,7 @@ export function buildHomeJsonLd(tours: TourPackage[]) {
           streetAddress: BUSINESS_INFO.headquarters.streetAddress,
           addressLocality: BUSINESS_INFO.headquarters.addressLocality,
           addressRegion: BUSINESS_INFO.headquarters.addressRegion,
-          postalCode: BUSINESS_INFO.headquarters.postalCode,
           addressCountry: BUSINESS_INFO.headquarters.addressCountry,
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: BUSINESS_INFO.headquarters.latitude,
-          longitude: BUSINESS_INFO.headquarters.longitude,
         },
         contactPoint: [
           {
@@ -530,7 +519,7 @@ export interface RenderedPage {
 
 function buildNavFooterHtml(): { nav: string; footer: string } {
   const nav = `<header><nav aria-label="Main navigation"><a href="/">Signature Turkey Tours</a> | <a href="/tours">Tours</a> | <a href="/destinations">Destinations</a> | <a href="/map">Map</a> | <a href="/balloons">Balloons</a> | <a href="/tiers">Hotel Tiers</a> | <a href="/experiences">Experiences</a> | <a href="/reviews">Reviews</a> | <a href="/guide">Travel Guide</a> | <a href="/custom-planner">Custom Planner</a> | <a href="/about">About</a> | <a href="/contact">Contact</a></nav></header>`;
-  const footer = `<footer><p>Signature Turkey Tours — TÜRSAB Class A Licensed Tour Operator #${BUSINESS_INFO.tursabLicense}. Istanbul HQ: ${escapeHtml(BUSINESS_INFO.headquarters.streetAddress)}, ${escapeHtml(BUSINESS_INFO.headquarters.addressLocality)}, Turkey. Cappadocia Office: ${escapeHtml(BUSINESS_INFO.cappadociaOffice)}.</p><p>Contact: <a href="${BUSINESS_INFO.telephoneHref}">${BUSINESS_INFO.telephoneDisplay}</a> | <a href="mailto:${BUSINESS_INFO.email}">${BUSINESS_INFO.email}</a></p><nav aria-label="Legal and company links"><a href="/tours">Tours</a> | <a href="/destinations">Destinations</a> | <a href="/about">About Us</a> | <a href="/contact">Contact</a> | <a href="/terms">Terms of Service</a> | <a href="/privacy">Privacy Policy</a> | <a href="/llms.txt">llms.txt</a> | <a href="/sitemap.xml">Sitemap</a></nav></footer>`;
+  const footer = `<footer><p>Signature Turkey Tours — TÜRSAB Class A Licensed Tour Operator #${BUSINESS_INFO.tursabLicense}. Address: ${escapeHtml(BUSINESS_INFO.addressDisplay)}.</p><p>Contact: <a href="${BUSINESS_INFO.telephoneHref}">${BUSINESS_INFO.telephoneDisplay}</a> | <a href="mailto:${BUSINESS_INFO.email}">${BUSINESS_INFO.email}</a></p><nav aria-label="Legal and company links"><a href="/tours">Tours</a> | <a href="/destinations">Destinations</a> | <a href="/about">About Us</a> | <a href="/contact">Contact</a> | <a href="/terms">Terms of Service</a> | <a href="/privacy">Privacy Policy</a> | <a href="/llms.txt">llms.txt</a> | <a href="/sitemap.xml">Sitemap</a></nav></footer>`;
   return { nav, footer };
 }
 
@@ -552,7 +541,7 @@ export function buildPageData(
     const title = "About Us | Signature Turkey Tours — TÜRSAB #15764-A";
     const description =
       "Learn about Signature Turkey Tours, a TÜRSAB Class A (#15764-A) licensed luxury private tour operator in Istanbul and Cappadocia.";
-    const bodyHtml = `${nav}<main><h1>About Signature Turkey Tours</h1><p>Signature Turkey Tours is a boutique, TÜRSAB Class A licensed tour operator (#${BUSINESS_INFO.tursabLicense}) crafting 100% private journeys across Turkey since ${BUSINESS_INFO.foundedYear}. Rated ${BUSINESS_INFO.ratingValue}/5.0 across ${BUSINESS_INFO.reviewCount}+ verified travelers.</p><h2>Our Private Travel Philosophy</h2><ul><li>Ministry-licensed scholar historian guides specializing in Byzantine, Ottoman, and Greco-Roman heritage.</li><li>Private chauffeured Mercedes-Benz VIP Sprinter and Vito vehicles with Wi-Fi and refreshments.</li><li>Handpicked 4-star heritage boutiques, Cappadocia luxury cave suites, and 5-star Bosphorus palaces.</li><li>100% weather safety refund guarantee for Cappadocia sunrise hot air balloon flights.</li><li>24/7 on-ground concierge offices in Sultanahmet (Istanbul) and Göreme (Cappadocia).</li></ul><h2>Licensing &amp; Offices</h2><p>Istanbul Headquarters: ${escapeHtml(BUSINESS_INFO.headquarters.streetAddress)}, ${escapeHtml(BUSINESS_INFO.headquarters.addressLocality)}, ${BUSINESS_INFO.headquarters.postalCode}, Turkey. Cappadocia Office: ${escapeHtml(BUSINESS_INFO.cappadociaOffice)}.</p><p>Direct Concierge: <a href="${BUSINESS_INFO.telephoneHref}">${BUSINESS_INFO.telephoneDisplay}</a> | <a href="mailto:${BUSINESS_INFO.email}">${BUSINESS_INFO.email}</a></p></main>${footer}`;
+    const bodyHtml = `${nav}<main><h1>About Signature Turkey Tours</h1><p>Signature Turkey Tours is a boutique, TÜRSAB Class A licensed tour operator (#${BUSINESS_INFO.tursabLicense}) crafting 100% private journeys across Turkey since ${BUSINESS_INFO.foundedYear}. Rated ${BUSINESS_INFO.ratingValue}/5.0 across ${BUSINESS_INFO.reviewCount}+ verified travelers.</p><h2>Our Private Travel Philosophy</h2><ul><li>Ministry-licensed scholar historian guides specializing in Byzantine, Ottoman, and Greco-Roman heritage.</li><li>Private chauffeured Mercedes-Benz VIP Sprinter and Vito vehicles with Wi-Fi and refreshments.</li><li>Handpicked 4-star heritage boutiques, Cappadocia luxury cave suites, and 5-star Bosphorus palaces.</li><li>100% weather safety refund guarantee for Cappadocia sunrise hot air balloon flights.</li><li>24/7 on-ground concierge offices in Sultanahmet (Istanbul) and Göreme (Cappadocia).</li></ul><h2>Licensing &amp; Office</h2><p>Address: ${escapeHtml(BUSINESS_INFO.addressDisplay)}.</p><p>Direct Concierge: <a href="${BUSINESS_INFO.telephoneHref}">${BUSINESS_INFO.telephoneDisplay}</a> | <a href="mailto:${BUSINESS_INFO.email}">${BUSINESS_INFO.email}</a></p></main>${footer}`;
     const markdown = `# About Signature Turkey Tours
 
 Signature Turkey Tours is a TÜRSAB Class A licensed tour operator (#${BUSINESS_INFO.tursabLicense}) crafting 100% private journeys across Turkey since ${BUSINESS_INFO.foundedYear}, rated ${BUSINESS_INFO.ratingValue}/5.0 from ${BUSINESS_INFO.reviewCount}+ verified travelers.
@@ -564,9 +553,8 @@ Signature Turkey Tours is a TÜRSAB Class A licensed tour operator (#${BUSINESS_
 - 100% weather safety refund guarantee for Cappadocia hot air balloon flights
 - 24/7 on-ground concierge in Istanbul and Cappadocia
 
-## Offices & Contact
-- **Istanbul HQ**: ${BUSINESS_INFO.headquarters.streetAddress}, ${BUSINESS_INFO.headquarters.addressLocality}, ${BUSINESS_INFO.headquarters.postalCode}, Turkey
-- **Cappadocia Office**: ${BUSINESS_INFO.cappadociaOffice}
+## Office & Contact
+- **Address**: ${BUSINESS_INFO.addressDisplay}
 - **Phone / WhatsApp**: ${BUSINESS_INFO.telephoneDisplay}
 - **Email**: ${BUSINESS_INFO.email}
 `;
@@ -593,15 +581,14 @@ Signature Turkey Tours is a TÜRSAB Class A licensed tour operator (#${BUSINESS_
     const title = "Contact & 24/7 Concierge | Signature Turkey Tours";
     const description =
       "Contact Signature Turkey Tours 24/7 concierge by email, phone, or WhatsApp for tailored private Turkey itineraries and instant quotations.";
-    const bodyHtml = `${nav}<main><h1>Contact Signature Turkey Tours</h1><p>Speak directly with our Istanbul and Cappadocia private travel specialists. Typical quotation response time is under 2 hours.</p><h2>Direct Machine-Readable Contact Details</h2><ul><li>Email: <a href="mailto:${BUSINESS_INFO.email}">${BUSINESS_INFO.email}</a></li><li>Telephone / 24/7 WhatsApp: <a href="${BUSINESS_INFO.telephoneHref}">${BUSINESS_INFO.telephoneDisplay}</a></li><li>Istanbul HQ: ${escapeHtml(BUSINESS_INFO.headquarters.streetAddress)}, ${escapeHtml(BUSINESS_INFO.headquarters.addressLocality)}, ${BUSINESS_INFO.headquarters.postalCode}, Turkey</li><li>Cappadocia Office: ${escapeHtml(BUSINESS_INFO.cappadociaOffice)}</li><li>TÜRSAB License: Class A #${BUSINESS_INFO.tursabLicense}</li></ul><h2>Request a Tailored Private Tour Quote</h2><form action="/api/inquiries" method="post" toolname="request_private_tour_quote" tooldescription="Submit a bespoke private Turkey tour booking inquiry for a tailored quotation"><label>Full Name <input name="fullName" type="text" required /></label><label>Email <input name="email" type="email" required /></label><label>Phone / WhatsApp <input name="phoneOrWhatsApp" type="tel" /></label><label>Tour Interest <input name="tourName" type="text" value="10-Day Classic Signature Turkey Tour" /></label><label>Notes <textarea name="specialRequests"></textarea></label><button type="submit">Send Private Inquiry</button></form></main>${footer}`;
+    const bodyHtml = `${nav}<main><h1>Contact Signature Turkey Tours</h1><p>Speak directly with our Istanbul and Cappadocia private travel specialists. Typical quotation response time is under 2 hours.</p><h2>Direct Machine-Readable Contact Details</h2><ul><li>Email: <a href="mailto:${BUSINESS_INFO.email}">${BUSINESS_INFO.email}</a></li><li>Telephone / 24/7 WhatsApp: <a href="${BUSINESS_INFO.telephoneHref}">${BUSINESS_INFO.telephoneDisplay}</a></li><li>Address: ${escapeHtml(BUSINESS_INFO.addressDisplay)}</li><li>TÜRSAB License: Class A #${BUSINESS_INFO.tursabLicense}</li></ul><h2>Request a Tailored Private Tour Quote</h2><form action="/api/inquiries" method="post" toolname="request_private_tour_quote" tooldescription="Submit a bespoke private Turkey tour booking inquiry for a tailored quotation"><label>Full Name <input name="fullName" type="text" required /></label><label>Email <input name="email" type="email" required /></label><label>Phone / WhatsApp <input name="phoneOrWhatsApp" type="tel" /></label><label>Tour Interest <input name="tourName" type="text" value="10-Day Classic Signature Turkey Tour" /></label><label>Notes <textarea name="specialRequests"></textarea></label><button type="submit">Send Private Inquiry</button></form></main>${footer}`;
     const markdown = `# Contact Signature Turkey Tours
 
 Reach our Istanbul & Cappadocia private travel specialists 24/7. Formal proposals are delivered within 2 hours.
 
 - **Email**: ${BUSINESS_INFO.email}
 - **Phone / 24/7 WhatsApp**: ${BUSINESS_INFO.telephoneDisplay}
-- **Istanbul HQ**: ${BUSINESS_INFO.headquarters.streetAddress}, ${BUSINESS_INFO.headquarters.addressLocality}, ${BUSINESS_INFO.headquarters.postalCode}, Turkey
-- **Cappadocia Office**: ${BUSINESS_INFO.cappadociaOffice}
+- **Address**: ${BUSINESS_INFO.addressDisplay}
 - **TÜRSAB License**: Class A #${BUSINESS_INFO.tursabLicense}
 
 Submit inquiries programmatically via \`POST ${SITE_URL}/api/inquiries\` or through our MCP server at \`${SITE_URL}/api/mcp\`.
@@ -1159,7 +1146,7 @@ Design a 100% private Turkey itinerary tailored to your preferred regions, pace,
 
   const topReview = REVIEWS_DATA[0];
 
-  const bodyHtml = `${nav}<main><h1>Signature Turkey Tours — Luxury &amp; Bespoke Private Tours of Turkey</h1><p>${escapeHtml(BUSINESS_INFO.description)} Rated ${BUSINESS_INFO.ratingValue}/5.0 from ${BUSINESS_INFO.reviewCount}+ verified travelers. Every itinerary includes dedicated Ministry-licensed scholar historian guides, private chauffeured Mercedes-Benz VIP vehicles, skip-the-line admissions, domestic flights, and 24/7 concierge support.</p><section id="tours"><h2>Signature Private Turkey Itineraries</h2>${toursListHtml}</section><section id="destinations"><h2>Featured Turkey Destinations</h2><ul>${destinationsHtml}</ul></section><section id="experiences"><h2>Curated Private Experiences</h2><ul>${experiencesHtml}</ul></section><section id="tiers"><h2>Accommodation Tiers</h2><ul><li><strong>Classic Tier ($280–$380/day/person):</strong> Handpicked 4-star heritage boutique hotels.</li><li><strong>Comfort Tier ($420–$560/day/person):</strong> Superior boutique stays, luxury Cappadocia cave suites, and 5-star coastal rooms.</li><li><strong>Luxury Sultan Tier ($680–$1,100+/day/person):</strong> Iconic properties including Çırağan Palace Kempinski, Four Seasons Bosphorus, and Museum Hotel Relais &amp; Châteaux.</li></ul></section><section id="reviews"><h2>Verified Traveler Reviews</h2><blockquote>"${escapeHtml(topReview.reviewText)}" — ${escapeHtml(topReview.author)}, ${escapeHtml(topReview.location)} (5/5)</blockquote></section><section id="guide"><h2>Frequently Asked Questions</h2><dl>${faqsHtml}</dl></section><section id="contact-summary"><h2>Plan Your Private Turkey Journey</h2><p>Reach our Istanbul HQ (${escapeHtml(BUSINESS_INFO.headquarters.streetAddress)}, ${escapeHtml(BUSINESS_INFO.headquarters.addressLocality)}) or Cappadocia office (${escapeHtml(BUSINESS_INFO.cappadociaOffice)}) 24/7 via phone/WhatsApp <a href="${BUSINESS_INFO.telephoneHref}">${BUSINESS_INFO.telephoneDisplay}</a> or email <a href="mailto:${BUSINESS_INFO.email}">${BUSINESS_INFO.email}</a>.</p><form action="/api/inquiries" method="post" toolname="request_private_tour_quote" tooldescription="Request a bespoke private Turkey tour quotation from Signature Turkey Tours"><input name="fullName" type="text" placeholder="Full Name" required /><input name="email" type="email" placeholder="Email Address" required /><input name="tourName" type="text" value="10-Day Classic Signature Turkey Tour" /><button type="submit">Request Tailored Quote</button></form></section></main>${footer}`;
+  const bodyHtml = `${nav}<main><h1>Signature Turkey Tours — Luxury &amp; Bespoke Private Tours of Turkey</h1><p>${escapeHtml(BUSINESS_INFO.description)} Rated ${BUSINESS_INFO.ratingValue}/5.0 from ${BUSINESS_INFO.reviewCount}+ verified travelers. Every itinerary includes dedicated Ministry-licensed scholar historian guides, private chauffeured Mercedes-Benz VIP vehicles, skip-the-line admissions, domestic flights, and 24/7 concierge support.</p><section id="tours"><h2>Signature Private Turkey Itineraries</h2>${toursListHtml}</section><section id="destinations"><h2>Featured Turkey Destinations</h2><ul>${destinationsHtml}</ul></section><section id="experiences"><h2>Curated Private Experiences</h2><ul>${experiencesHtml}</ul></section><section id="tiers"><h2>Accommodation Tiers</h2><ul><li><strong>Classic Tier ($280–$380/day/person):</strong> Handpicked 4-star heritage boutique hotels.</li><li><strong>Comfort Tier ($420–$560/day/person):</strong> Superior boutique stays, luxury Cappadocia cave suites, and 5-star coastal rooms.</li><li><strong>Luxury Sultan Tier ($680–$1,100+/day/person):</strong> Iconic properties including Çırağan Palace Kempinski, Four Seasons Bosphorus, and Museum Hotel Relais &amp; Châteaux.</li></ul></section><section id="reviews"><h2>Verified Traveler Reviews</h2><blockquote>"${escapeHtml(topReview.reviewText)}" — ${escapeHtml(topReview.author)}, ${escapeHtml(topReview.location)} (5/5)</blockquote></section><section id="guide"><h2>Frequently Asked Questions</h2><dl>${faqsHtml}</dl></section><section id="contact-summary"><h2>Plan Your Private Turkey Journey</h2><p>Reach our Istanbul office (${escapeHtml(BUSINESS_INFO.addressDisplay)}) 24/7 via phone/WhatsApp <a href="${BUSINESS_INFO.telephoneHref}">${BUSINESS_INFO.telephoneDisplay}</a> or email <a href="mailto:${BUSINESS_INFO.email}">${BUSINESS_INFO.email}</a>.</p><form action="/api/inquiries" method="post" toolname="request_private_tour_quote" tooldescription="Request a bespoke private Turkey tour quotation from Signature Turkey Tours"><input name="fullName" type="text" placeholder="Full Name" required /><input name="email" type="email" placeholder="Email Address" required /><input name="tourName" type="text" value="10-Day Classic Signature Turkey Tour" /><button type="submit">Request Tailored Quote</button></form></section></main>${footer}`;
 
   const markdown = `# Signature Turkey Tours — Luxury & Bespoke Private Tours of Turkey
 
@@ -1196,8 +1183,7 @@ ${FAQS_DATA.slice(0, 5)
 - **Privacy Policy**: ${SITE_URL}/privacy
 - **Email**: ${BUSINESS_INFO.email}
 - **Phone / 24/7 WhatsApp**: ${BUSINESS_INFO.telephoneDisplay}
-- **Istanbul HQ**: ${BUSINESS_INFO.headquarters.streetAddress}, ${BUSINESS_INFO.headquarters.addressLocality}, ${BUSINESS_INFO.headquarters.postalCode}, Turkey
-- **Cappadocia Office**: ${BUSINESS_INFO.cappadociaOffice}
+- **Address**: ${BUSINESS_INFO.addressDisplay}
 - **Agent Discovery**: [llms.txt](${SITE_URL}/llms.txt) | [Sitemap](${SITE_URL}/sitemap.xml) | [MCP Server Card](${SITE_URL}/.well-known/mcp/server-card.json)
 `;
 
@@ -1524,7 +1510,7 @@ export const MCP_RESOURCES = [
   {
     uri: "stt://company/info",
     name: "Company Licensing & Contact Information",
-    description: "TÜRSAB #15764-A licensing, Istanbul HQ, Cappadocia office, and 24/7 contact channels.",
+    description: "TÜRSAB #15764-A licensing, office address, and 24/7 contact channels.",
     mimeType: "application/json",
   },
 ];

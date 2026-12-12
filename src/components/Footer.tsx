@@ -154,7 +154,7 @@ export const Footer: React.FC<FooterProps> = ({
             <img
               src="/assets/aistudio/Signature_Turkey_Tours_logo_c030145f.png"
               alt="Signature Turkey Tours"
-              className="h-16 w-auto object-contain"
+              className="h-32 w-auto object-contain"
             />
           </a>
           <div className="mt-4 flex items-center justify-center gap-2 text-[13px] font-semibold">
@@ -169,12 +169,11 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
       </div>
 
-      {/* Offices + legal */}
+      {/* Office + legal */}
       <div className="border-t border-white/10">
         <div className="max-w-6xl mx-auto px-6 py-7 text-center text-[12.5px] text-white/65 space-y-2">
-          <p className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
-            <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Istanbul: Divanyolu Cad. No: 48, Sultanahmet, Fatih</span>
-            <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Cappadocia: Bilal Köyü Yolu, Göreme, Nevşehir</span>
+          <p className="inline-flex items-center justify-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5" /> Blackout 211-67, Şişli, Istanbul, Türkiye
           </p>
           <p>
             &copy; {new Date().getFullYear()} Signature Turkey Tours. All rights reserved.

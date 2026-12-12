@@ -117,7 +117,7 @@ export const InfoPageView: React.FC<InfoPageViewProps> = ({
               About Signature Turkey Tours
             </h1>
             <p className="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed">
-              Founded in 2014 and headquartered in historic Sultanahmet, Istanbul with an operations office in Göreme, Cappadocia, Signature Turkey Tours crafts 100% private, tailor-made journeys across Turkey. Rated 5.0/5.0 across 450+ verified travelers, we pair academic-level licensed historian guides with private chauffeured Mercedes-Benz VIP vehicles and handpicked boutique heritage hotels.
+              Founded in 2014 and based in Şişli, Istanbul, Signature Turkey Tours crafts 100% private, tailor-made journeys across Turkey. Rated 5.0/5.0 across 450+ verified travelers, we pair academic-level licensed historian guides with private chauffeured Mercedes-Benz VIP vehicles and handpicked boutique heritage hotels.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
@@ -142,9 +142,8 @@ export const InfoPageView: React.FC<InfoPageViewProps> = ({
             </div>
 
             <div className="p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-2 text-xs">
-              <h2 className="text-base font-bold text-stone-900 dark:text-white">Offices &amp; Direct Contact</h2>
-              <p><strong>Istanbul HQ:</strong> Divanyolu Cad. No: 48, Sultanahmet, Fatih, 34122 Istanbul, Turkey</p>
-              <p><strong>Cappadocia Office:</strong> Bilal Köyü Yolu, Göreme, Nevşehir, Turkey</p>
+              <h2 className="text-base font-bold text-stone-900 dark:text-white">Office &amp; Direct Contact</h2>
+              <p><strong>Address:</strong> Blackout 211-67, Şişli, Istanbul, Türkiye</p>
               <p>
                 <strong>Phone / WhatsApp:</strong>{' '}
                 <a href="tel:+905448362845" className="text-amber-700 dark:text-amber-400 font-semibold hover:underline">
@@ -187,15 +186,8 @@ export const InfoPageView: React.FC<InfoPageViewProps> = ({
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-bold text-stone-900 dark:text-white">Istanbul Headquarters</div>
-                    <div className="text-stone-500 dark:text-stone-400">Divanyolu Cad. No: 48, Sultanahmet, Fatih, 34122 Istanbul, Turkey</div>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-                  <div>
-                    <div className="font-bold text-stone-900 dark:text-white">Cappadocia Regional Office</div>
-                    <div className="text-stone-500 dark:text-stone-400">Bilal Köyü Yolu, Göreme, Nevşehir, Turkey</div>
+                    <div className="font-bold text-stone-900 dark:text-white">Our Office</div>
+                    <div className="text-stone-500 dark:text-stone-400">Blackout 211-67, Şişli, Istanbul, Türkiye</div>
                   </div>
                 </div>
               </div>

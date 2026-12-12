@@ -132,7 +132,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     >
       {/* Row 1: brand + contact */}
       <div className="border-b border-stone-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[68px] lg:h-[76px] flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[112px] lg:h-[148px] flex items-center justify-between gap-4">
           <a
             href="/"
             onClick={(e) => go(e, '/')}
@@ -142,7 +142,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <img
               src="/assets/aistudio/Signature_Turkey_Tours_logo_c030145f.png"
               alt="Signature Turkey Tours"
-              className="h-12 lg:h-[62px] w-auto object-contain"
+              className="h-24 lg:h-[124px] w-auto object-contain"
             />
           </a>
 
@@ -274,7 +274,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[68px] bottom-0 bg-white overflow-y-auto border-t border-stone-200">
+        <div className="lg:hidden fixed inset-x-0 top-[112px] bottom-0 bg-white overflow-y-auto border-t border-stone-200">
           <nav aria-label="Mobile navigation" className="px-5 py-4">
             {[...PRIMARY_LINKS, ...MOBILE_EXTRA_LINKS].map((link) => {
               const isActive = activeSection === link.pageKey;

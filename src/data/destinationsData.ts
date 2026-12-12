@@ -12,7 +12,7 @@ export const DESTINATIONS_DATA: Destination[] = [
     image: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1000&q=80',
     gallery: [
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1623439844752-524658b16ce6?auto=format&fit=crop&w=1000&q=80',
     ],
     topSights: ['Hagia Sophia & Blue Mosque', 'Topkapi Palace & Imperial Harem', 'Basilica Cistern', 'Bosphorus Private Yacht Cruise', 'Grand Bazaar & Spice Market'],
     bestMonths: 'April to June & September to November',
@@ -97,7 +97,7 @@ export const DESTINATIONS_DATA: Destination[] = [
     description: 'Pine-fringed coves, glamorous seaside boutique resorts, secluded swimming bays, and the sunken ruins of Kekova accessible only by private boat charter.',
     image: 'https://images.unsplash.com/photo-1564166489229-dfb970a591bf?auto=format&fit=crop&w=1000&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1682107318108-6c51eeb71502?auto=format&fit=crop&w=1000&q=80',
     ],
     topSights: ['Kekova Sunken City & Simena Castle', 'Göcek 12 Islands Secluded Bays', 'Ölüdeniz Blue Lagoon', 'Bodrum Castle of St. Peter', 'Bohemian Town of Kaş'],
     bestMonths: 'May to October',
@@ -114,7 +114,7 @@ export const DESTINATIONS_DATA: Destination[] = [
     description: 'Step into prehistory at Göbeklitepe, the world’s oldest known temple that rewritten human history. Pair with Gaziantep—UNESCO World Capital of Gastronomy—for legendary pistachio baklava and kebabs.',
     image: 'https://images.unsplash.com/photo-1654346970959-efc9a1edbdc3?auto=format&fit=crop&w=1000&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1658413380634-e127bbaeeb7b?auto=format&fit=crop&w=1000&q=80',
     ],
     topSights: ['Göbeklitepe Megalithic T-Pillars (10,000 BC)', 'Zeugma Roman Mosaic Museum', 'Şanlıurfa Sacred Fish Pool (Balıklıgöl)', 'Gaziantep Coppersmith Bazaar', 'Halfeti Sunken Village on the Euphrates'],
     bestMonths: 'March to May & September to November',

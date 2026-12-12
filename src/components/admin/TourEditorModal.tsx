@@ -39,9 +39,9 @@ interface TourEditorModalProps {
 const PRESET_TOUR_HEROES = [
   { label: 'Cappadocia Balloons Dawn', url: 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1600&q=80' },
   { label: 'Istanbul Hagia Sophia & Bosphorus', url: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1600&q=80' },
-  { label: 'Pamukkale Travertines', url: 'https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1600&q=80' },
+  { label: 'Pamukkale Travertines', url: 'https://images.unsplash.com/photo-1770122969341-8dbdcbacf305?auto=format&fit=crop&w=1600&q=80' },
   { label: 'Ephesus Celsus Library', url: 'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=1600&q=80' },
-  { label: 'Turquoise Coast Riviera & Gulet', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80' },
+  { label: 'Turquoise Coast Riviera & Gulet', url: 'https://images.unsplash.com/photo-1598114694861-ee40abbdf824?auto=format&fit=crop&w=1600&q=80' },
   { label: 'Göbeklitepe Ancient Monoliths', url: 'https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1600&q=80' },
 ];
 

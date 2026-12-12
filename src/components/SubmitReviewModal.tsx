@@ -49,12 +49,12 @@ export const SubmitReviewModal: React.FC<SubmitReviewModalProps> = ({
 
   // Preset quick photos travelers can choose
   const presetPhotos = [
-    { label: 'Cappadocia Balloon', url: 'https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?auto=format&fit=crop&w=600&q=80' },
+    { label: 'Cappadocia Balloon', url: 'https://images.unsplash.com/photo-1792173622608-d0b161c1fff8?auto=format&fit=crop&w=600&q=80' },
     { label: 'Hagia Sophia', url: 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=600&q=80' },
-    { label: 'Ephesus Celsus', url: 'https://images.unsplash.com/photo-1527838832700-5059252407fa?auto=format&fit=crop&w=600&q=80' },
-    { label: 'Pamukkale Pools', url: 'https://images.unsplash.com/photo-1589330273594-fade1ee91647?auto=format&fit=crop&w=600&q=80' },
+    { label: 'Ephesus Celsus', url: 'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=600&q=80' },
+    { label: 'Pamukkale Pools', url: 'https://images.unsplash.com/photo-1770122969341-8dbdcbacf305?auto=format&fit=crop&w=600&q=80' },
     { label: 'Bosphorus Sunset', url: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=600&q=80' },
-    { label: 'Gulet Yachting', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80' },
+    { label: 'Gulet Yachting', url: 'https://images.unsplash.com/photo-1598114694861-ee40abbdf824?auto=format&fit=crop&w=600&q=80' },
   ];
 
   const handleFileUpload = (files: FileList | null) => {

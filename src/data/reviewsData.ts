@@ -17,7 +17,7 @@ export const REVIEWS_DATA: TravelerReview[] = [
     status: 'approved',
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
     photos: [
-      'https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1643354812958-b648b92dc6c5?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=80'
     ],
@@ -39,7 +39,7 @@ export const REVIEWS_DATA: TravelerReview[] = [
     status: 'approved',
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
     photos: [
-      'https://images.unsplash.com/photo-1527838832700-5059252407fa?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=900&q=80'
     ],
     createdAt: '2026-06-22',
@@ -60,7 +60,7 @@ export const REVIEWS_DATA: TravelerReview[] = [
     status: 'approved',
     avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80',
     photos: [
-      'https://images.unsplash.com/photo-1589330273594-fade1ee91647?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1792173622608-d0b161c1fff8?auto=format&fit=crop&w=900&q=80'
     ],
     createdAt: '2026-04-12',
   },
@@ -80,8 +80,8 @@ export const REVIEWS_DATA: TravelerReview[] = [
     status: 'approved',
     avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
     photos: [
-      'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1770122969341-8dbdcbacf305?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1652465134314-3c5fc1fe0f3f?auto=format&fit=crop&w=900&q=80'
     ],
     createdAt: '2025-09-30',
   },
@@ -101,7 +101,7 @@ export const REVIEWS_DATA: TravelerReview[] = [
     status: 'approved',
     avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=300&q=80',
     photos: [
-      'https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1658413380634-e127bbaeeb7b?auto=format&fit=crop&w=900&q=80'
     ],
     createdAt: '2025-10-19',
   },
@@ -121,7 +121,7 @@ export const REVIEWS_DATA: TravelerReview[] = [
     status: 'approved',
     avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80',
     photos: [
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1682107318108-6c51eeb71502?auto=format&fit=crop&w=900&q=80'
     ],
     createdAt: '2026-07-28',
   }

@@ -27,11 +27,11 @@ interface ExperienceEditorModalProps {
 const PRESET_IMAGES = [
   { label: 'Cappadocia Balloons', url: 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1000&q=80' },
   { label: 'Bosphorus Sunset Yacht', url: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1000&q=80' },
-  { label: 'Ottoman Hammam & Spa', url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80' },
-  { label: 'Culinary Food Safari', url: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80' },
-  { label: 'Whirling Dervish Ceremony', url: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=80' },
+  { label: 'Ottoman Hammam & Spa', url: 'https://images.unsplash.com/photo-1659614536075-2cf8f82cf9db?auto=format&fit=crop&w=1000&q=80' },
+  { label: 'Culinary Food Safari', url: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80' },
+  { label: 'Whirling Dervish Ceremony', url: 'https://images.unsplash.com/photo-1764099363412-b6b708d0b713?auto=format&fit=crop&w=1000&q=80' },
   { label: 'Ephesus Terrace Houses', url: 'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=1000&q=80' },
-  { label: 'Turquoise Gulet Sail', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80' },
+  { label: 'Turquoise Gulet Sail', url: 'https://images.unsplash.com/photo-1598114694861-ee40abbdf824?auto=format&fit=crop&w=1000&q=80' },
   { label: 'Cappadocia Horseback', url: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1000&q=80' },
 ];
 

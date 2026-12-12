@@ -10,11 +10,11 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     x: 185,
     y: 105,
     flightConnected: true,
-    image: 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1636537511494-c3e558e0702b?auto=format&fit=crop&w=1200&q=80',
     gallery: [
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1623439844752-524658b16ce6?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1623621534850-d325a1980c7e?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'The eternal crossroads of East and West, bridging Europe and Asia across the glittering Bosphorus Strait.',
     detailedDesc: 'Explore 2,500 years of imperial history spanning Roman, Byzantine, and Ottoman dynasties. Wander through the majestic dome of Hagia Sophia, marvel at the 20,000 blue Iznik tiles in Sultanahmet Mosque, discover the secluded courtyards and Imperial Harem of Topkapi Palace, descend into the subterranean Medusa pillars of Basilica Cistern, and cruise the Bosphorus on your private sunset yacht charter.',
@@ -39,11 +39,11 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     x: 460,
     y: 220,
     flightConnected: true,
-    image: 'https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1792173622608-d0b161c1fff8?auto=format&fit=crop&w=1200&q=80',
     gallery: [
       'https://images.unsplash.com/photo-1570939274717-7eda259b50ed?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1589330273594-fade1ee91647?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1643354812958-b648b92dc6c5?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1664861155185-971b1a2f0c42?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'A surreal lunar landscape sculpted by volcanic tuff, subterranean cities, rock-cut Byzantine churches, and iconic hot air balloons.',
     detailedDesc: 'Waking up before dawn to drift silently over surreal fairy chimneys and Rose Valley in a hot air balloon is one of travel’s ultimate spectacles. Explore Göreme Open Air Museum’s 10th-century Christian frescoes, venture 8 levels underground into Kaymakli or Derinkuyu Subterranean Cities, hike through Pigeon Valley, and sleep in an authentic carved volcanic cave suite with private heated plunge pools.',
@@ -69,10 +69,10 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     x: 135,
     y: 265,
     flightConnected: true,
-    image: 'https://images.unsplash.com/photo-1527838832700-5059252407fa?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1697455621753-655ec695b415?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1647955950696-ce764668e7e3?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'The best-preserved classical metropolis in the Mediterranean, boasting the Library of Celsus and 25,000-seat amphitheater.',
     detailedDesc: 'Walk along the gleaming marble Curetes Street where Roman emperors, Marc Antony, and Cleopatra once trod. Admire the breathtaking facade of the Library of Celsus, marvel at the vibrant mosaics and radiant fresco walls inside the Roman VIP Terrace Houses, and visit the serene House of the Virgin Mary nestled in the pine-scented Solmissos mountains.',
@@ -97,9 +97,9 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     x: 215,
     y: 285,
     flightConnected: false,
-    image: 'https://images.unsplash.com/photo-1589330273594-fade1ee91647?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1770122969341-8dbdcbacf305?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1570939274717-7eda259b50ed?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1778238489342-1cfd6ddd0878?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'The "Cotton Castle" of blinding white mineral-rich calcium terraces and Cleopatra’s Antique Thermal Pools.',
     detailedDesc: 'For thousands of years, thermal springs rich in calcium bicarbonate have cascaded down the cliffside, creating snow-white petrified waterfalls and stepping infinity pools. Above the terraces rests the Greco-Roman spa city of Hierapolis with its monumental theater, Roman baths, and the legendary Cleopatra Pool where you can swim among submerged ancient marble columns.',
@@ -124,9 +124,9 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     x: 290,
     y: 360,
     flightConnected: true,
-    image: 'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1654162115137-4f083a2ac627?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1674715577456-49ae7a6945a8?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'A jewel of the Turkish Riviera framed by the dramatic Taurus Mountains, Roman walls, and turquoise waters.',
     detailedDesc: 'Explore Kaleiçi’s cobblestone lanes lined with 19th-century Ottoman mansions, walk through Hadrian’s Gate constructed in 130 AD, and visit the world-famous Roman theater of Aspendos — considered the most acoustically pristine ancient theater on earth. Savor freshly caught Mediterranean seafood in the historic harbor overlooking sheer cliffs and waterfalls.',
@@ -151,9 +151,9 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     x: 125,
     y: 340,
     flightConnected: true,
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1564166489229-dfb970a591bf?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1760197045829-221c11482607?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'The St. Tropez of Turkey with whitewashed Aegean villas, vibrant bougainvillea, luxury yacht marinas, and medieval crusader castles.',
     detailedDesc: 'Birthplace of Herodotus and home to the Mausoleum at Halicarnassus (One of the Seven Wonders of the Ancient World). Tour the 15th-century Castle of St. Peter housing the world’s foremost Museum of Underwater Archaeology, board handcrafted wooden luxury gulets, and dine at chic Michelin-recommended seaside restaurants in Yalıkavak Marina.',
@@ -178,9 +178,9 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     x: 240,
     y: 405,
     flightConnected: false,
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1728603980950-ab5ec764aa1d?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1689130033348-1ebe2612a3d8?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'Bohemian seaside paradise with Lycian rock tombs, sea kayaking over submerged Roman ruins, and Simena Castle.',
     detailedDesc: 'A captivating blend of ancient Lycian civilization and bohemian coastal charm. Glide silently via private yacht or sea kayak over the 2nd-century submerged ruins of Kekova Sunken City destroyed by earthquakes. Climb up to Simena Castle for a 360-degree panoramic view of island archipelagos while tasting homemade goat milk ice cream.',
@@ -205,9 +205,9 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     x: 195,
     y: 375,
     flightConnected: false,
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1569660073216-1a6762baad6a?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'The serene Blue Lagoon, dramatic Lycian rock-hewn Amyntas tombs, and the atmospheric stone ghost village of Kayaköy.',
     detailedDesc: 'Fethiye nestles against the turquoise waters of the Mediterranean with the famous calm waters of Ölüdeniz Blue Lagoon. Hike through the eerie deserted stone houses and Greek Orthodox chapels of Kayaköy Ghost Town, explore the soaring sheer limestone walls of Saklıkent Gorge, and marvel at the 4th-century BC Tomb of Amyntas carved directly into the cliff.',
@@ -232,9 +232,9 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     x: 650,
     y: 315,
     flightConnected: true,
-    image: 'https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1654346970959-efc9a1edbdc3?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1691525504535-f42caa92054f?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'The oldest religious sanctuary on Earth, constructed 12,000 years ago — 6,000 years before Stonehenge and the Pyramids.',
     detailedDesc: 'Revolutionizing our understanding of human civilization, Göbeklitepe features massive 16-ton T-shaped megalithic limestone pillars carved with high-relief animal totems dating to 9,600 BC. In nearby ancient Urfa, visit Balıklıgöl (Pool of Sacred Fish), the Urfa Archaeology Museum with the Urfa Man statue, and taste world-famous Urfa kebabs and roasted pistachio coffees.',
@@ -259,9 +259,9 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     x: 620,
     y: 245,
     flightConnected: false,
-    image: 'https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1652465134314-3c5fc1fe0f3f?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1721771294719-2222dcd9a567?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'Colossal 2-meter tall stone heads of Persian, Greek, and Commagene gods sitting atop a 2,150m mountain summit tumulus.',
     detailedDesc: 'Built in the 1st century BC by King Antiochus I of Commagene as a sanctuary for his own immortal tomb. Sunrise and sunset atop the 2,134-meter peak are awe-inspiring as golden light illuminates the monumental seated statues of Zeus-Oromasdes, Apollo-Mithras, Heracles-Artagnes, and Antiochus himself.',
@@ -286,9 +286,9 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     x: 380,
     y: 280,
     flightConnected: false,
-    image: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1759930018775-bf3c3fe9bdc6?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1764099363412-b6b708d0b713?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'The spiritual capital of Islamic Sufism, resting place of Mevlana Rumi, and historic capital of the Seljuk Empire.',
     detailedDesc: 'Immerse yourself in Sufi philosophy and universal love at the green-domed Mevlana Museum. Witness the sacred Sema Whirling Dervish ceremony with hypnotic ney reed flutes, explore the 13th-century Sultan Han Caravanserai along the ancient Silk Road, and taste traditional Konya Etli Ekmek (woodfired Turkish lamb flatbread).',
@@ -313,9 +313,9 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     x: 110,
     y: 150,
     flightConnected: false,
-    image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1716274644458-d30c57acdeb4?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1698776966207-c7da9a1b14d0?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'Homer’s legendary Trojan War battleground and the moving WWI battlefields of Gallipoli and Anzac Cove.',
     detailedDesc: 'Stand where Achilles and Hector fought in Homer’s Iliad. Explore 9 layered cities of Troy spanning 4,000 years and the acclaimed new Troy Museum. Across the Dardanelles Strait, reflect at Anzac Cove, Lone Pine, Chunuk Bair, and the 57th Turkish Infantry Regiment memorial with profound peace and historical depth.',

@@ -15,7 +15,7 @@ export const TOURS_DATA: TourPackage[] = [
     galleryImages: [
       'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=80', // Istanbul Hagia Sophia
-      'https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1200&q=80', // Pamukkale
+      'https://images.unsplash.com/photo-1770122969341-8dbdcbacf305?auto=format&fit=crop&w=1200&q=80', // Pamukkale
       'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=1200&q=80', // Ephesus Celsus Library
     ],
     overview: 'Designed specifically for discerning international travelers, this 10-day private journey covers the essential historical, cultural, and natural masterpieces of Turkey. Travel in absolute comfort with dedicated licensed scholar guides, private Mercedes VIP vehicles, seamless domestic flights, and your choice of hand-selected boutique cave suites and luxury heritage hotels.',
@@ -778,7 +778,7 @@ export const TOURS_DATA: TourPackage[] = [
     endingCity: 'Antalya / Dalaman',
     heroImage: 'https://images.unsplash.com/photo-1598114694861-ee40abbdf824?auto=format&fit=crop&w=1600&q=80', // Sailing boat off the Turquoise Coast
     galleryImages: [
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1791465498909-e49086cdd089?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=1200&q=80',
     ],
     overview: 'Experience the legendary Turkish "Blue Cruise" in complete privacy. Board a luxury wooden Gulet yacht with your dedicated private captain and onboard chef, cruising between pine-clad bays, secluded coves, ancient submerged Lycian ruins, and Mediterranean seaside tavernas.',
@@ -950,7 +950,7 @@ export const TOURS_DATA: TourPackage[] = [
     endingCity: 'Istanbul / Gaziantep',
     heroImage: 'https://images.unsplash.com/photo-1654346970959-efc9a1edbdc3?auto=format&fit=crop&w=1600&q=80', // Gobekli Tepe
     galleryImages: [
-      'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=80',
     ],
     overview: 'An extraordinary journey curated for lovers of world gastronomy and profound ancient history. Discover Istanbul’s street food safaris and Ottoman palace cuisine, taste award-winning boutique wines along the Aegean Urla Wine Route, explore Cappadocia caves, and venture to Southeastern Anatolia to witness the UNESCO culinary capital of Gaziantep and Göbeklitepe—the oldest known temple on Earth.',

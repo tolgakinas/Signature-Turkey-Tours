@@ -56,11 +56,11 @@ const THEMES = [
   { title: 'Honeymoons', image: img('photo-1666856097914-a5375130c0a7', 800), path: '/tours' },
   { title: 'History & archaeology', image: img('photo-1582380625189-423697e32b92', 800), path: '/tours' },
   { title: 'Family journeys', image: img('photo-1728603980950-ab5ec764aa1d', 800), path: '/custom-planner' },
-  { title: 'Food & wine', image: img('photo-1555396273-367ea4eb4db5', 800), path: '/experiences' },
+  { title: 'Food & wine', image: img('photo-1580069491658-8220b0e8722d', 800), path: '/experiences' },
   { title: 'Coast & sailing', image: img('photo-1570799088236-903069fde316', 800), path: '/tours' },
   { title: 'Istanbul city breaks', image: img('photo-1524231757912-21f4fe3a7200', 800), path: '/tours' },
   { title: 'Balloon flights', image: img('photo-1666856097914-a5375130c0a7', 800), path: '/balloons' },
-  { title: 'Where to stay', image: img('photo-1564507592333-c60657eea523', 800), path: '/tiers' },
+  { title: 'Where to stay', image: img('photo-1566790035366-5b18d1cffd0c', 800), path: '/tiers' },
 ];
 
 const shortName = (name: string) => name.split(/\s+&\s+|\s+/)[0];

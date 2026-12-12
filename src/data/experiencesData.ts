@@ -42,7 +42,7 @@ export const EXPERIENCES_DATA: SignatureExperience[] = [
     duration: '90 Minutes',
     priceUSD: 160,
     badge: 'Wellness & Heritage',
-    image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1659614536075-2cf8f82cf9db?auto=format&fit=crop&w=1000&q=80',
     description: 'Indulge in a 500-year-old Ottoman cleansing ritual inside a marble bathhouse designed by the master imperial architect Mimar Sinan. Enjoy gentle thermal sauna steaming, invigorating kese body scrub, and cloud-like olive-oil bubble foam massage.',
     included: [
       'Private marble basin inside historical 16th-century bathhouse',
@@ -58,7 +58,7 @@ export const EXPERIENCES_DATA: SignatureExperience[] = [
     duration: '4 Hours',
     priceUSD: 140,
     badge: 'Foodie Favorite',
-    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80',
     description: 'Cross the Bosphorus by private ferry to explore Istanbul’s legendary food markets. Taste stuffed mussels (midye dolma), crispy simit, aged Turkish cheeses, wood-fired cağ kebab, pickled vegetables, and artisanal pistachio baklava.',
     included: [
       'Dedicated local culinary expert guide',
@@ -74,7 +74,7 @@ export const EXPERIENCES_DATA: SignatureExperience[] = [
     duration: '75 Minutes',
     priceUSD: 75,
     badge: 'Spiritual Wonder',
-    image: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1764099363412-b6b708d0b713?auto=format&fit=crop&w=1000&q=80',
     description: 'Witness the hypnotic, UNESCO-protected Sufi mystical ritual honoring the 13th-century poet Mevlana Rumi, held within the evocative stone archways of an authentic ancient Silk Road caravanserai.',
     included: [
       'Reserved VIP seating in 800-year-old stone caravanserai hall',

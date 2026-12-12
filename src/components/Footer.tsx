@@ -124,19 +124,18 @@ export const Footer: React.FC<FooterProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
         {/* Col 1: Brand & TÜRSAB Info */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-stone-950 font-bold text-lg border border-amber-300">
-              ✦
-            </div>
-            <div>
-              <div className="font-display-royal font-bold text-amber-700 dark:text-amber-300 tracking-widest text-lg">
-                SIGNATURE
-              </div>
-              <div className="text-[10px] tracking-[0.25em] text-stone-500 dark:text-stone-400 uppercase">
-                TURKEY TOURS &bull; BESPOKE LUXURY
-              </div>
-            </div>
-          </div>
+          <a
+            href="/"
+            onClick={(e) => handleLink(e, '/')}
+            className="inline-flex items-center group"
+            aria-label="Signature Turkey Tours Home"
+          >
+            <img
+              src="/assets/aistudio/Signature_Turkey_Tours_logo_c030145f.png"
+              alt="Signature Turkey Tours"
+              className="h-28 w-auto object-contain dark:bg-white/95 dark:px-4 dark:py-2 dark:rounded-xl transition-opacity group-hover:opacity-90"
+            />
+          </a>
 
           <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed font-light">
             Signature Turkey Tours is the premier licensed boutique travel atelier for bespoke, 100% private journeys across Istanbul, Cappadocia, Ephesus, Pamukkale, Antalya, and the Turkish Riviera.

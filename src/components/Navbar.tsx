@@ -233,8 +233,8 @@ export const Navbar: React.FC<NavbarProps> = ({
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'bg-white dark:bg-stone-900/95 backdrop-blur-md shadow-md text-stone-900 dark:text-white border-b border-stone-200 dark:border-stone-800 py-3'
-            : 'bg-white dark:bg-stone-900 text-stone-900 dark:text-white border-b border-stone-200 dark:border-stone-800/80 py-4'
+            ? 'bg-white dark:bg-stone-900/95 backdrop-blur-md shadow-md text-stone-900 dark:text-white border-b border-stone-200 dark:border-stone-800 py-1.5'
+            : 'bg-white dark:bg-stone-900 text-stone-900 dark:text-white border-b border-stone-200 dark:border-stone-800/80 py-2'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
@@ -242,19 +242,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a
             href="/"
             onClick={(e) => handleNavClick(e, '/')}
-            className="flex items-center gap-3 group shrink-0"
+            className="flex items-center group shrink-0"
+            aria-label="Signature Turkey Tours Home"
           >
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-600 via-amber-500 to-amber-300 flex items-center justify-center shadow-lg shadow-amber-900/30 text-stone-950 font-display-royal font-bold text-lg border border-amber-300/40">
-              ✦
-            </div>
-            <div>
-              <div className="font-display-royal font-bold tracking-widest text-lg md:text-xl text-amber-700 dark:text-amber-300 uppercase leading-tight group-hover:text-amber-200 transition-colors">
-                SIGNATURE
-              </div>
-              <div className="text-[10px] tracking-[0.25em] text-stone-600 dark:text-stone-300 uppercase font-medium">
-                TURKEY TOURS &bull; BESPOKE LUXURY
-              </div>
-            </div>
+            <img
+              src="/assets/aistudio/Signature_Turkey_Tours_logo_c030145f.png"
+              alt="Signature Turkey Tours"
+              className="h-20 sm:h-24 w-auto object-contain dark:bg-white/95 dark:px-3 dark:py-1.5 dark:rounded-xl transition-opacity group-hover:opacity-90"
+            />
           </a>
 
           {/* Desktop Nav Links */}

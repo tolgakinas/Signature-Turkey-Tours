@@ -68,7 +68,9 @@ export function buildGuestInquiryEmail(data: {
 <body>
   <div class="container">
     <div class="header">
-      <div style="font-size: 28px; margin-bottom: 8px;">✦</div>
+      <div style="display: inline-block; background-color: #ffffff; padding: 8px 18px; border-radius: 10px; margin-bottom: 12px;">
+        <img src="https://signatureturkeytours.com/assets/aistudio/Signature_Turkey_Tours_logo_c030145f.png" alt="Signature Turkey Tours" style="height: 88px; width: auto; display: block;" />
+      </div>
       <h1 class="gold-title">Signature Turkey Tours</h1>
       <p class="subtitle">Bespoke Private Journeys & VIP Experiences</p>
     </div>
@@ -275,7 +277,9 @@ export function buildFormalQuotationEmail(data: {
 <body>
   <div class="container">
     <div class="header">
-      <div style="font-size: 26px; color: #d97706; margin-bottom: 6px;">✦</div>
+      <div style="display: inline-block; background-color: #ffffff; padding: 8px 18px; border-radius: 10px; margin-bottom: 10px;">
+        <img src="https://signatureturkeytours.com/assets/aistudio/Signature_Turkey_Tours_logo_c030145f.png" alt="Signature Turkey Tours" style="height: 84px; width: auto; display: block;" />
+      </div>
       <h1 style="color: #f59e0b; margin: 0; font-size: 22px; text-transform: uppercase; letter-spacing: 1px;">Signature Turkey Tours</h1>
       <p style="color: #a8a29e; margin: 4px 0 0 0; font-size: 13px;">Official Tailored Journey Quotation &bull; #${data.inquiryId}</p>
     </div>
@@ -350,7 +354,9 @@ export function buildLookbookEmail(email: string) {
 <body>
   <div class="container">
     <div class="header">
-      <div style="font-size: 24px; color: #f59e0b; margin-bottom: 6px;">✦</div>
+      <div style="display: inline-block; background-color: #ffffff; padding: 8px 18px; border-radius: 10px; margin-bottom: 10px;">
+        <img src="https://signatureturkeytours.com/assets/aistudio/Signature_Turkey_Tours_logo_c030145f.png" alt="Signature Turkey Tours" style="height: 84px; width: auto; display: block;" />
+      </div>
       <h1 style="color: #f59e0b; font-size: 20px; text-transform: uppercase; margin: 0;">2026 Turkey Private Travel Lookbook</h1>
       <p style="color: #a8a29e; font-size: 12px; margin: 4px 0 0 0;">Signature Turkey Tours &bull; TÜRSAB #15764-A</p>
     </div>

@@ -82,8 +82,12 @@ export const AdminSettingsCompliance: React.FC<AdminSettingsComplianceProps> = (
       <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center font-bold text-xl">
-              ✦
+            <div className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0">
+              <img
+                src="/assets/aistudio/Signature_Turkey_Tours_logo_c030145f.png"
+                alt="Signature Turkey Tours"
+                className="h-20 w-auto object-contain"
+              />
             </div>
             <div>
               <div className="flex items-center gap-2">

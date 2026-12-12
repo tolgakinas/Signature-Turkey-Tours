@@ -440,8 +440,12 @@ Direct Concierge: info@signatureturkeytours.com | WhatsApp: +90 544 836 28 45`;
                 </div>
                 <h3 className="text-base font-bold text-stone-900 dark:text-white mt-0.5">{clientName}</h3>
               </div>
-              <div className="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-bold text-sm">
-                ✦
+              <div className="bg-white/95 px-3 py-1.5 rounded-xl shrink-0">
+                <img
+                  src="/assets/aistudio/Signature_Turkey_Tours_logo_c030145f.png"
+                  alt="Signature Turkey Tours"
+                  className="h-14 w-auto object-contain"
+                />
               </div>
             </div>
 

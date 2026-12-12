@@ -137,7 +137,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       {/* Top Bright Admin Bar */}
       <header className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 gap-4">
+          <div className="flex items-center justify-between min-h-20 py-2 gap-4">
             {/* Left: Branding & Portal Badge */}
             <div className="flex items-center gap-3">
               <button
@@ -152,21 +152,21 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
               <div className="h-5 w-px bg-slate-200 hidden sm:block" />
 
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-600 via-amber-500 to-amber-400 flex items-center justify-center text-slate-950 font-bold text-sm shadow-xs">
-                  ✦
-                </div>
+              <div className="flex items-center gap-3">
+                <img
+                  src="/assets/aistudio/Signature_Turkey_Tours_logo_c030145f.png"
+                  alt="Signature Turkey Tours"
+                  className="h-20 w-auto object-contain shrink-0"
+                />
                 <div>
                   <div className="flex items-center gap-2">
-                    <h1 className="text-sm font-bold text-slate-900 tracking-tight">
-                      SIGNATURE TURKEY TOURS
-                    </h1>
+                    <h1 className="sr-only">Signature Turkey Tours Admin Portal</h1>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 uppercase tracking-wide">
                       Admin Portal
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 font-medium">
-                    TÜRSAB Licensed Operator #15764-A &bull; Operations & Yield Control
+                  <p className="text-[11px] text-slate-500 font-medium mt-0.5">
+                    TÜRSAB Licensed Operator #15764-A &bull; Operations &amp; Yield Control
                   </p>
                 </div>
               </div>

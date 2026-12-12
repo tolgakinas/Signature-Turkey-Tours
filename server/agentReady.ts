@@ -28,9 +28,10 @@ export const BUSINESS_INFO = {
     streetAddress: "Blackout 211-67",
     addressLocality: "Şişli",
     addressRegion: "Istanbul",
+    postalCode: "34384",
     addressCountry: "TR",
   },
-  addressDisplay: "Blackout 211-67, Şişli, Istanbul, Türkiye",
+  addressDisplay: "Blackout 211-67, 34384 Şişli, Istanbul, Türkiye",
   sameAs: [
     "https://www.instagram.com/signatureturkeytours",
     "https://www.facebook.com/signatureturkeytours",
@@ -324,6 +325,7 @@ export function buildOrganizationJsonLd() {
       streetAddress: BUSINESS_INFO.headquarters.streetAddress,
       addressLocality: BUSINESS_INFO.headquarters.addressLocality,
       addressRegion: BUSINESS_INFO.headquarters.addressRegion,
+      postalCode: BUSINESS_INFO.headquarters.postalCode,
       addressCountry: BUSINESS_INFO.headquarters.addressCountry,
     },
     contactPoint: [
@@ -393,6 +395,7 @@ export function buildHomeJsonLd(tours: TourPackage[]) {
           streetAddress: BUSINESS_INFO.headquarters.streetAddress,
           addressLocality: BUSINESS_INFO.headquarters.addressLocality,
           addressRegion: BUSINESS_INFO.headquarters.addressRegion,
+          postalCode: BUSINESS_INFO.headquarters.postalCode,
           addressCountry: BUSINESS_INFO.headquarters.addressCountry,
         },
         contactPoint: [

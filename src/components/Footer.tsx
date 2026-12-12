@@ -173,7 +173,7 @@ export const Footer: React.FC<FooterProps> = ({
       <div className="border-t border-white/10">
         <div className="max-w-6xl mx-auto px-6 py-7 text-center text-[12.5px] text-white/65 space-y-2">
           <p className="inline-flex items-center justify-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5" /> Blackout 211-67, Şişli, Istanbul, Türkiye
+            <MapPin className="w-3.5 h-3.5" /> Blackout 211-67, 34384 Şişli, Istanbul, Türkiye
           </p>
           <p>
             &copy; {new Date().getFullYear()} Signature Turkey Tours. All rights reserved.

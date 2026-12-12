@@ -18,7 +18,7 @@ export const REVIEWS_DATA: TravelerReview[] = [
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
     photos: [
       'https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=80'
     ],
     createdAt: '2026-05-18',
@@ -40,7 +40,7 @@ export const REVIEWS_DATA: TravelerReview[] = [
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
     photos: [
       'https://images.unsplash.com/photo-1527838832700-5059252407fa?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=900&q=80'
     ],
     createdAt: '2026-06-22',
   },

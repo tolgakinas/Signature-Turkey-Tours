@@ -10,10 +10,10 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     x: 185,
     y: 105,
     flightConnected: true,
-    image: 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1200&q=80',
     gallery: [
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'The eternal crossroads of East and West, bridging Europe and Asia across the glittering Bosphorus Strait.',
@@ -124,7 +124,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     x: 290,
     y: 360,
     flightConnected: true,
-    image: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=1200&q=80',
     gallery: [
       'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'
     ],
@@ -180,7 +180,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     flightConnected: false,
     image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'Bohemian seaside paradise with Lycian rock tombs, sea kayaking over submerged Roman ruins, and Simena Castle.',
     detailedDesc: 'A captivating blend of ancient Lycian civilization and bohemian coastal charm. Glide silently via private yacht or sea kayak over the 2nd-century submerged ruins of Kekova Sunken City destroyed by earthquakes. Climb up to Simena Castle for a 360-degree panoramic view of island archipelagos while tasting homemade goat milk ice cream.',
@@ -288,7 +288,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     flightConnected: false,
     image: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'The spiritual capital of Islamic Sufism, resting place of Mevlana Rumi, and historic capital of the Seljuk Empire.',
     detailedDesc: 'Immerse yourself in Sufi philosophy and universal love at the green-domed Mevlana Museum. Witness the sacred Sema Whirling Dervish ceremony with hypnotic ney reed flutes, explore the 13th-century Sultan Han Caravanserai along the ancient Silk Road, and taste traditional Konya Etli Ekmek (woodfired Turkish lamb flatbread).',
@@ -315,7 +315,7 @@ export const MAP_POIS_DATA: MapPointOfInterest[] = [
     flightConnected: false,
     image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'Homer’s legendary Trojan War battleground and the moving WWI battlefields of Gallipoli and Anzac Cove.',
     detailedDesc: 'Stand where Achilles and Hector fought in Homer’s Iliad. Explore 9 layered cities of Troy spanning 4,000 years and the acclaimed new Troy Museum. Across the Dardanelles Strait, reflect at Anzac Cove, Lone Pine, Chunuk Bair, and the 57th Turkish Infantry Regiment memorial with profound peace and historical depth.',

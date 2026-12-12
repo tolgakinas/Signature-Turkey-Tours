@@ -25,12 +25,12 @@ interface ExperienceEditorModalProps {
 }
 
 const PRESET_IMAGES = [
-  { label: 'Cappadocia Balloons', url: 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1000&q=80' },
+  { label: 'Cappadocia Balloons', url: 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1000&q=80' },
   { label: 'Bosphorus Sunset Yacht', url: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1000&q=80' },
   { label: 'Ottoman Hammam & Spa', url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80' },
   { label: 'Culinary Food Safari', url: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80' },
   { label: 'Whirling Dervish Ceremony', url: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=80' },
-  { label: 'Ephesus Terrace Houses', url: 'https://images.unsplash.com/photo-1594988376714-411a76c8c4a1?auto=format&fit=crop&w=1000&q=80' },
+  { label: 'Ephesus Terrace Houses', url: 'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=1000&q=80' },
   { label: 'Turquoise Gulet Sail', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80' },
   { label: 'Cappadocia Horseback', url: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1000&q=80' },
 ];
@@ -392,11 +392,11 @@ export const ExperienceEditorModal: React.FC<ExperienceEditorModalProps> = ({
                 <div className="bg-white dark:bg-stone-950 border border-stone-800 rounded-2xl overflow-hidden shadow-xl text-white">
                   <div className="relative h-36 overflow-hidden bg-stone-900">
                     <img
-                      src={formData.image || 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1000&q=80'}
+                      src={formData.image || 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1000&q=80'}
                       alt="Preview"
                       className="w-full h-full object-cover"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1000&q=80';
+                        (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1000&q=80';
                       }}
                     />
                     <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold uppercase tracking-wide">

@@ -12,7 +12,7 @@ export const DESTINATIONS_DATA: Destination[] = [
     image: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1000&q=80',
     gallery: [
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1000&q=80',
     ],
     topSights: ['Hagia Sophia & Blue Mosque', 'Topkapi Palace & Imperial Harem', 'Basilica Cistern', 'Bosphorus Private Yacht Cruise', 'Grand Bazaar & Spice Market'],
     bestMonths: 'April to June & September to November',
@@ -27,9 +27,9 @@ export const DESTINATIONS_DATA: Destination[] = [
     turkishName: 'Kapadokya',
     tagline: 'Fairy Chimneys, Sunrise Balloons & Ancient Subterranean Cities',
     description: 'A surreal volcanic moonscape sculpted by wind and rain over millions of years. Sleep in luxury cave suites, float above honeycombed valleys at dawn in a hot air balloon, and descend into multi-level underground cities.',
-    image: 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1000&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1000&q=80',
     ],
     topSights: ['Göreme Open-Air Museum Frescoes', 'Kaymakli & Derinkuyu Underground Cities', 'Pasabag & Devrent Valleys', 'Uchisar Rock Castle', 'Avanos Pottery Workshops'],
     bestMonths: 'Year-Round (Best: April – November & Snowy Winter Phototours)',
@@ -44,9 +44,9 @@ export const DESTINATIONS_DATA: Destination[] = [
     turkishName: 'Efes & Ege',
     tagline: 'Greco-Roman Archaeological Marvels & Hillside Olive Groves',
     description: 'Once the second-largest city in the Roman Empire. Walk down intact marble streets, gaze upon the monumental Library of Celsus, marvel at the Roman Terrace Houses, and visit the serene House of the Virgin Mary.',
-    image: 'https://images.unsplash.com/photo-1594988376714-411a76c8c4a1?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=1000&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1594988376714-411a76c8c4a1?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=1000&q=80',
     ],
     topSights: ['Library of Celsus & Great Theatre', 'Restored Roman Terrace Houses', 'House of the Virgin Mary', 'Temple of Artemis (Seven Wonders)', 'Şirince Village & Wine Cellars'],
     bestMonths: 'April to October',
@@ -78,9 +78,9 @@ export const DESTINATIONS_DATA: Destination[] = [
     turkishName: 'Antalya & Akdeniz',
     tagline: 'Turquoise Waters, Roman Theatres & Majestic Taurus Mountain Cliffs',
     description: 'The crown jewel of the Turkish Riviera, boasting turquoise waters, Ottoman-era wooden mansions in Kaleiçi, dramatic cliffside waterfalls, and the acoustic perfection of the Aspendos Roman Amphitheatre.',
-    image: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1728603980950-ab5ec764aa1d?auto=format&fit=crop&w=1000&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=1000&q=80',
     ],
     topSights: ['Kaleiçi Historic Old Town & Hadrian’s Gate', 'Aspendos Ancient Roman Theater', 'Perge Colonnaded City', 'Düden Coastal Waterfalls', 'Konyaaltı Beach & Taurus Mountains'],
     bestMonths: 'April to November',
@@ -95,7 +95,7 @@ export const DESTINATIONS_DATA: Destination[] = [
     turkishName: 'Bodrum & Göcek & Kaş',
     tagline: 'Secluded Azure Bays, Wooden Gulet Sailing & Submerged Lycian Cities',
     description: 'Pine-fringed coves, glamorous seaside boutique resorts, secluded swimming bays, and the sunken ruins of Kekova accessible only by private boat charter.',
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1564166489229-dfb970a591bf?auto=format&fit=crop&w=1000&q=80',
     gallery: [
       'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
     ],
@@ -112,7 +112,7 @@ export const DESTINATIONS_DATA: Destination[] = [
     turkishName: 'Göbeklitepe & Güneydoğu',
     tagline: 'The 12,000-Year-Old Cradle of Mankind & UNESCO Culinary Capital',
     description: 'Step into prehistory at Göbeklitepe, the world’s oldest known temple that rewritten human history. Pair with Gaziantep—UNESCO World Capital of Gastronomy—for legendary pistachio baklava and kebabs.',
-    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1654346970959-efc9a1edbdc3?auto=format&fit=crop&w=1000&q=80',
     gallery: [
       'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80',
     ],

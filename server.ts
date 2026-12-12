@@ -920,10 +920,10 @@ async function startServer() {
         destinations: Array.isArray(newTour.destinations) ? newTour.destinations : ["Istanbul", "Cappadocia"],
         startingCity: newTour.startingCity || "Istanbul (IST / SAW)",
         endingCity: newTour.endingCity || "Istanbul / Izmir",
-        heroImage: newTour.heroImage || "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&q=80",
+        heroImage: newTour.heroImage || "https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1600&q=80",
         galleryImages: Array.isArray(newTour.galleryImages) && newTour.galleryImages.length > 0
           ? newTour.galleryImages
-          : [newTour.heroImage || "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80"],
+          : [newTour.heroImage || "https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1200&q=80"],
         overview: newTour.overview || "A privately guided journey through the imperial heritage and landscapes of Turkey.",
         pricePerPersonUSD: {
           classic: Number(newTour.pricePerPersonUSD?.classic) || 2800,
@@ -1038,7 +1038,7 @@ async function startServer() {
         duration: newExp.duration || "2 Hours",
         priceUSD: Number(newExp.priceUSD) || 150,
         badge: newExp.badge || "Signature Experience",
-        image: newExp.image || "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1000&q=80",
+        image: newExp.image || "https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1000&q=80",
         description: newExp.description || "A curated bespoke Turkish design excursion.",
         included: Array.isArray(newExp.included) ? newExp.included : [
           "Private local specialist guide",

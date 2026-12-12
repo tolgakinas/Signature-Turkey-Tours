@@ -30,22 +30,22 @@ const img = (id: string, w = 1600) =>
 
 const HERO_SLIDES = [
   {
-    image: img('photo-1541432901042-2d8bd64b4a9b', 2400),
+    image: img('photo-1666856097914-a5375130c0a7', 2400),
     alt: 'Hot air balloons rising over the valleys of Cappadocia at sunrise',
     title: 'Rise with the sun over Cappadocia',
     cta: 'Discover our balloon flights',
     path: '/balloons',
   },
   {
-    image: img('photo-1524231757912-21f4fe3a7200', 2400),
-    alt: 'Hagia Sophia in Istanbul',
+    image: img('photo-1589561454226-796a8aa89b05', 2400),
+    alt: 'A ferry crossing the Bosphorus below the Eminönü skyline in Istanbul',
     title: 'Istanbul, at your own pace',
     cta: 'Explore private tours',
     path: '/tours',
   },
   {
-    image: img('photo-1570077188670-e3a8d69ac5ff', 2400),
-    alt: 'Turquoise bays of the Mediterranean coast',
+    image: img('photo-1570799088236-903069fde316', 2400),
+    alt: 'Kabak Cove on the Turquoise Coast of Turkey',
     title: 'Sail the Turquoise Coast',
     cta: 'Find your journey',
     path: '/destinations',
@@ -53,13 +53,13 @@ const HERO_SLIDES = [
 ];
 
 const THEMES = [
-  { title: 'Honeymoons', image: img('photo-1541432901042-2d8bd64b4a9b', 800), path: '/tours' },
-  { title: 'History & archaeology', image: img('photo-1594988376714-411a76c8c4a1', 800), path: '/tours' },
-  { title: 'Family journeys', image: img('photo-1507525428034-b723cf961d3e', 800), path: '/custom-planner' },
+  { title: 'Honeymoons', image: img('photo-1666856097914-a5375130c0a7', 800), path: '/tours' },
+  { title: 'History & archaeology', image: img('photo-1582380625189-423697e32b92', 800), path: '/tours' },
+  { title: 'Family journeys', image: img('photo-1728603980950-ab5ec764aa1d', 800), path: '/custom-planner' },
   { title: 'Food & wine', image: img('photo-1555396273-367ea4eb4db5', 800), path: '/experiences' },
-  { title: 'Coast & sailing', image: img('photo-1570077188670-e3a8d69ac5ff', 800), path: '/tours' },
+  { title: 'Coast & sailing', image: img('photo-1570799088236-903069fde316', 800), path: '/tours' },
   { title: 'Istanbul city breaks', image: img('photo-1524231757912-21f4fe3a7200', 800), path: '/tours' },
-  { title: 'Balloon flights', image: img('photo-1541432901042-2d8bd64b4a9b', 800), path: '/balloons' },
+  { title: 'Balloon flights', image: img('photo-1666856097914-a5375130c0a7', 800), path: '/balloons' },
   { title: 'Where to stay', image: img('photo-1564507592333-c60657eea523', 800), path: '/tiers' },
 ];
 
@@ -317,7 +317,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 ))}
                 <PortraitCard
                   title="Combine them your way"
-                  image={img('photo-1507525428034-b723cf961d3e', 800)}
+                  image={img('photo-1564166489229-dfb970a591bf', 800)}
                   cta="Plan my route"
                   onClick={() => goTo('/custom-planner')}
                 />
@@ -512,7 +512,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ================= FEATURE BANNER ================= */}
       <section className="relative overflow-hidden">
         <img
-          src={img('photo-1594988376714-411a76c8c4a1', 2400)}
+          src={img('photo-1582380625189-423697e32b92', 2400)}
           alt="The Library of Celsus at Ephesus"
           loading="lazy"
           className="absolute inset-0 w-full h-full object-cover"
@@ -599,7 +599,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </button>
           </div>
           <div className="relative mx-auto w-[200px] md:w-full aspect-[3/4] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] overflow-hidden">
-            <img src={img('photo-1541432901042-2d8bd64b4a9b', 600)} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+            <img src={img('photo-1666856097914-a5375130c0a7', 600)} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-b from-sage-dark/80 via-sage-dark/30 to-black/50" />
             <div className="absolute inset-x-0 top-7 text-center text-white">
               <div className="text-[10px] uppercase tracking-[0.3em] opacity-85">Your Turkey</div>

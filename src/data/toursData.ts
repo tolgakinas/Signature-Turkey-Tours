@@ -11,12 +11,12 @@ export const TOURS_DATA: TourPackage[] = [
     destinations: ['Istanbul', 'Cappadocia', 'Pamukkale', 'Hierapolis', 'Ephesus', 'Kusadasi', 'Sirince'],
     startingCity: 'Istanbul (IST / SAW)',
     endingCity: 'Istanbul / Izmir',
-    heroImage: 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&q=80', // Cappadocia balloons
+    heroImage: 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1600&q=80', // Cappadocia balloons
     galleryImages: [
-      'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=80', // Istanbul Hagia Sophia
       'https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1200&q=80', // Pamukkale
-      'https://images.unsplash.com/photo-1594988376714-411a76c8c4a1?auto=format&fit=crop&w=1200&q=80', // Ephesus Celsus Library
+      'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=1200&q=80', // Ephesus Celsus Library
     ],
     overview: 'Designed specifically for discerning international travelers, this 10-day private journey covers the essential historical, cultural, and natural masterpieces of Turkey. Travel in absolute comfort with dedicated licensed scholar guides, private Mercedes VIP vehicles, seamless domestic flights, and your choice of hand-selected boutique cave suites and luxury heritage hotels.',
     pricePerPersonUSD: {
@@ -240,12 +240,12 @@ export const TOURS_DATA: TourPackage[] = [
     destinations: ['Istanbul', 'Cappadocia', 'Antalya', 'Perge & Aspendos', 'Kas', 'Pamukkale', 'Ephesus', 'Sirince'],
     startingCity: 'Istanbul',
     endingCity: 'Istanbul',
-    heroImage: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1600&q=80', // Turquoise Coast / Mediterranean
+    heroImage: 'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=1600&q=80', // Turquoise Coast / Mediterranean
     galleryImages: [
-      'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1594988376714-411a76c8c4a1?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=1200&q=80',
     ],
     overview: 'The Grand 14-Day Odyssey expands our classic route into the sun-drenched Turkish Riviera. Combine the historical depth of Istanbul, Cappadocia, and Ephesus with the stunning Mediterranean coastlines of Antalya, Aspendos Roman theater, and a private wooden Gulet yacht day in the turquoise waters of Kas and Kekova sunken city.',
     pricePerPersonUSD: {
@@ -523,7 +523,7 @@ export const TOURS_DATA: TourPackage[] = [
     heroImage: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1600&q=80',
     galleryImages: [
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1200&q=80',
     ],
     overview: 'Short on time but want the very best of Turkey? This perfectly calibrated 7-day private tour captures Turkey’s two most unforgettable crown jewels: Istanbul’s imperial palaces and minarets, followed by 3 nights in Cappadocia for hot air ballooning, cave suite luxury, and subterranean wonders.',
     pricePerPersonUSD: {
@@ -684,9 +684,9 @@ export const TOURS_DATA: TourPackage[] = [
     destinations: ['Cappadocia', 'Goreme', 'Uchisar', 'Urgup', 'Avanos', 'Derinkuyu'],
     startingCity: 'Istanbul / Kayseri / Nevsehir',
     endingCity: 'Istanbul / Kayseri / Nevsehir',
-    heroImage: 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1600&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1200&q=80',
     ],
     overview: 'The quintessential Cappadocia luxury escape. Includes round-trip domestic flights from Istanbul, 2 nights in an award-winning cave suite, private Mercedes chauffeured touring, guaranteed sunrise hot air balloon reservation, subterranean underground cities, and private wine tastings.',
     pricePerPersonUSD: {
@@ -779,7 +779,7 @@ export const TOURS_DATA: TourPackage[] = [
     heroImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80',
     galleryImages: [
       'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=1200&q=80',
     ],
     overview: 'Experience the legendary Turkish "Blue Cruise" in complete privacy. Board a luxury wooden Gulet yacht with your dedicated private captain and onboard chef, cruising between pine-clad bays, secluded coves, ancient submerged Lycian ruins, and Mediterranean seaside tavernas.',
     pricePerPersonUSD: {
@@ -1189,10 +1189,10 @@ export const TOURS_DATA: TourPackage[] = [
     ],
     startingCity: 'Istanbul',
     endingCity: 'Istanbul',
-    heroImage: 'https://images.unsplash.com/photo-1594988376714-411a76c8c4a1?auto=format&fit=crop&w=1600&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=1600&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1594988376714-411a76c8c4a1?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1200&q=80',
     ],
     overview: 'The ultimate masterpiece expedition for travelers who want to see every facet of Turkey without rushing. From the historic battlefields of Gallipoli and the wooden horse of Troy down to the Greco-Roman Aegean, the Mediterranean Riviera, the volcanic wonderland of Cappadocia, the clifftop Sumela Monastery in the misty Black Sea mountains, and the preserved Ottoman houses of Safranbolu.',
     pricePerPersonUSD: {

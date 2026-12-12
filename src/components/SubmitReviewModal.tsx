@@ -50,7 +50,7 @@ export const SubmitReviewModal: React.FC<SubmitReviewModalProps> = ({
   // Preset quick photos travelers can choose
   const presetPhotos = [
     { label: 'Cappadocia Balloon', url: 'https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?auto=format&fit=crop&w=600&q=80' },
-    { label: 'Hagia Sophia', url: 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=600&q=80' },
+    { label: 'Hagia Sophia', url: 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=600&q=80' },
     { label: 'Ephesus Celsus', url: 'https://images.unsplash.com/photo-1527838832700-5059252407fa?auto=format&fit=crop&w=600&q=80' },
     { label: 'Pamukkale Pools', url: 'https://images.unsplash.com/photo-1589330273594-fade1ee91647?auto=format&fit=crop&w=600&q=80' },
     { label: 'Bosphorus Sunset', url: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=600&q=80' },

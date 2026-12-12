@@ -131,7 +131,7 @@ export const BalloonGuideSection: React.FC<BalloonGuideSectionProps> = ({
 
             <div className="lg:col-span-6 relative rounded-2xl overflow-hidden shadow-2xl border border-stone-200 dark:border-stone-800">
               <img
-                src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=85"
+                src="https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1200&q=85"
                 alt="Cappadocia sunrise hot air balloons floating over fairy chimneys"
                 className="w-full h-full object-cover min-h-[420px]"
               />

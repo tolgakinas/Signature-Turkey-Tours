@@ -383,7 +383,7 @@ export function buildHomeJsonLd(tours: TourPackage[]) {
         url: SITE_URL,
         logo: LOGO_URL,
         image:
-          "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&q=85",
+          "https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1600&q=85",
         description: BUSINESS_INFO.description,
         email: BUSINESS_INFO.email,
         telephone: BUSINESS_INFO.telephone,

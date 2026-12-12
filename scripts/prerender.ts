@@ -1,73 +1,79 @@
 /**
- * Static prerender for hosts that only serve the built `dist/` folder.
+ * Build-time pre-renderer for static hosting.
  *
- * The production site is served as static files, so the Express routes in
- * server.ts (robots.txt, sitemap, llms.txt, Markdown negotiation, JSON-LD,
- * server-rendered HTML) never run there. This script writes the same output
- * to `dist/` as plain files after `vite build`, and `public/.htaccess`
- * handles Markdown negotiation, Link headers and the SPA fallback.
+ * The live site is served as static files (Apache/LiteSpeed shared hosting),
+ * so the Express routes in server.ts never run there. This script runs after
+ * `vite build` and writes everything agents need straight into dist/:
+ *
+ *  - <route>/index.html  server-rendered content, single <h1>, JSON-LD, contact links
+ *  - <route>/index.md    Markdown alternate of every page
+ *  - robots.txt          crawl policy, Content-Signal and Sitemap directive
+ *  - sitemap.xml         every public page and tour
+ *  - llms.txt            site summary for LLMs
+ *  - .well-known/mcp/server-card.json
+ *  - .htaccess           Accept: text/markdown negotiation, Link headers, MIME types
  */
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 import { TOURS_DATA } from "../src/data/toursData";
 import { EXPERIENCES_DATA } from "../src/data/experiencesData";
 import { FAQS_DATA } from "../src/data/faqsData";
 import {
+  SITE_URL,
   BUSINESS_INFO,
   DESTINATIONS_SUMMARY,
-  MCP_RESOURCES,
   MCP_TOOLS,
-  SITE_URL,
-  buildLlmsTxt,
-  buildMcpServerCard,
+  MCP_RESOURCES,
   buildPageData,
+  injectPageIntoHtml,
   buildRobotsTxt,
   buildSitemapXml,
-  injectPageIntoHtml,
+  buildLlmsTxt,
+  buildMcpServerCard,
 } from "../server/agentReady";
 
 const distDir = path.resolve(process.cwd(), "dist");
 const templatePath = path.join(distDir, "index.html");
 
 if (!fs.existsSync(templatePath)) {
-  console.error("prerender: dist/index.html not found. Run `vite build` first.");
-  process.exit(1);
+  throw new Error("dist/index.html not found. Run `vite build` first.");
 }
 
-const shellPath = path.join(distDir, "spa-shell.html");
-// Keep an untouched copy of the Vite shell: server.ts renders from it, and
-// re-running this script must not inject into already-prerendered HTML.
-if (!fs.existsSync(shellPath)) {
-  fs.copyFileSync(templatePath, shellPath);
-}
-const template = fs.readFileSync(shellPath, "utf-8");
+const template = fs.readFileSync(templatePath, "utf-8");
+// Keep the empty app shell for server.ts, which renders into it at request time.
+fs.writeFileSync(path.join(distDir, "app-shell.html"), template, "utf-8");
 const tours = TOURS_DATA;
 const experiences = EXPERIENCES_DATA;
 
-function write(relPath: string, content: string) {
+function write(relPath: string, content: string): void {
   const target = path.join(distDir, relPath);
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, content);
+  fs.writeFileSync(target, content, "utf-8");
 }
 
-// Route -> flat file base name ("/" -> "index", "/about" -> "about",
-// "/tours/x" -> "tours/x"). Flat files avoid Apache's trailing-slash redirect.
-const routes: { route: string; file: string }[] = [
-  { route: "/", file: "index" },
-  { route: "/about", file: "about" },
-  { route: "/contact", file: "contact" },
-  { route: "/terms", file: "terms" },
-  { route: "/privacy", file: "privacy" },
-  ...tours.map((t) => ({
-    route: `/tours/${encodeURIComponent(t.id)}`,
-    file: `tours/${encodeURIComponent(t.id)}`,
-  })),
+const routes = [
+  "/",
+  "/tours",
+  "/destinations",
+  "/map",
+  "/balloons",
+  "/tiers",
+  "/experiences",
+  "/reviews",
+  "/guide",
+  "/custom-planner",
+  "/about",
+  "/contact",
+  "/terms",
+  "/privacy",
+  ...tours.map((t) => `/tours/${encodeURIComponent(t.id)}`),
 ];
 
-for (const { route, file } of routes) {
+for (const route of routes) {
   const page = buildPageData(route, tours, experiences);
-  write(`${file}.html`, injectPageIntoHtml(template, page));
-  write(`${file}.md`, page.markdown);
+  const dir = route === "/" ? "" : route.replace(/^\/+/, "");
+  write(path.join(dir, "index.html"), injectPageIntoHtml(template, page));
+  write(path.join(dir, "index.md"), page.markdown);
 }
 
 write("robots.txt", buildRobotsTxt());
@@ -75,11 +81,73 @@ write("sitemap.xml", buildSitemapXml(tours));
 write("llms.txt", buildLlmsTxt(tours, experiences));
 write(
   ".well-known/mcp/server-card.json",
-  JSON.stringify(buildMcpServerCard(), null, 2)
+  JSON.stringify(buildMcpServerCard(), null, 2) + "\n"
 );
 
-// Data for the PHP MCP endpoint (public/api/mcp.php), which serves /api/mcp
-// on hosts without Node.
+const linkHeader = [
+  `<${SITE_URL}/llms.txt>; rel="llms-txt"; type="text/plain"`,
+  `<${SITE_URL}/index.md>; rel="alternate"; type="text/markdown"`,
+  `<${SITE_URL}/sitemap.xml>; rel="sitemap"; type="application/xml"`,
+  `<${SITE_URL}/.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"`,
+].join(", ");
+
+const htaccess = `# Generated by scripts/prerender.ts — do not edit by hand.
+DirectoryIndex index.html
+DirectorySlash Off
+
+AddType text/markdown .md
+AddType text/plain .txt
+AddType application/json .json
+AddType application/xml .xml
+AddDefaultCharset utf-8
+AddCharset utf-8 .md .txt .json .xml .html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # MCP JSON-RPC endpoint on static hosting (see public/api/mcp.php)
+  RewriteRule ^api/mcp/?$ /api/mcp.php [L]
+
+  # Always serve static agent-discovery files directly
+  RewriteRule ^(\\.well-known/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|assets/) - [L]
+
+  # Serve Markdown when an agent asks for it (Accept: text/markdown or ?format=markdown)
+  RewriteCond %{QUERY_STRING} (^|&)format=markdown(&|$) [OR]
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_FILENAME}/index.md -f
+  RewriteRule ^(.*?)/?$ $1/index.md [L]
+
+  # Pre-rendered pages: /tours -> /tours/index.html (no trailing-slash redirect)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*?)/?$ $1/index.html [L]
+
+  # SPA fallback for dynamic client routes
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ /index.html [L]
+</IfModule>
+
+# Build internals that must never be downloadable
+<FilesMatch "^(server\\.cjs(\\.map)?|app-shell\\.html|mcp-data\\.json)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\\.(html|md)$">
+    Header always set Link '${linkHeader}'
+    Header always merge Vary "Accept"
+  </FilesMatch>
+  <FilesMatch "server-card\\.json$">
+    Header always set Content-Type "application/json; charset=utf-8"
+    Header always set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>
+`;
+write(".htaccess", htaccess);
+
+// Data for public/api/mcp.php, which answers /api/mcp on static hosting
+// (the Express endpoint in server.ts only runs when Node serves the site).
 write(
   "api/mcp-data.json",
   JSON.stringify({
@@ -118,4 +186,6 @@ write(
   })
 );
 
-console.log(`prerender: wrote ${routes.length} pages (HTML + Markdown) and agent files to dist/`);
+console.log(
+  `Pre-rendered ${routes.length} pages (HTML + Markdown), robots.txt, sitemap.xml, llms.txt, MCP server card and .htaccess into dist/.`
+);

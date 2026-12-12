@@ -141,6 +141,15 @@ export function buildSitemapXml(tours: TourPackage[]): string {
   const today = new Date().toISOString().split("T")[0];
   const staticPages = [
     { path: "/", priority: "1.0", changefreq: "weekly" },
+    { path: "/tours", priority: "0.95", changefreq: "weekly" },
+    { path: "/destinations", priority: "0.9", changefreq: "monthly" },
+    { path: "/map", priority: "0.8", changefreq: "monthly" },
+    { path: "/balloons", priority: "0.85", changefreq: "monthly" },
+    { path: "/tiers", priority: "0.8", changefreq: "monthly" },
+    { path: "/experiences", priority: "0.85", changefreq: "weekly" },
+    { path: "/reviews", priority: "0.8", changefreq: "weekly" },
+    { path: "/guide", priority: "0.85", changefreq: "monthly" },
+    { path: "/custom-planner", priority: "0.85", changefreq: "monthly" },
     { path: "/about", priority: "0.8", changefreq: "monthly" },
     { path: "/contact", priority: "0.8", changefreq: "monthly" },
     { path: "/terms", priority: "0.5", changefreq: "yearly" },
@@ -194,7 +203,16 @@ Signature Turkey Tours is an Association of Turkish Travel Agencies (TÜRSAB Cla
 
 ## Core Pages
 
-- [Homepage](${SITE_URL}/): Overview of private Turkey tours, destinations, accommodation tiers, reviews, and AI custom trip planner.
+- [Homepage](${SITE_URL}/): Overview of Signature Turkey Tours, highlights, and links to all dedicated travel planning pages.
+- [Signature Private Tours](${SITE_URL}/tours): Filterable catalog of all 100% private Turkey itineraries with Classic, Comfort & Luxury pricing.
+- [Featured Turkey Destinations](${SITE_URL}/destinations): Guides to Istanbul, Cappadocia, Ephesus, Pamukkale, Antalya, Turquoise Coast & Göbeklitepe.
+- [Interactive Turkey Route Map](${SITE_URL}/map): Visual map of flight connections, coastal routes, and regional highlights.
+- [Cappadocia Hot Air Balloons](${SITE_URL}/balloons): Deluxe vs. Private dawn balloon flights, SHGM safety rules, and 100% weather refund guarantee.
+- [Accommodation Tiers](${SITE_URL}/tiers): Detailed comparison of Classic 4-Star, Comfort Cave Suites, and Luxury Sultan palace properties.
+- [Signature Private Experiences](${SITE_URL}/experiences): Bosphorus sunset yachts, culinary masterclasses, Ottoman hammams & exclusive VIP add-ons.
+- [Verified Traveler Reviews](${SITE_URL}/reviews): 5.0/5.0 verified reviews from 450+ private guests worldwide.
+- [Turkey Travel Guide & FAQs](${SITE_URL}/guide): Visas, best seasons, packing advice, domestic flights, and logistics answers.
+- [AI Custom Itinerary Builder](${SITE_URL}/custom-planner): Interactive bespoke trip designer with instant multi-currency pricing.
 - [About Signature Turkey Tours](${SITE_URL}/about): Company heritage, TÜRSAB #${BUSINESS_INFO.tursabLicense} licensing, private scholar guides, and safety standards.
 - [Contact & Concierge](${SITE_URL}/contact): Direct email, 24/7 WhatsApp/telephone concierge, Istanbul HQ & Cappadocia office addresses.
 - [Terms of Service](${SITE_URL}/terms): Booking deposit policy, cancellation terms, weather refund guarantee for Cappadocia balloons, and travel insurance guidance.
@@ -373,7 +391,7 @@ export function buildHomeJsonLd(tours: TourPackage[]) {
           "@type": "SearchAction",
           target: {
             "@type": "EntryPoint",
-            urlTemplate: `${SITE_URL}/?destination={search_term_string}#tours`,
+            urlTemplate: `${SITE_URL}/tours?destination={search_term_string}`,
           },
           "query-input": "required name=search_term_string",
         },
@@ -441,8 +459,8 @@ export interface RenderedPage {
 }
 
 function buildNavFooterHtml(): { nav: string; footer: string } {
-  const nav = `<header><nav aria-label="Main navigation"><a href="/">Signature Turkey Tours</a> | <a href="/#tours">Tours</a> | <a href="/#destinations">Destinations</a> | <a href="/about">About</a> | <a href="/contact">Contact</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></nav></header>`;
-  const footer = `<footer><p>Signature Turkey Tours — TÜRSAB Class A Licensed Tour Operator #${BUSINESS_INFO.tursabLicense}. Istanbul HQ: ${escapeHtml(BUSINESS_INFO.headquarters.streetAddress)}, ${escapeHtml(BUSINESS_INFO.headquarters.addressLocality)}, Turkey. Cappadocia Office: ${escapeHtml(BUSINESS_INFO.cappadociaOffice)}.</p><p>Contact: <a href="${BUSINESS_INFO.telephoneHref}">${BUSINESS_INFO.telephoneDisplay}</a> | <a href="mailto:${BUSINESS_INFO.email}">${BUSINESS_INFO.email}</a></p><nav aria-label="Legal and company links"><a href="/about">About Us</a> | <a href="/contact">Contact</a> | <a href="/terms">Terms of Service</a> | <a href="/privacy">Privacy Policy</a> | <a href="/llms.txt">llms.txt</a> | <a href="/sitemap.xml">Sitemap</a></nav></footer>`;
+  const nav = `<header><nav aria-label="Main navigation"><a href="/">Signature Turkey Tours</a> | <a href="/tours">Tours</a> | <a href="/destinations">Destinations</a> | <a href="/map">Map</a> | <a href="/balloons">Balloons</a> | <a href="/tiers">Hotel Tiers</a> | <a href="/experiences">Experiences</a> | <a href="/reviews">Reviews</a> | <a href="/guide">Travel Guide</a> | <a href="/custom-planner">Custom Planner</a> | <a href="/about">About</a> | <a href="/contact">Contact</a></nav></header>`;
+  const footer = `<footer><p>Signature Turkey Tours — TÜRSAB Class A Licensed Tour Operator #${BUSINESS_INFO.tursabLicense}. Istanbul HQ: ${escapeHtml(BUSINESS_INFO.headquarters.streetAddress)}, ${escapeHtml(BUSINESS_INFO.headquarters.addressLocality)}, Turkey. Cappadocia Office: ${escapeHtml(BUSINESS_INFO.cappadociaOffice)}.</p><p>Contact: <a href="${BUSINESS_INFO.telephoneHref}">${BUSINESS_INFO.telephoneDisplay}</a> | <a href="mailto:${BUSINESS_INFO.email}">${BUSINESS_INFO.email}</a></p><nav aria-label="Legal and company links"><a href="/tours">Tours</a> | <a href="/destinations">Destinations</a> | <a href="/about">About Us</a> | <a href="/contact">Contact</a> | <a href="/terms">Terms of Service</a> | <a href="/privacy">Privacy Policy</a> | <a href="/llms.txt">llms.txt</a> | <a href="/sitemap.xml">Sitemap</a></nav></footer>`;
   return { nav, footer };
 }
 
@@ -688,6 +706,350 @@ Contact: ${BUSINESS_INFO.email} | ${BUSINESS_INFO.telephoneDisplay}
     }
   }
 
+  // ---- TOURS INDEX PAGE (/tours) ----
+  if (normalized === "/tours") {
+    const canonical = `${SITE_URL}/tours`;
+    const title = "Signature Private Turkey Tours & Itineraries";
+    const description =
+      "Browse all 100% private Turkey tour itineraries covering Istanbul, Cappadocia, Ephesus, Pamukkale, and the Turquoise Coast with transparent tier pricing.";
+    const toursHtml = tours
+      .map(
+        (t) =>
+          `<article><h2><a href="/tours/${encodeURIComponent(t.id)}">${escapeHtml(t.title)}</a></h2><p>${escapeHtml(t.tagline)}</p><p><strong>Duration:</strong> ${t.durationDays} Days / ${t.durationNights} Nights | <strong>Destinations:</strong> ${escapeHtml(t.destinations.join(", "))}</p><p><strong>Pricing (USD/person):</strong> Classic $${t.pricePerPersonUSD.classic} | Comfort $${t.pricePerPersonUSD.comfort} | Luxury $${t.pricePerPersonUSD.luxury}</p></article>`
+      )
+      .join("");
+    const bodyHtml = `${nav}<main><h1>Signature Private Turkey Tours</h1><p>Every journey is 100% private with Ministry-licensed scholar historian guides, VIP Mercedes-Benz transport, handpicked boutique hotels, and domestic flights. Want a bespoke schedule? Try our <a href="/custom-planner">AI Custom Trip Planner</a>.</p>${toursHtml}</main>${footer}`;
+    const markdown = `# Signature Private Turkey Tours
+
+Every itinerary is 100% private with Ministry-licensed historian guides, chauffeured VIP Mercedes-Benz vehicles, boutique cave suites & palaces, and domestic flights.
+
+${tours
+  .map(
+    (t) =>
+      `## [${t.title}](${SITE_URL}/tours/${encodeURIComponent(t.id)})\n- **Duration**: ${t.durationDays} Days / ${t.durationNights} Nights\n- **Destinations**: ${t.destinations.join(", ")}\n- **Pricing (USD/person)**: Classic $${t.pricePerPersonUSD.classic} | Comfort $${t.pricePerPersonUSD.comfort} | Luxury $${t.pricePerPersonUSD.luxury}\n- ${t.tagline}`
+  )
+  .join("\n\n")}
+`;
+    return {
+      title,
+      description,
+      canonical,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: title,
+        url: canonical,
+        description,
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: tours.length,
+          itemListElement: tours.map((tour, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            url: `${SITE_URL}/tours/${encodeURIComponent(tour.id)}`,
+            name: tour.title,
+          })),
+        },
+      },
+      bodyHtml,
+      markdown,
+    };
+  }
+
+  // ---- DESTINATIONS PAGE (/destinations) ----
+  if (normalized === "/destinations") {
+    const canonical = `${SITE_URL}/destinations`;
+    const title = "Featured Turkey Destinations | Signature Turkey Tours";
+    const description =
+      "Explore Turkey's iconic regions—Istanbul, Cappadocia, Ephesus, Pamukkale, Antalya, Turquoise Coast & Göbeklitepe—with recommended stay lengths and highlights.";
+    const destItemsHtml = DESTINATIONS_SUMMARY.map(
+      (d) =>
+        `<article><h2>${escapeHtml(d.name)} (${escapeHtml(d.recommendedStay)})</h2><p><strong>${escapeHtml(d.tagline)}</strong></p><p>${escapeHtml(d.highlights)}</p></article>`
+    ).join("");
+    const bodyHtml = `${nav}<main><h1>Featured Turkey Destinations</h1><p>Explore the historic crossroads, lunar valleys, and turquoise bays featured in our <a href="/tours">private Turkey tours</a>.</p>${destItemsHtml}</main>${footer}`;
+    const markdown = `# Featured Turkey Destinations
+
+${DESTINATIONS_SUMMARY.map(
+  (d) =>
+    `## ${d.name} (${d.recommendedStay})\n**${d.tagline}**\n\n${d.highlights}`
+).join("\n\n")}
+
+Browse all matching private itineraries at ${SITE_URL}/tours.
+`;
+    return {
+      title,
+      description,
+      canonical,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: title,
+        url: canonical,
+        description,
+      },
+      bodyHtml,
+      markdown,
+    };
+  }
+
+  // ---- INTERACTIVE MAP PAGE (/map) ----
+  if (normalized === "/map" || normalized === "/routes-map") {
+    const canonical = `${SITE_URL}/map`;
+    const title = "Interactive Turkey Route Map | Signature Turkey Tours";
+    const description =
+      "Explore private Turkey travel routes, domestic flight corridors, and coastal Gulet cruising paths linking Istanbul, Cappadocia, Ephesus, and Antalya.";
+    const bodyHtml = `${nav}<main><h1>Interactive Turkey Route Map</h1><p>Plan how Turkey's major heritage hubs connect via 1-hour direct domestic flights and chauffeured VIP transfers.</p><ul>${DESTINATIONS_SUMMARY.map(
+      (d) =>
+        `<li><strong>${escapeHtml(d.name)}</strong> (${escapeHtml(d.recommendedStay)}): ${escapeHtml(d.tagline)}</li>`
+    ).join("")}</ul><p>Continue to <a href="/tours">Signature Private Tours</a> or design a bespoke route in the <a href="/custom-planner">Custom Trip Planner</a>.</p></main>${footer}`;
+    const markdown = `# Interactive Turkey Route Map
+
+Explore how our private circuits connect Istanbul, Cappadocia, Ephesus, Pamukkale, Antalya, Bodrum & Göbeklitepe via seamless domestic flights and VIP Mercedes transfers.
+
+${DESTINATIONS_SUMMARY.map((d) => `- **${d.name}** (${d.recommendedStay}): ${d.tagline}`).join("\n")}
+
+View all itineraries at ${SITE_URL}/tours.
+`;
+    return {
+      title,
+      description,
+      canonical,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: title,
+        url: canonical,
+        description,
+      },
+      bodyHtml,
+      markdown,
+    };
+  }
+
+  // ---- CAPPADOCIA HOT AIR BALLOONS PAGE (/balloons) ----
+  if (normalized === "/balloons") {
+    const canonical = `${SITE_URL}/balloons`;
+    const title = "Cappadocia Sunrise Hot Air Balloon Guide";
+    const description =
+      "Compare Deluxe small-basket and Private charter Cappadocia sunrise balloon flights with SHGM-certified chief pilots and our 100% weather refund guarantee.";
+    const bodyHtml = `${nav}<main><h1>Cappadocia Sunrise Hot Air Balloons</h1><p>Experience dawn over Göreme, Love Valley, and Uchisar Castle with Cappadocia's top-rated SHGM-regulated balloon operators. Every flight includes VIP cave hotel transfers, pre-flight refreshments, champagne landing toast, and a 100% weather cancellation refund guarantee.</p><h2>Flight Options</h2><ul><li><strong>Deluxe Small Basket (12–16 Guests):</strong> 60–75 minute extended dawn flight with panoramic rail view and priority launch site.</li><li><strong>Private Exclusive Charter (2–8 Guests):</strong> Dedicated basket, pilot, and private celebration setup tailored for proposals, honeymoons, and families.</li></ul><h2>Weather Refund Guarantee</h2><p>All Cappadocia launches are approved daily by the Turkish Civil Aviation Authority (SHGM). If wind or weather grounds your flight, we automatically rebook you for the next morning or refund 100% of the balloon fee.</p><p>Book with any <a href="/tours">private Turkey itinerary</a> or contact <a href="mailto:${BUSINESS_INFO.email}">${BUSINESS_INFO.email}</a>.</p></main>${footer}`;
+    const markdown = `# Cappadocia Sunrise Hot Air Balloons
+
+Drift above Göreme's fairy chimneys at sunrise with SHGM-licensed chief pilots, VIP hotel transfers, champagne toast, and our 100% weather safety refund guarantee.
+
+## Flight Categories
+- **Deluxe Small Basket (12–16 Guests)**: 60–75 min flight, panoramic basket layout, priority take-off.
+- **Private Exclusive Charter (2–8 Guests)**: Dedicated basket and pilot for honeymoons, proposals, and families.
+
+## 100% Weather Guarantee
+Flights are regulated by Turkish Civil Aviation (SHGM). If weather cancels your morning flight, we prioritize rescheduling the next dawn or issue a 100% refund.
+
+Contact: ${BUSINESS_INFO.email} | ${BUSINESS_INFO.telephoneDisplay}
+`;
+    return {
+      title,
+      description,
+      canonical,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: title,
+        url: canonical,
+        description,
+      },
+      bodyHtml,
+      markdown,
+    };
+  }
+
+  // ---- ACCOMMODATION TIERS PAGE (/tiers) ----
+  if (normalized === "/tiers") {
+    const canonical = `${SITE_URL}/tiers`;
+    const title = "Classic, Comfort & Luxury Hotel Tiers in Turkey";
+    const description =
+      "Compare Signature Turkey Tours' Classic 4-star heritage boutiques, Comfort luxury cave suites, and Luxury Sultan 5-star Bosphorus palace accommodations.";
+    const bodyHtml = `${nav}<main><h1>Classic, Comfort &amp; Luxury Hotel Tiers</h1><p>Every Signature Turkey Tours itinerary is available across three curated hospitality levels while maintaining the exact same 100% private scholar guide and VIP Mercedes-Benz standard.</p><ul><li><strong>Classic Tier ($280–$380/day/person):</strong> Handpicked 4-star Ottoman heritage boutique hotels and authentic Cappadocia stone rooms.</li><li><strong>Comfort Tier ($420–$560/day/person):</strong> Superior 5-star boutique hotels, restored luxury Cappadocia cave suites, and Aegean sea-view stays.</li><li><strong>Luxury Sultan Tier ($680–$1,100+/day/person):</strong> Iconic properties including Çırağan Palace Kempinski, Four Seasons Bosphorus, Museum Hotel Relais &amp; Châteaux, and Argos in Cappadocia.</li></ul><p>Compare exact tier prices on our <a href="/tours">Signature Private Tours</a> page.</p></main>${footer}`;
+    const markdown = `# Classic, Comfort & Luxury Hotel Tiers
+
+All three tiers include the same 100% private scholar historian guide and VIP Mercedes-Benz chauffeur service.
+
+- **Classic Tier ($280–$380/day/person)**: Handpicked 4-star heritage boutique hotels and authentic stone stays.
+- **Comfort Tier ($420–$560/day/person)**: Superior boutique properties, luxury Cappadocia cave suites, and 5-star sea-view rooms.
+- **Luxury Sultan Tier ($680–$1,100+/day/person)**: Çırağan Palace Kempinski, Four Seasons Hotel Istanbul at the Bosphorus, and Museum Hotel Relais & Châteaux.
+
+See exact package pricing at ${SITE_URL}/tours.
+`;
+    return {
+      title,
+      description,
+      canonical,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: title,
+        url: canonical,
+        description,
+      },
+      bodyHtml,
+      markdown,
+    };
+  }
+
+  // ---- SIGNATURE EXPERIENCES PAGE (/experiences) ----
+  if (normalized === "/experiences") {
+    const canonical = `${SITE_URL}/experiences`;
+    const title = "Curated Private Turkey Experiences & VIP Add-Ons";
+    const description =
+      "Elevate your private Turkey journey with Bosphorus sunset yacht charters, Turkish culinary masterclasses, historic hammams, and private helicopter transfers.";
+    const expHtml = experiences
+      .map(
+        (e) =>
+          `<article><h2>${escapeHtml(e.title)}</h2><p><strong>${escapeHtml(e.location)}</strong> | ${escapeHtml(e.duration)} | From $${e.priceUSD} USD</p><p>${escapeHtml(e.description)}</p></article>`
+      )
+      .join("");
+    const bodyHtml = `${nav}<main><h1>Signature Private Turkey Experiences</h1><p>Add exclusive insider access to any <a href="/tours">private itinerary</a> or <a href="/custom-planner">custom trip plan</a>.</p>${expHtml}</main>${footer}`;
+    const markdown = `# Signature Private Turkey Experiences
+
+${experiences
+  .map(
+    (e) =>
+      `## ${e.title}\n- **Location**: ${e.location} | **Duration**: ${e.duration} | **From**: $${e.priceUSD} USD\n- ${e.description}`
+  )
+  .join("\n\n")}
+`;
+    return {
+      title,
+      description,
+      canonical,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: title,
+        url: canonical,
+        description,
+      },
+      bodyHtml,
+      markdown,
+    };
+  }
+
+  // ---- REVIEWS PAGE (/reviews) ----
+  if (normalized === "/reviews") {
+    const canonical = `${SITE_URL}/reviews`;
+    const title = "Verified Traveler Reviews (5.0/5.0) | Signature Turkey";
+    const description =
+      "Read verified 5-star reviews from 450+ private travelers from the US, UK, Canada, and Australia who explored Turkey with Signature Turkey Tours.";
+    const reviewsHtml = REVIEWS_DATA.map(
+      (r) =>
+        `<article><blockquote>"${escapeHtml(r.reviewText)}"</blockquote><p><strong>${escapeHtml(r.author)}</strong> — ${escapeHtml(r.location)} (${r.rating}/5)</p></article>`
+    ).join("");
+    const bodyHtml = `${nav}<main><h1>Verified Traveler Reviews</h1><p>Rated ${BUSINESS_INFO.ratingValue}/5.0 across ${BUSINESS_INFO.reviewCount}+ verified private journeys operated under TÜRSAB Class A License #${BUSINESS_INFO.tursabLicense}.</p>${reviewsHtml}</main>${footer}`;
+    const markdown = `# Verified Traveler Reviews (5.0 / 5.0)
+
+Rated ${BUSINESS_INFO.ratingValue}/5.0 from ${BUSINESS_INFO.reviewCount}+ verified private travelers.
+
+${REVIEWS_DATA.map(
+  (r) => `> "${r.reviewText}"\n> — **${r.author}**, ${r.location} (${r.rating}/5)`
+).join("\n\n")}
+`;
+    return {
+      title,
+      description,
+      canonical,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: title,
+        url: canonical,
+        description,
+        mainEntity: {
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
+          name: BUSINESS_INFO.name,
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: BUSINESS_INFO.ratingValue,
+            reviewCount: BUSINESS_INFO.reviewCount,
+            bestRating: "5",
+            worstRating: "1",
+          },
+        },
+      },
+      bodyHtml,
+      markdown,
+    };
+  }
+
+  // ---- TRAVEL GUIDE & FAQS PAGE (/guide) ----
+  if (normalized === "/guide" || normalized === "/faq") {
+    const canonical = `${SITE_URL}/guide`;
+    const title = "Turkey Private Travel Guide & FAQs";
+    const description =
+      "Essential Turkey private travel advice covering best seasons, visa entry, Cappadocia balloon safety, tipping etiquette, packing lists, and domestic flights.";
+    const allFaqsHtml = FAQS_DATA.map(
+      (f) =>
+        `<dt><strong>${escapeHtml(f.question)}</strong></dt><dd>${escapeHtml(f.answer.replace(/\n/g, " "))}</dd>`
+    ).join("");
+    const bodyHtml = `${nav}<main><h1>Turkey Private Travel Guide &amp; FAQs</h1><p>Practical preparation guidance curated by our Istanbul and Cappadocia specialists.</p><dl>${allFaqsHtml}</dl><p>Still have questions? Reach our 24/7 concierge at <a href="mailto:${BUSINESS_INFO.email}">${BUSINESS_INFO.email}</a> or <a href="${BUSINESS_INFO.telephoneHref}">${BUSINESS_INFO.telephoneDisplay}</a>.</p></main>${footer}`;
+    const markdown = `# Turkey Private Travel Guide & FAQs
+
+${FAQS_DATA.map((f) => `## ${f.question}\n${f.answer}`).join("\n\n")}
+`;
+    return {
+      title,
+      description,
+      canonical,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        name: title,
+        url: canonical,
+        mainEntity: FAQS_DATA.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer.replace(/\s+/g, " ").trim(),
+          },
+        })),
+      },
+      bodyHtml,
+      markdown,
+    };
+  }
+
+  // ---- AI CUSTOM TRIP PLANNER PAGE (/custom-planner) ----
+  if (normalized === "/custom-planner" || normalized === "/planner") {
+    const canonical = `${SITE_URL}/custom-planner`;
+    const title = "AI Custom Turkey Itinerary Builder | Bespoke Planner";
+    const description =
+      "Build a tailored day-by-day private Turkey itinerary in seconds with instant pricing across Classic, Comfort, and Luxury Sultan accommodation tiers.";
+    const bodyHtml = `${nav}<main><h1>AI Custom Turkey Itinerary Builder</h1><p>Select your desired destinations (Istanbul, Cappadocia, Ephesus, Pamukkale, Antalya, Bodrum, or Göbeklitepe), trip length, group size, and hotel tier to generate a bespoke private itinerary and request a formal proposal from our specialists within 2 hours.</p><p>Prefer a ready-made route? Explore our <a href="/tours">Signature Private Turkey Tours</a> or <a href="/contact">contact our 24/7 concierge</a>.</p></main>${footer}`;
+    const markdown = `# AI Custom Turkey Itinerary Builder
+
+Design a 100% private Turkey itinerary tailored to your preferred regions, pace, travelers count, and accommodation tier (Classic, Comfort, or Luxury Sultan).
+
+- Instant multi-currency pricing (USD, EUR, GBP, AUD, CAD)
+- Direct handoff to our Istanbul & Cappadocia specialists for formal confirmation within 2 hours
+- Direct API/MCP pricing tool available via \`${SITE_URL}/api/mcp\` (\`estimate_trip_price\`)
+`;
+    return {
+      title,
+      description,
+      canonical,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: title,
+        url: canonical,
+        description,
+        applicationCategory: "TravelApplication",
+      },
+      bodyHtml,
+      markdown,
+    };
+  }
+
   // ---- HOMEPAGE (default) ----
   const canonical = `${SITE_URL}/`;
   const title = "Signature Turkey Tours | Luxury Private Tours of Turkey";
@@ -722,7 +1084,7 @@ Contact: ${BUSINESS_INFO.email} | ${BUSINESS_INFO.telephoneDisplay}
 
   const topReview = REVIEWS_DATA[0];
 
-  const bodyHtml = `${nav}<main><h1>Signature Turkey Tours — Luxury &amp; Bespoke Private Tours of Turkey</h1><p>${escapeHtml(BUSINESS_INFO.description)} Rated ${BUSINESS_INFO.ratingValue}/5.0 from ${BUSINESS_INFO.reviewCount}+ verified travelers. Every itinerary includes dedicated Ministry-licensed scholar historian guides, private chauffeured Mercedes-Benz VIP vehicles, skip-the-line admissions, domestic flights, and 24/7 concierge support.</p><section id="tours"><h2>Signature Private Turkey Itineraries</h2>${toursListHtml}</section><section id="destinations"><h2>Featured Turkey Destinations</h2><ul>${destinationsHtml}</ul></section><section id="experiences"><h2>Curated Private Experiences</h2><ul>${experiencesHtml}</ul></section><section id="tiers"><h2>Accommodation Tiers</h2><ul><li><strong>Classic Tier ($280–$380/day/person):</strong> Handpicked 4-star heritage boutique hotels.</li><li><strong>Comfort Tier ($420–$560/day/person):</strong> Superior boutique stays, luxury Cappadocia cave suites, and 5-star coastal rooms.</li><li><strong>Luxury Sultan Tier ($680–$1,100+/day/person):</strong> Iconic properties including Çırağan Palace Kempinski, Four Seasons Bosphorus, and Museum Hotel Relais &amp; Châteaux.</li></ul></section><section id="reviews"><h2>Verified Traveler Reviews</h2><blockquote>"${escapeHtml(topReview.reviewText)}" — ${escapeHtml(topReview.author)}, ${escapeHtml(topReview.location)} (5/5)</blockquote></section><section id="guide"><h2>Frequently Asked Questions</h2><dl>${faqsHtml}</dl></section><section id="contact-summary"><h2>Plan Your Private Turkey Journey</h2><p>Reach our Istanbul HQ (${escapeHtml(BUSINESS_INFO.headquarters.streetAddress)}, ${escapeHtml(BUSINESS_INFO.headquarters.addressLocality)}) or Cappadocia office (${escapeHtml(BUSINESS_INFO.cappadociaOffice)}) 24/7 via phone/WhatsApp <a href="${BUSINESS_INFO.telephoneHref}">${BUSINESS_INFO.telephoneDisplay}</a> or email <a href="mailto:${BUSINESS_INFO.email}">${BUSINESS_INFO.email}</a>.</p></section></main>${footer}`;
+  const bodyHtml = `${nav}<main><h1>Signature Turkey Tours — Luxury &amp; Bespoke Private Tours of Turkey</h1><p>${escapeHtml(BUSINESS_INFO.description)} Rated ${BUSINESS_INFO.ratingValue}/5.0 from ${BUSINESS_INFO.reviewCount}+ verified travelers. Every itinerary includes dedicated Ministry-licensed scholar historian guides, private chauffeured Mercedes-Benz VIP vehicles, skip-the-line admissions, domestic flights, and 24/7 concierge support.</p><section id="tours"><h2>Signature Private Turkey Itineraries</h2>${toursListHtml}</section><section id="destinations"><h2>Featured Turkey Destinations</h2><ul>${destinationsHtml}</ul></section><section id="experiences"><h2>Curated Private Experiences</h2><ul>${experiencesHtml}</ul></section><section id="tiers"><h2>Accommodation Tiers</h2><ul><li><strong>Classic Tier ($280–$380/day/person):</strong> Handpicked 4-star heritage boutique hotels.</li><li><strong>Comfort Tier ($420–$560/day/person):</strong> Superior boutique stays, luxury Cappadocia cave suites, and 5-star coastal rooms.</li><li><strong>Luxury Sultan Tier ($680–$1,100+/day/person):</strong> Iconic properties including Çırağan Palace Kempinski, Four Seasons Bosphorus, and Museum Hotel Relais &amp; Châteaux.</li></ul></section><section id="reviews"><h2>Verified Traveler Reviews</h2><blockquote>"${escapeHtml(topReview.reviewText)}" — ${escapeHtml(topReview.author)}, ${escapeHtml(topReview.location)} (5/5)</blockquote></section><section id="guide"><h2>Frequently Asked Questions</h2><dl>${faqsHtml}</dl></section><section id="contact-summary"><h2>Plan Your Private Turkey Journey</h2><p>Reach our Istanbul HQ (${escapeHtml(BUSINESS_INFO.headquarters.streetAddress)}, ${escapeHtml(BUSINESS_INFO.headquarters.addressLocality)}) or Cappadocia office (${escapeHtml(BUSINESS_INFO.cappadociaOffice)}) 24/7 via phone/WhatsApp <a href="${BUSINESS_INFO.telephoneHref}">${BUSINESS_INFO.telephoneDisplay}</a> or email <a href="mailto:${BUSINESS_INFO.email}">${BUSINESS_INFO.email}</a>.</p><form action="/api/inquiries" method="post" toolname="request_private_tour_quote" tooldescription="Request a bespoke private Turkey tour quotation from Signature Turkey Tours"><input name="fullName" type="text" placeholder="Full Name" required /><input name="email" type="email" placeholder="Email Address" required /><input name="tourName" type="text" value="10-Day Classic Signature Turkey Tour" /><button type="submit">Request Tailored Quote</button></form></section></main>${footer}`;
 
   const markdown = `# Signature Turkey Tours — Luxury & Bespoke Private Tours of Turkey
 
@@ -885,7 +1247,7 @@ export const MCP_TOOLS = [
         tourId: {
           type: "string",
           description:
-            "Tour slug/ID (e.g. '10-day-classic-turkey-tour') or partial tour title.",
+            "Tour slug/ID (e.g. 'classic-turkey-10-days') or partial tour title.",
         },
       },
       required: ["tourId"],
@@ -1040,7 +1402,11 @@ export const MCP_RESOURCES = [
 ];
 
 export function buildMcpServerCard() {
-  const endpoint = `${SITE_URL}/api/mcp`;
+  // On static hosting /api/mcp is not served; point MCP_ENDPOINT_URL at the
+  // running Node server (e.g. a Cloud Run URL) when building for that host.
+  const endpoint = (
+    process.env.MCP_ENDPOINT_URL || `${SITE_URL}/api/mcp`
+  ).replace(/\/+$/, "");
   return {
     $schema: "https://modelcontextprotocol.io/schemas/server-card/v1.json",
     version: "1.0",

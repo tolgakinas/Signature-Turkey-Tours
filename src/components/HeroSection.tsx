@@ -25,6 +25,7 @@ interface HeroSectionProps {
   onOpenCustomPlanner: () => void;
   onOpenInquiryModal: (tourTitle?: string) => void;
   onQuickFilter: (dest: string, duration: string) => void;
+  onExploreTours?: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
@@ -32,6 +33,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenCustomPlanner,
   onOpenInquiryModal,
   onQuickFilter,
+  onExploreTours,
 }) => {
   const [selectedDestination, setSelectedDestination] = useState('All');
   const [selectedDuration, setSelectedDuration] = useState('All');
@@ -39,10 +41,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onQuickFilter(selectedDestination, selectedDuration);
-    const toursElement = document.getElementById('tours');
-    if (toursElement) {
-      toursElement.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   return (
@@ -107,8 +105,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   type="button"
                   id="hero-explore-tours-btn"
                   onClick={() => {
-                    const el = document.getElementById('tours');
-                    el?.scrollIntoView({ behavior: 'smooth' });
+                    if (onExploreTours) {
+                      onExploreTours();
+                    } else {
+                      const el = document.getElementById('tours');
+                      el?.scrollIntoView({ behavior: 'smooth' });
+                    }
                   }}
                   className="px-6 py-3 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-[#c49f2e] text-stone-900 dark:text-[#0A0E14] font-bold text-xs sm:text-sm tracking-wide shadow-lg transition-all flex items-center gap-2 cursor-pointer"
                 >

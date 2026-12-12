@@ -231,7 +231,7 @@ let mockBalloonSlots = [
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   app.use(express.json({ limit: "1mb" }));
   app.use(express.urlencoded({ extended: true, limit: "1mb" }));
@@ -1349,8 +1349,7 @@ Keep answers concise (2-4 paragraphs), warm, elegant, accurate, and helpful. Inc
         );
         template = await vite.transformIndexHtml(req.originalUrl, rawTemplate);
       } else {
-        // dist/index.html is prerendered; use the untouched shell saved by scripts/prerender.ts
-        const shellPath = path.join(distPath, "spa-shell.html");
+        const shellPath = path.join(distPath, "app-shell.html");
         template = fs.readFileSync(
           fs.existsSync(shellPath) ? shellPath : path.join(distPath, "index.html"),
           "utf-8"

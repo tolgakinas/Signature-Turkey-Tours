@@ -17,8 +17,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { TOURS_DATA } from "../src/data/toursData";
 import { EXPERIENCES_DATA } from "../src/data/experiencesData";
+import { FAQS_DATA } from "../src/data/faqsData";
 import {
   SITE_URL,
+  BUSINESS_INFO,
+  DESTINATIONS_SUMMARY,
+  MCP_TOOLS,
+  MCP_RESOURCES,
   buildPageData,
   injectPageIntoHtml,
   buildRobotsTxt,
@@ -100,6 +105,9 @@ AddCharset utf-8 .md .txt .json .xml .html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # MCP JSON-RPC endpoint on static hosting (see public/api/mcp.php)
+  RewriteRule ^api/mcp/?$ /api/mcp.php [L]
+
   # Always serve static agent-discovery files directly
   RewriteRule ^(\\.well-known/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|assets/) - [L]
 
@@ -120,6 +128,11 @@ AddCharset utf-8 .md .txt .json .xml .html
   RewriteRule ^ /index.html [L]
 </IfModule>
 
+# Build internals that must never be downloadable
+<FilesMatch "^(server\\.cjs(\\.map)?|app-shell\\.html|mcp-data\\.json)$">
+  Require all denied
+</FilesMatch>
+
 <IfModule mod_headers.c>
   <FilesMatch "\\.(html|md)$">
     Header always set Link '${linkHeader}'
@@ -132,6 +145,46 @@ AddCharset utf-8 .md .txt .json .xml .html
 </IfModule>
 `;
 write(".htaccess", htaccess);
+
+// Data for public/api/mcp.php, which answers /api/mcp on static hosting
+// (the Express endpoint in server.ts only runs when Node serves the site).
+write(
+  "api/mcp-data.json",
+  JSON.stringify({
+    siteUrl: SITE_URL,
+    business: BUSINESS_INFO,
+    destinations: DESTINATIONS_SUMMARY,
+    tools: MCP_TOOLS,
+    resources: MCP_RESOURCES,
+    llmsTxt: buildLlmsTxt(tours, experiences),
+    faqs: FAQS_DATA,
+    tours: tours.map((t) => ({
+      id: t.id,
+      title: t.title,
+      tagline: t.tagline,
+      durationDays: t.durationDays,
+      durationNights: t.durationNights,
+      destinations: t.destinations,
+      highlights: t.highlights,
+      included: t.included,
+      pricePerPersonUSD: t.pricePerPersonUSD,
+      itinerary: t.itinerary.map((d) => ({
+        day: d.day,
+        location: d.location,
+        title: d.title,
+        description: d.description,
+      })),
+    })),
+    experiences: experiences.map((e) => ({
+      id: e.id,
+      title: e.title,
+      location: e.location,
+      duration: e.duration,
+      priceUSD: e.priceUSD,
+      description: e.description,
+    })),
+  })
+);
 
 console.log(
   `Pre-rendered ${routes.length} pages (HTML + Markdown), robots.txt, sitemap.xml, llms.txt, MCP server card and .htaccess into dist/.`

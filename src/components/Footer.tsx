@@ -150,11 +150,14 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         <div className="col-span-2 lg:col-span-1 bg-[#2c2c2c] p-6 text-center self-start">
-          <a href="/" onClick={(e) => handleLink(e, '/')} aria-label="Signature Turkey Tours Home" className="inline-block bg-white px-4 py-2 rounded-[4px]">
+          <a href="/" onClick={(e) => handleLink(e, '/')} aria-label="Signature Turkey Tours Home" className="inline-block pt-2">
             <img
-              src="/assets/aistudio/Signature_Turkey_Tours_logo_c030145f.png"
+              src="/assets/aistudio/signature-logo-light.png"
               alt="Signature Turkey Tours"
-              className="h-32 w-auto object-contain"
+              width={900}
+              height={435}
+              loading="lazy"
+              className="h-[104px] w-auto object-contain"
             />
           </a>
           <div className="mt-4 flex items-center justify-center gap-2 text-[13px] font-semibold">

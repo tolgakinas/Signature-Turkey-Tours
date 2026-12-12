@@ -340,7 +340,7 @@ export const BookingInquiryModal: React.FC<BookingInquiryModalProps> = ({
                   type="submit"
                   id="submit-inquiry-btn"
                   disabled={submitting}
-                  className="w-full py-3.5 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-[#c49f2e] text-stone-900 dark:text-[#0A0E14] font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                  className="w-full py-3.5 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-amber-600 text-stone-900 dark:text-[#0A0E14] font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? (
                     <>

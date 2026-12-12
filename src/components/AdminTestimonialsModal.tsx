@@ -241,7 +241,7 @@ export const AdminTestimonialsModal: React.FC<AdminTestimonialsModalProps> = ({
           <button
             type="button"
             onClick={() => setShowAddForm(!showAddForm)}
-            className="px-3.5 py-1.5 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-[#c49f2e] text-stone-900 dark:text-[#0A0E14] font-bold transition-all flex items-center gap-1.5 shadow-md cursor-pointer ml-auto"
+            className="px-3.5 py-1.5 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-amber-600 text-stone-900 dark:text-[#0A0E14] font-bold transition-all flex items-center gap-1.5 shadow-md cursor-pointer ml-auto"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{showAddForm ? 'Close Add Form' : 'Add Testimonial'}</span>
@@ -469,7 +469,7 @@ export const AdminTestimonialsModal: React.FC<AdminTestimonialsModalProps> = ({
                           <div className="flex flex-wrap items-center gap-2">
                             <div className="flex items-center gap-0.5">
                               {[...Array(rev.rating)].map((_, i) => (
-                                <Star key={i} className="w-3.5 h-3.5 fill-[#D4AF37] text-amber-600 dark:text-[#D4AF37]" />
+                                <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-600 dark:text-[#D4AF37]" />
                               ))}
                             </div>
 

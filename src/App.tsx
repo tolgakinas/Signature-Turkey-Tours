@@ -1,18 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import {
-  Compass,
-  Sparkles,
-  MapPin,
-  Phone,
-  Star,
-  ArrowRight,
-  Map,
-  Wind,
-  Building2,
-  BookOpen,
-  Award,
-  SlidersHorizontal,
-} from 'lucide-react';
+import { Sparkles, MessageCircle } from 'lucide-react';
 import {
   TourPackage,
   CurrencyCode,
@@ -30,12 +17,10 @@ import { AppRoute, PAGE_METADATA, parsePathname } from './utils/routes';
 
 // Components
 import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
-import { TrustStatsBanner } from './components/TrustStatsBanner';
+import { HomePage } from './components/HomePage';
 import { TourCard } from './components/TourCard';
 import { TourDetailModal } from './components/TourDetailModal';
 import { CustomItineraryBuilder } from './components/CustomItineraryBuilder';
-import { WhyChooseUsSection } from './components/WhyChooseUsSection';
 import { InteractiveTurkeyMap } from './components/InteractiveTurkeyMap';
 import { BalloonGuideSection } from './components/BalloonGuideSection';
 import { AccommodationTiersSection } from './components/AccommodationTiersSection';
@@ -50,73 +35,6 @@ import { AdminLayout } from './components/admin/AdminLayout';
 import { TravelerDashboard } from './components/TravelerDashboard';
 import { InfoPageView } from './components/InfoPages';
 import { PageHeader } from './components/PageHeader';
-
-const DIRECTORY_CARDS = [
-  {
-    path: '/destinations',
-    eyebrow: '7 Iconic Regions',
-    title: 'Featured Destinations',
-    description:
-      'Explore Istanbul, Cappadocia, Ephesus, Pamukkale, Antalya, Turquoise Coast & Göbeklitepe.',
-    icon: MapPin,
-  },
-  {
-    path: '/map',
-    eyebrow: 'Visual Planning',
-    title: 'Interactive Turkey Map',
-    description:
-      'Trace flight corridors, coastal cruising routes, and cultural circuits across Anatolia.',
-    icon: Map,
-  },
-  {
-    path: '/balloons',
-    eyebrow: 'Weather Guarantee',
-    title: 'Cappadocia Hot Air Balloons',
-    description:
-      'Compare Deluxe vs. Private dawn flights, safety standards, and 100% weather refund terms.',
-    icon: Wind,
-  },
-  {
-    path: '/tiers',
-    eyebrow: '3 Curated Levels',
-    title: 'Hotel & Cave Suite Tiers',
-    description:
-      'Compare Classic 4★ Heritage, Comfort Cave Suites, and Luxury Sultan Bosphorus Palaces.',
-    icon: Building2,
-  },
-  {
-    path: '/experiences',
-    eyebrow: 'VIP Add-Ons',
-    title: 'Signature Experiences',
-    description:
-      'Private sunset Bosphorus yachts, culinary masterclasses, Ottoman hammams & helicopter flights.',
-    icon: Compass,
-  },
-  {
-    path: '/reviews',
-    eyebrow: '5.0 / 5.0 Verified',
-    title: 'Guest Stories & Reviews',
-    description:
-      'Read verified feedback from 450+ private travelers from the US, UK, Canada & Australia.',
-    icon: Star,
-  },
-  {
-    path: '/guide',
-    eyebrow: 'Essential Logistics',
-    title: 'Travel Guide & FAQs',
-    description:
-      'Visa requirements, best seasons, tipping etiquette, packing lists & domestic flight advice.',
-    icon: BookOpen,
-  },
-  {
-    path: '/custom-planner',
-    eyebrow: 'Bespoke Design',
-    title: 'AI Custom Trip Planner',
-    description:
-      'Generate a personalized day-by-day private Turkey itinerary with instant USD/EUR/GBP pricing.',
-    icon: Sparkles,
-  },
-];
 
 export function App() {
   // View Router State: 'public' | 'admin'
@@ -357,34 +275,33 @@ export function App() {
               onNavigate={navigate}
             />
 
-            <section className="py-12 md:py-16 bg-stone-50 dark:bg-[#0A0E14] text-stone-900 dark:text-[#FDFCF8]">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+            <section className="py-12 md:py-16 bg-white text-stone-900">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
                 {/* Filter Bar */}
-                <div className="bg-white dark:bg-[#161C24] border border-stone-200 dark:border-white/10 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
-                  {/* Destination Filter Pills */}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mr-1 flex items-center gap-1.5">
-                      <SlidersHorizontal className="w-3.5 h-3.5 text-amber-600 dark:text-[#D4AF37]" />
-                      Region:
-                    </span>
+                <div className="border-y border-stone-200 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <span className="eyebrow mr-1">Region</span>
                     {[
                       { label: `All (${tours.length})`, value: 'All' },
                       { label: 'Istanbul', value: 'Istanbul' },
                       { label: 'Cappadocia', value: 'Cappadocia' },
                       { label: 'Ephesus', value: 'Ephesus' },
-                      { label: 'Turquoise Coast', value: 'Turquoise Coast' },
+                      { label: 'Pamukkale', value: 'Pamukkale' },
+                      { label: 'Antalya', value: 'Antalya' },
+                      { label: 'Bodrum', value: 'Bodrum' },
                     ].map((opt) => (
                       <button
                         key={opt.value}
                         type="button"
+                        aria-pressed={selectedDestFilter === opt.value}
                         onClick={() => {
                           setSelectedDestFilter(opt.value);
                           if (opt.value === 'All') setSelectedDurationFilter('All');
                         }}
-                        className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                        className={`pb-1 border-b-2 text-sm transition-colors cursor-pointer ${
                           selectedDestFilter === opt.value
-                            ? 'bg-amber-500 dark:bg-[#D4AF37] text-stone-900 dark:text-[#0A0E14] shadow-md'
-                            : 'bg-stone-100 dark:bg-stone-900 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-white/10 hover:border-amber-500/40'
+                            ? 'border-khaki text-stone-950 font-semibold'
+                            : 'border-transparent text-stone-600 hover:text-stone-950'
                         }`}
                       >
                         {opt.label}
@@ -392,25 +309,23 @@ export function App() {
                     ))}
                   </div>
 
-                  {/* Duration Filter Pills */}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mr-1">
-                      Duration:
-                    </span>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <span className="eyebrow mr-1">Length</span>
                     {[
-                      { label: 'Any Length', value: 'All' },
-                      { label: '3–5 Days', value: '3-5' },
-                      { label: '7–10 Days', value: '7-10' },
-                      { label: '12–21 Days', value: '12-21' },
+                      { label: 'Any', value: 'All' },
+                      { label: '3–5 days', value: '3-5' },
+                      { label: '7–10 days', value: '7-10' },
+                      { label: '12+ days', value: '12-21' },
                     ].map((dur) => (
                       <button
                         key={dur.value}
                         type="button"
+                        aria-pressed={selectedDurationFilter === dur.value}
                         onClick={() => setSelectedDurationFilter(dur.value)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                        className={`pb-1 border-b-2 text-sm transition-colors cursor-pointer ${
                           selectedDurationFilter === dur.value
-                            ? 'bg-stone-900 dark:bg-white text-white dark:text-stone-950'
-                            : 'bg-stone-100 dark:bg-stone-900 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-white/10 hover:border-amber-500/40'
+                            ? 'border-khaki text-stone-950 font-semibold'
+                            : 'border-transparent text-stone-600 hover:text-stone-950'
                         }`}
                       >
                         {dur.label}
@@ -433,56 +348,43 @@ export function App() {
                     ))}
                   </div>
                 ) : (
-                  <div className="bg-white dark:bg-[#161C24] border border-stone-200 dark:border-white/10 rounded-3xl p-10 text-center space-y-4">
-                    <h2 className="text-xl font-bold font-serif-luxury text-stone-900 dark:text-white">
-                      No pre-set itinerary matches this exact filter
+                  <div className="bg-parchment p-10 text-center">
+                    <h2 className="font-serif text-[1.8rem] text-stone-900">
+                      None of our sample journeys match that exactly
                     </h2>
-                    <p className="text-sm text-stone-500 dark:text-stone-400 max-w-md mx-auto">
-                      Reset filters to view all signature itineraries or design a 100% custom route in our AI Trip Planner.
+                    <p className="mt-3 text-sm leading-6 text-stone-600 max-w-md mx-auto">
+                      That is no problem: every route we run is made to measure. Reset the filters or sketch your own.
                     </p>
-                    <div className="flex flex-wrap items-center justify-center gap-3">
+                    <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                       <button
                         type="button"
                         onClick={() => {
                           setSelectedDestFilter('All');
                           setSelectedDurationFilter('All');
                         }}
-                        className="px-5 py-2.5 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-950 text-xs font-bold cursor-pointer"
+                        className="btn-outline"
                       >
-                        Show All {tours.length} Tours
+                        Show all {tours.length} tours
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => navigate('/custom-planner')}
-                        className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold cursor-pointer"
-                      >
-                        Build Custom Route
+                      <button type="button" onClick={() => navigate('/custom-planner')} className="btn-sage">
+                        Plan my own route
                       </button>
                     </div>
                   </div>
                 )}
 
                 {/* Bespoke Flexibility CTA */}
-                <div className="bg-white dark:bg-[#161C24] text-stone-900 dark:text-white p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-white/10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+                <div className="bg-khaki px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
                   <div>
-                    <span className="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-600/30 text-amber-700 dark:text-[#D4AF37] text-xs font-extrabold uppercase tracking-wider">
-                      Bespoke Flexibility
-                    </span>
-                    <h2 className="text-xl sm:text-2xl font-bold font-serif-luxury text-stone-900 dark:text-white mt-2">
-                      Want to modify any route, add days, or swap destinations?
+                    <h2 className="font-serif text-[1.8rem] leading-tight text-stone-900">
+                      Possibilities, not packages
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1 max-w-xl font-light">
-                      Every tour can be customized 100% to your schedule, pace, family needs, dietary preferences, or honeymoon requests.
+                    <p className="mt-2 text-[15px] leading-6 text-stone-800 max-w-xl">
+                      Add days, swap regions, slow the pace or plan around a celebration. Every journey is reshaped around you.
                     </p>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => navigate('/custom-planner')}
-                    className="px-6 py-3.5 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-[#c49f2e] text-stone-900 dark:text-[#0A0E14] font-bold text-xs sm:text-sm shadow-lg transition-all shrink-0 flex items-center gap-2 cursor-pointer"
-                  >
-                    <Sparkles className="w-4 h-4" />
-                    <span>Customize Itinerary with AI</span>
+                  <button type="button" onClick={() => navigate('/custom-planner')} className="btn-sage shrink-0">
+                    <Sparkles className="w-4 h-4" /> Tailor this for me
                   </button>
                 </div>
               </div>
@@ -565,7 +467,7 @@ export function App() {
               onNavigate={navigate}
             />
             <AccommodationTiersSection />
-            <section className="py-12 px-4 sm:px-6 bg-stone-50 dark:bg-stone-950 border-t border-stone-200 dark:border-stone-800">
+            <section className="py-12 px-4 sm:px-6 bg-khaki">
               <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
                   <h2 className="text-xl font-bold font-serif-luxury text-stone-900 dark:text-white">
@@ -582,7 +484,7 @@ export function App() {
                       e.preventDefault();
                       navigate('/tours');
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs shadow-md transition-all"
+                    className="btn-sage"
                   >
                     Browse Signature Tours
                   </a>
@@ -592,7 +494,7 @@ export function App() {
                       e.preventDefault();
                       navigate('/custom-planner');
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-stone-900 dark:bg-stone-800 text-white font-bold text-xs hover:bg-stone-800 dark:hover:bg-stone-700 transition-all"
+                    className="btn-outline"
                   >
                     Custom Trip Planner
                   </a>
@@ -678,19 +580,19 @@ export function App() {
             <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 flex flex-wrap gap-4">
               <button
                 onClick={() => navigate('/')}
-                className="px-6 py-3 rounded-full bg-amber-700 text-white font-bold hover:bg-amber-800 transition-colors"
+                className="btn-sage"
               >
                 Back to Homepage
               </button>
               <button
                 onClick={() => navigate('/tours')}
-                className="px-6 py-3 rounded-full border border-stone-300 dark:border-stone-700 font-bold hover:border-amber-700 transition-colors"
+                className="btn-outline"
               >
                 Browse Private Tours
               </button>
               <button
                 onClick={() => navigate('/contact')}
-                className="px-6 py-3 rounded-full border border-stone-300 dark:border-stone-700 font-bold hover:border-amber-700 transition-colors"
+                className="btn-outline"
               >
                 Contact Our Concierge
               </button>
@@ -701,140 +603,28 @@ export function App() {
       case 'home':
       default:
         return (
-          <main className="flex-1">
-            <HeroSection
-              activeCurrency={activeCurrency}
-              onOpenCustomPlanner={() => navigate('/custom-planner')}
-              onOpenInquiryModal={(tourTitle) => {
-                setInquiryTourTitle(tourTitle);
-                setInquiryModalOpen(true);
-              }}
-              onQuickFilter={handleQuickFilter}
-              onExploreTours={() => navigate('/tours')}
-            />
-
-            {/* TÜRSAB License & Trust Stats Bar */}
-            <TrustStatsBanner />
-
-            {/* WHY CHOOSE US - UNIQUE VALUE PROPOSITIONS & GUARANTEES */}
-            <WhyChooseUsSection
-              onOpenInquiry={() => {
-                setInquiryTourTitle('Custom Bespoke Private Journey Proposal');
-                setInquiryModalOpen(true);
-              }}
-              onOpenCustomPlanner={() => navigate('/custom-planner')}
-            />
-
-            {/* FEATURED SIGNATURE TOURS PREVIEW (Top 4 linking to /tours) */}
-            <section className="py-16 md:py-24 bg-stone-50 dark:bg-[#0A0E14] text-stone-900 dark:text-[#FDFCF8]">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                  <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-600/30 text-amber-700 dark:text-[#D4AF37] text-xs font-extrabold uppercase tracking-wider mb-3">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>100% Private Itineraries</span>
-                    </div>
-                    <h2 className="text-2xl sm:text-4xl font-bold font-serif-luxury text-stone-900 dark:text-white">
-                      Featured Signature Turkey Tours
-                    </h2>
-                    <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 font-light mt-1 max-w-2xl">
-                      Start with our most requested private circuits—each fully customizable with scholar historian guides, VIP Mercedes transfers, and boutique cave suites.
-                    </p>
-                  </div>
-
-                  <a
-                    href="/tours"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigate('/tours');
-                    }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-amber-400 text-stone-950 font-bold text-xs sm:text-sm shadow-md transition-all shrink-0"
-                  >
-                    <span>View All {tours.length} Signature Tours</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-                  {tours.slice(0, 4).map((tour) => (
-                    <TourCard
-                      key={tour.id}
-                      tour={tour}
-                      activeCurrency={activeCurrency}
-                      onSelectTour={handleSelectTour}
-                      onQuickInquiry={handleOpenInquiryForTour}
-                    />
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* EXPLORE DEDICATED PAGES DIRECTORY */}
-            <section className="py-16 md:py-24 bg-white dark:bg-stone-950 border-t border-stone-200 dark:border-stone-800">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                  <div>
-                    <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400 mb-2">
-                      <Award className="w-4 h-4" />
-                      <span>Plan Every Detail</span>
-                    </div>
-                    <h2 className="text-2xl sm:text-4xl font-bold font-serif-luxury text-stone-900 dark:text-white">
-                      Explore Our Dedicated Turkey Guides
-                    </h2>
-                    <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 font-light mt-1 max-w-2xl">
-                      Jump straight into our interactive map, Cappadocia balloon guide, hotel tiers, private experiences, verified reviews, or bespoke AI planner.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                  {DIRECTORY_CARDS.map((card) => {
-                    const Icon = card.icon;
-                    return (
-                      <a
-                        key={card.path}
-                        href={card.path}
-                        onClick={(e) => {
-                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                            e.preventDefault();
-                            navigate(card.path);
-                          }
-                        }}
-                        className="group bg-stone-50 dark:bg-stone-900/70 hover:bg-amber-50/60 dark:hover:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-amber-500/50 rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all"
-                      >
-                        <div className="space-y-3">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-                              {card.eyebrow}
-                            </span>
-                            <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-                              <Icon className="w-4 h-4" />
-                            </div>
-                          </div>
-                          <h3 className="text-lg font-bold font-serif-luxury text-stone-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
-                            {card.title}
-                          </h3>
-                          <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-                            {card.description}
-                          </p>
-                        </div>
-                        <div className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-300">
-                          <span>Explore Page</span>
-                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                        </div>
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-            </section>
-          </main>
+          <HomePage
+            tours={tours}
+            experiences={experiences}
+            activeCurrency={activeCurrency}
+            onNavigate={navigate}
+            onSelectTour={handleSelectTour}
+            onOpenInquiry={(title) => {
+              setInquiryTourTitle(title);
+              setInquiryModalOpen(true);
+            }}
+            onFilterDestination={(dest) => {
+              setSelectedDestFilter(dest);
+              setSelectedDurationFilter('All');
+              navigate('/tours');
+            }}
+          />
         );
     }
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 font-sans selection:bg-amber-500 selection:text-stone-950 flex flex-col">
+    <div className="min-h-screen bg-white text-stone-900 font-sans flex flex-col">
       {/* Traveler Account Dashboard Modal */}
       <TravelerDashboard
         isOpen={dashboardOpen}
@@ -900,29 +690,28 @@ export function App() {
         onClose={() => setConciergeModalOpen(false)}
       />
 
-      {/* Floating Bottom-Right Quick Action Widget */}
+      {/* Floating quick actions */}
       <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
         <a
           href="https://wa.me/905448362845?text=Hello%2C%20I%20am%20interested%20in%20a%20private%20tour%20with%20Signature%20Turkey%20Tours"
           target="_blank"
           rel="noopener noreferrer"
-          className="p-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full shadow-2xl hover:scale-105 transition-all flex items-center gap-2 group cursor-pointer border border-emerald-400/40"
-          title="WhatsApp Concierge (+90 544 836 28 45)"
+          className="w-12 h-12 bg-[#25D366] hover:bg-[#1fb757] text-white rounded-full shadow-lg flex items-center justify-center transition-colors"
+          title="WhatsApp us: +90 544 836 28 45"
+          aria-label="Chat with us on WhatsApp"
         >
-          <Phone className="w-5 h-5" />
-          <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 ease-in-out whitespace-nowrap text-xs font-bold pr-1">
-            WhatsApp Live Concierge
-          </span>
+          <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36A9.4 9.4 0 0 1 2.6 12.05C2.6 6.84 6.84 2.6 12.06 2.6c2.52 0 4.9.99 6.68 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.45 9.45m8.04-17.49A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.3l5.72-1.5a11.3 11.3 0 0 0 5.73 1.46c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02"/></svg>
         </a>
 
         <button
           type="button"
           id="floating-ai-concierge-btn"
           onClick={() => setConciergeModalOpen(true)}
-          className="px-4 py-3 bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-stone-950 font-bold rounded-full shadow-2xl hover:scale-105 transition-all flex items-center gap-2 text-xs cursor-pointer border border-amber-300"
+          aria-label="Ask Aylin, our AI travel concierge"
+          className="px-3.5 sm:px-4 h-11 bg-sage hover:bg-sage-dark text-white rounded-full shadow-lg flex items-center gap-2 text-[12px] font-semibold tracking-wide cursor-pointer transition-colors"
         >
-          <Sparkles className="w-4 h-4 text-stone-950" />
-          <span>Ask AI Concierge</span>
+          <MessageCircle className="w-4 h-4" />
+          <span className="hidden sm:inline">Ask Aylin</span>
         </button>
       </div>
     </div>

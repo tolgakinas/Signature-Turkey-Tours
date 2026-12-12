@@ -103,7 +103,7 @@ export const TravelGuideFaq: React.FC = () => {
                 <div className="bg-white dark:bg-stone-900/90 border border-stone-200 dark:border-stone-800 p-4 rounded-xl space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-stone-900 dark:text-white">{currentVisa.status}</span>
-                    <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-950/40 px-2 py-0.5 rounded border border-amber-800">
+                    <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
                       {currentVisa.duration}
                     </span>
                   </div>

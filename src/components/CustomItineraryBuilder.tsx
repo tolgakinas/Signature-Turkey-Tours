@@ -159,7 +159,7 @@ export const CustomItineraryBuilder: React.FC<CustomItineraryBuilderProps> = ({
         {/* Builder Layout: Input Form on Left, Generated Plan on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT: Parameters Form */}
-          <div className="lg:col-span-5 bg-stone-950/90 border border-stone-200 dark:border-stone-800 rounded-2xl p-6 shadow-xl space-y-6">
+          <div className="lg:col-span-5 bg-white border border-stone-200 dark:border-stone-800 rounded-2xl p-6 shadow-xl space-y-6">
             <form onSubmit={handleGenerateItinerary} className="space-y-5">
               {/* Destinations Multi-Select */}
               <div>
@@ -238,7 +238,7 @@ export const CustomItineraryBuilder: React.FC<CustomItineraryBuilderProps> = ({
                     className={`p-2 rounded-lg text-xs font-semibold text-center border transition-all cursor-pointer ${
                       travelStyle === 'classic'
                         ? 'border-amber-400 bg-amber-500/20 text-amber-700 dark:text-amber-300'
-                        : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-500 dark:text-stone-400 hover:text-white'
+                        : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-500 dark:text-stone-400 hover:text-stone-900'
                     }`}
                   >
                     <div className="font-bold">Classic</div>
@@ -251,7 +251,7 @@ export const CustomItineraryBuilder: React.FC<CustomItineraryBuilderProps> = ({
                     className={`p-2 rounded-lg text-xs font-semibold text-center border transition-all cursor-pointer ${
                       travelStyle === 'comfort'
                         ? 'border-amber-400 bg-amber-500/20 text-amber-700 dark:text-amber-300'
-                        : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-500 dark:text-stone-400 hover:text-white'
+                        : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-500 dark:text-stone-400 hover:text-stone-900'
                     }`}
                   >
                     <div className="font-bold">Comfort</div>
@@ -264,7 +264,7 @@ export const CustomItineraryBuilder: React.FC<CustomItineraryBuilderProps> = ({
                     className={`p-2 rounded-lg text-xs font-semibold text-center border transition-all cursor-pointer ${
                       travelStyle === 'luxury'
                         ? 'border-amber-400 bg-amber-500/20 text-amber-700 dark:text-amber-300'
-                        : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-500 dark:text-stone-400 hover:text-white'
+                        : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-500 dark:text-stone-400 hover:text-stone-900'
                     }`}
                   >
                     <div className="font-bold">Luxury Sultan</div>
@@ -373,7 +373,7 @@ export const CustomItineraryBuilder: React.FC<CustomItineraryBuilderProps> = ({
           </div>
 
           {/* RIGHT: Generated Itinerary Output Display */}
-          <div className="lg:col-span-7 bg-stone-950/90 border border-stone-200 dark:border-stone-800 rounded-2xl p-6 shadow-xl">
+          <div className="lg:col-span-7 bg-white border border-stone-200 dark:border-stone-800 rounded-2xl p-6 shadow-xl">
             {error && (
               <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-800/60 text-rose-300 text-xs mb-4">
                 {error}
@@ -419,7 +419,7 @@ export const CustomItineraryBuilder: React.FC<CustomItineraryBuilderProps> = ({
                     </span>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-bold font-serif-luxury text-amber-200">
+                  <h3 className="text-xl sm:text-2xl font-bold font-serif-luxury text-amber-700">
                     {generatedPlan.tourTitle}
                   </h3>
                   <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 mt-1 italic">
@@ -499,7 +499,7 @@ export const CustomItineraryBuilder: React.FC<CustomItineraryBuilderProps> = ({
                       </div>
 
                       {day.insiderTip && (
-                        <div className="text-[11px] text-amber-300/90 pt-1">
+                        <div className="text-[11px] text-amber-700 pt-1">
                           <strong>Tip:</strong> {day.insiderTip}
                         </div>
                       )}
@@ -512,7 +512,7 @@ export const CustomItineraryBuilder: React.FC<CustomItineraryBuilderProps> = ({
                   <button
                     type="button"
                     onClick={handleGenerateItinerary}
-                    className="flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400 hover:text-white px-3 py-2 rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 transition-colors"
+                    className="flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400 hover:text-stone-900 px-3 py-2 rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 transition-colors"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Regenerate Plan</span>

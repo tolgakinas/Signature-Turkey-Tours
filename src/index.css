@@ -1,37 +1,148 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/*
+ * Editorial light theme (single scheme).
+ * `dark:` utilities used across older components are disabled on purpose so the
+ * site always renders in the calm, light editorial palette.
+ */
+@custom-variant dark (&:where(.theme-dark-disabled, .theme-dark-disabled *));
+
+@theme {
+  /* Typography */
+  --font-sans: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Crimson Pro', 'Minion Pro', Georgia, serif;
+
+  /* Primary: Aegean sage-teal (replaces the old amber accent everywhere) */
+  --color-amber-50: #f1f5f4;
+  --color-amber-100: #e2eae8;
+  --color-amber-200: #c5d5d2;
+  --color-amber-300: #a3bcb8;
+  --color-amber-400: #77998f;
+  --color-amber-500: #4d726d;
+  --color-amber-600: #44655f;
+  --color-amber-700: #3a5753;
+  --color-amber-800: #2f4744;
+  --color-amber-900: #263936;
+  --color-amber-950: #172422;
+
+  /* Neutrals: warm parchment greys */
+  --color-stone-50: #f5f3ee;
+  --color-stone-100: #eeebe4;
+  --color-stone-200: #e2ded4;
+  --color-stone-300: #cbc6ba;
+  --color-stone-400: #a29e94;
+  --color-stone-500: #75716a;
+  --color-stone-600: #585550;
+  --color-stone-700: #44423e;
+  --color-stone-800: #343331;
+  --color-stone-900: #2a2927;
+  --color-stone-950: #1d1c1b;
+
+  /* Brand extras */
+  --color-sage: #4d726d;
+  --color-sage-dark: #3a5753;
+  --color-khaki: #c7c3ab;
+  --color-khaki-light: #dcd9c6;
+  --color-parchment: #f4f2ed;
+  --color-mist: #edf0f2;
+  --color-charcoal: #353535;
+  --color-azure: #0a74b8;
+  --color-azure-dark: #08629c;
+
+  /* Restrained, square-ish geometry */
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 5px;
+  --radius-2xl: 6px;
+  --radius-3xl: 8px;
+}
 
 @layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
   body {
-    @apply font-sans text-stone-900 bg-stone-50 dark:text-[#FDFCF8] dark:bg-[#0A0E14];
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    @apply bg-white text-stone-900;
+    font-family: var(--font-sans);
   }
-  
-  h1, h2, h3, .font-serif-luxury {
-    font-family: 'Playfair Display', Georgia, serif;
+
+  h1, h2, h3, h4, .font-serif-luxury, .font-display-royal {
+    font-family: var(--font-serif);
+    letter-spacing: -0.005em;
   }
-  
-  .font-display-royal {
-    font-family: 'Cinzel', serif;
+
+  /* Editorial headings are light, not heavy */
+  h1.font-serif-luxury, h2.font-serif-luxury, h3.font-serif-luxury,
+  .font-serif-luxury.font-bold, .font-serif-luxury.font-extrabold {
+    font-weight: 500;
+  }
+
+  ::selection {
+    background: #4d726d;
+    color: #fff;
   }
 }
 
-/* Custom subtle scrollbars for Bento dark theme */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/*
+ * Solid primary fills always carry white text (older components paired the
+ * amber fill with near-black text, which is low-contrast on sage).
+ */
+.bg-amber-400, .bg-amber-500, .bg-amber-600, .bg-amber-700,
+[class*="from-amber-4"], [class*="from-amber-5"] {
+  color: #fff;
 }
-::-webkit-scrollbar-track {
-  @apply bg-stone-50 dark:bg-[#0A0E14];
+:is(.bg-amber-400, .bg-amber-500, .bg-amber-600, [class*="from-amber-4"], [class*="from-amber-5"])
+  :is(.text-stone-950, .text-stone-900, .text-stone-800) {
+  color: inherit;
 }
-::-webkit-scrollbar-thumb {
-  @apply bg-stone-300 dark:bg-[#1E2632];
-  border-radius: 4px;
+[class*="from-amber-4"], [class*="from-amber-5"] {
+  background-image: none !important;
+  background-color: #4d726d;
 }
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-amber-500 dark:bg-[#D4AF37];
+[class*="from-amber-4"]:hover, [class*="from-amber-5"]:hover {
+  background-color: #3a5753;
 }
+
+/* Shared editorial building blocks */
+@layer components {
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500;
+  }
+  .btn-sage {
+    @apply inline-flex items-center justify-center gap-2 bg-sage px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-sage-dark rounded-[4px] cursor-pointer;
+  }
+  .btn-azure {
+    @apply inline-flex items-center justify-center gap-2 bg-azure px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-azure-dark rounded-[4px] cursor-pointer;
+  }
+  .btn-white {
+    @apply inline-flex items-center justify-center gap-2 bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-stone-900 transition-colors hover:bg-stone-100 rounded-[4px] cursor-pointer;
+  }
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 border border-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-white hover:text-stone-900 rounded-[4px] cursor-pointer;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-stone-900 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-stone-900 transition-colors hover:bg-stone-900 hover:text-white rounded-[4px] cursor-pointer;
+  }
+  .section-title {
+    @apply font-serif text-3xl sm:text-[2.15rem] leading-tight text-stone-900 font-normal;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+/* Subtle scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f5f3ee; }
+::-webkit-scrollbar-thumb { background: #cbc6ba; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #4d726d; }
+
+/* Hero slow zoom */
+@keyframes kenburns {
+  from { transform: scale(1.0); }
+  to { transform: scale(1.08); }
+}
+.animate-kenburns { animation: kenburns 9s ease-out forwards; }
 
 /* Prerendered agent-readable HTML (scripts/prerender.ts), shown until React mounts */
 #root > header,
@@ -42,8 +153,8 @@
   padding: 1rem 1.5rem;
   line-height: 1.6;
 }
-#root > main h1 { font-size: 2rem; font-weight: 700; margin: 1rem 0; }
-#root > main h2 { font-size: 1.4rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+#root > main h1 { font-size: 2rem; font-weight: 500; margin: 1rem 0; }
+#root > main h2 { font-size: 1.4rem; font-weight: 500; margin: 1.5rem 0 0.5rem; }
 #root > main h3 { font-weight: 600; margin-top: 1rem; }
 #root > main ul { list-style: disc; padding-left: 1.5rem; }
-#root a { color: #b45309; }
+#root > header a, #root > main a, #root > footer a { color: #3a5753; }

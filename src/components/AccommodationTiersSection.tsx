@@ -137,7 +137,7 @@ export const AccommodationTiersSection: React.FC = () => {
               <tr className="border-b border-stone-200 dark:border-stone-800 text-stone-500 dark:text-stone-400 font-semibold uppercase text-[11px]">
                 <th className="py-3 pr-4 w-1/4">Feature</th>
                 <th className="py-3 px-4 w-1/4 text-stone-800 dark:text-stone-200">Classic Tier</th>
-                <th className="py-3 px-4 w-1/4 text-amber-600 dark:text-amber-400 font-bold bg-amber-950/20 rounded-t">Comfort Tier (Recommended)</th>
+                <th className="py-3 px-4 w-1/4 text-amber-600 dark:text-amber-400 font-bold bg-amber-50 rounded-t">Comfort Tier (Recommended)</th>
                 <th className="py-3 pl-4 w-1/4 text-amber-700 dark:text-amber-300">Luxury Sultan Tier</th>
               </tr>
             </thead>
@@ -146,8 +146,8 @@ export const AccommodationTiersSection: React.FC = () => {
                 <tr key={idx} className="hover:bg-stone-50 dark:hover:bg-stone-900/50">
                   <td className="py-3 pr-4 font-bold text-stone-800 dark:text-stone-200">{row.name}</td>
                   <td className="py-3 px-4 text-stone-500 dark:text-stone-400">{row.classic}</td>
-                  <td className="py-3 px-4 text-stone-800 dark:text-stone-200 font-medium bg-amber-950/10">{row.comfort}</td>
-                  <td className="py-3 pl-4 text-amber-300/90">{row.luxury}</td>
+                  <td className="py-3 px-4 text-stone-800 dark:text-stone-200 font-medium bg-amber-50/60">{row.comfort}</td>
+                  <td className="py-3 pl-4 text-amber-700">{row.luxury}</td>
                 </tr>
               ))}
             </tbody>

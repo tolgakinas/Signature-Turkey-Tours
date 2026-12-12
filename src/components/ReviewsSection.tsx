@@ -67,7 +67,7 @@ export const ReviewsSection: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500 dark:bg-[#D4AF37]/15 border border-amber-600 dark:border-[#D4AF37]/30 text-amber-600 dark:text-[#D4AF37] text-xs font-extrabold uppercase tracking-wider mb-3">
-            <Star className="w-3.5 h-3.5 fill-[#D4AF37] text-amber-600 dark:text-[#D4AF37]" />
+            <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-600 dark:text-[#D4AF37]" />
             <span>5.0 / 5.0 Rating Across 450+ Private Journeys</span>
           </div>
 
@@ -117,7 +117,7 @@ export const ReviewsSection: React.FC = () => {
                 type="button"
                 id="open-submit-review-btn"
                 onClick={() => setIsSubmitModalOpen(true)}
-                className="px-4 py-2 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-[#c49f2e] text-stone-900 dark:text-[#0A0E14] font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-amber-600 text-stone-900 dark:text-[#0A0E14] font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Write a Review</span>
@@ -151,7 +151,7 @@ export const ReviewsSection: React.FC = () => {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1">
                     {[...Array(rev.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#D4AF37] text-amber-600 dark:text-[#D4AF37]" />
+                      <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-600 dark:text-[#D4AF37]" />
                     ))}
                   </div>
 
@@ -267,7 +267,7 @@ export const ReviewsSection: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsSubmitModalOpen(true)}
-            className="px-6 py-3 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-[#c49f2e] text-stone-900 dark:text-[#0A0E14] font-bold text-xs sm:text-sm shadow-md transition-all shrink-0 cursor-pointer flex items-center gap-2"
+            className="px-6 py-3 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-amber-600 text-stone-900 dark:text-[#0A0E14] font-bold text-xs sm:text-sm shadow-md transition-all shrink-0 cursor-pointer flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />
             <span>Submit Your Travel Story</span>

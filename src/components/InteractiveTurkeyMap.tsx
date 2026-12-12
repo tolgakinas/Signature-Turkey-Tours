@@ -494,7 +494,7 @@ export const InteractiveTurkeyMap: React.FC<InteractiveTurkeyMapProps> = ({
                   type="button"
                   onClick={() => setActiveGalleryIdx(0)}
                   className={`w-10 h-7 rounded-lg overflow-hidden border cursor-pointer shrink-0 ${
-                    activeGalleryIdx === 0 ? 'border-amber-600 dark:border-[#D4AF37] ring-1 ring-[#D4AF37]' : 'border-stone-200 dark:border-white/10 opacity-60'
+                    activeGalleryIdx === 0 ? 'border-amber-600 dark:border-[#D4AF37] ring-1 ring-amber-500' : 'border-stone-200 dark:border-white/10 opacity-60'
                   }`}
                 >
                   <img src={activePoi.image} alt="main" className="w-full h-full object-cover" />
@@ -505,7 +505,7 @@ export const InteractiveTurkeyMap: React.FC<InteractiveTurkeyMapProps> = ({
                     type="button"
                     onClick={() => setActiveGalleryIdx(gIdx + 1)}
                     className={`w-10 h-7 rounded-lg overflow-hidden border cursor-pointer shrink-0 ${
-                      activeGalleryIdx === gIdx + 1 ? 'border-amber-600 dark:border-[#D4AF37] ring-1 ring-[#D4AF37]' : 'border-stone-200 dark:border-white/10 opacity-60'
+                      activeGalleryIdx === gIdx + 1 ? 'border-amber-600 dark:border-[#D4AF37] ring-1 ring-amber-500' : 'border-stone-200 dark:border-white/10 opacity-60'
                     }`}
                   >
                     <img src={gImg} alt="thumb" className="w-full h-full object-cover" />
@@ -562,7 +562,7 @@ export const InteractiveTurkeyMap: React.FC<InteractiveTurkeyMapProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectDestination(activePoi.name.split(' ')[0])}
-                  className="flex-1 py-3 px-4 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-[#c49f2e] text-stone-900 dark:text-[#0A0E14] font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-md"
+                  className="flex-1 py-3 px-4 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-amber-600 text-stone-900 dark:text-[#0A0E14] font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-md"
                 >
                   <span>Filter Tours Visiting {activePoi.name.split(' ')[0]}</span>
                   <ChevronRight className="w-4 h-4" />

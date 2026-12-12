@@ -144,14 +144,14 @@ export const AIConciergeModal: React.FC<AIConciergeModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-full bg-stone-100 dark:bg-stone-800/80 hover:bg-stone-700 text-stone-500 dark:text-stone-400 hover:text-white transition-colors cursor-pointer"
+            className="p-2 rounded-full bg-stone-100 dark:bg-stone-800/80 hover:bg-stone-200 text-stone-500 dark:text-stone-400 hover:text-stone-900 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Chat History Area */}
-        <div className="flex-1 p-4 overflow-y-auto space-y-4 text-xs bg-stone-950/40">
+        <div className="flex-1 p-4 overflow-y-auto space-y-4 text-xs bg-stone-50">
           {messages.map((m) => {
             const isUser = m.sender === 'user';
             return (
@@ -210,7 +210,7 @@ export const AIConciergeModal: React.FC<AIConciergeModalProps> = ({
               key={idx}
               type="button"
               onClick={() => handleSendMessage(q)}
-              className="text-[11px] bg-stone-100 dark:bg-stone-800 hover:bg-stone-700 text-stone-600 dark:text-stone-300 px-2.5 py-1 rounded-md border border-stone-300 dark:border-stone-700 shrink-0 transition-colors"
+              className="text-[11px] bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 text-stone-600 dark:text-stone-300 px-2.5 py-1 rounded-md border border-stone-300 dark:border-stone-700 shrink-0 transition-colors"
             >
               {q}
             </button>

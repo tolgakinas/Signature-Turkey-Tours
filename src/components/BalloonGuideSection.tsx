@@ -54,7 +54,7 @@ export const BalloonGuideSection: React.FC<BalloonGuideSectionProps> = ({
   ];
 
   return (
-    <section id="balloons" className="py-16 md:py-24 bg-white dark:bg-stone-900 text-white relative overflow-hidden">
+    <section id="balloons" className="py-16 md:py-24 bg-white dark:bg-stone-900 text-stone-900 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
@@ -78,7 +78,7 @@ export const BalloonGuideSection: React.FC<BalloonGuideSectionProps> = ({
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeTab === 'timeline'
                   ? 'bg-amber-500 text-stone-950 shadow-md'
-                  : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-700'
+                  : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200'
               }`}
             >
               Sunrise Flight Timeline
@@ -89,7 +89,7 @@ export const BalloonGuideSection: React.FC<BalloonGuideSectionProps> = ({
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeTab === 'safety'
                   ? 'bg-amber-500 text-stone-950 shadow-md'
-                  : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-700'
+                  : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200'
               }`}
             >
               100% Weather Refund Guarantee
@@ -100,7 +100,7 @@ export const BalloonGuideSection: React.FC<BalloonGuideSectionProps> = ({
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeTab === 'baskets'
                   ? 'bg-amber-500 text-stone-950 shadow-md'
-                  : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-700'
+                  : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200'
               }`}
             >
               Basket Sizes & Options
@@ -115,7 +115,7 @@ export const BalloonGuideSection: React.FC<BalloonGuideSectionProps> = ({
               {balloonTimeline.map((item, idx) => (
                 <div
                   key={idx}
-                  className="bg-stone-950/80 border border-stone-200 dark:border-stone-800 p-4 rounded-xl flex items-start gap-4"
+                  className="bg-stone-50 border border-stone-200 dark:border-stone-800 p-4 rounded-xl flex items-start gap-4"
                 >
                   <div className="w-10 h-10 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-600 dark:text-amber-400 font-bold text-xs shrink-0 mt-0.5">
                     0{idx + 1}
@@ -213,7 +213,7 @@ export const BalloonGuideSection: React.FC<BalloonGuideSectionProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenInquiry('Cappadocia Comfort Basket Balloon')}
-                className="w-full mt-6 py-2 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-stone-700 text-stone-800 dark:text-stone-200 text-xs font-bold transition-colors cursor-pointer"
+                className="w-full mt-6 py-2 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 text-stone-800 dark:text-stone-200 text-xs font-bold transition-colors cursor-pointer"
               >
                 Inquire Comfort
               </button>
@@ -264,7 +264,7 @@ export const BalloonGuideSection: React.FC<BalloonGuideSectionProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenInquiry('Cappadocia Private VIP Balloon Charter')}
-                className="w-full mt-6 py-2 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-stone-700 text-stone-800 dark:text-stone-200 text-xs font-bold transition-colors cursor-pointer"
+                className="w-full mt-6 py-2 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 text-stone-800 dark:text-stone-200 text-xs font-bold transition-colors cursor-pointer"
               >
                 Inquire Private VIP
               </button>

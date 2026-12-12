@@ -73,7 +73,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
                   {tour.durationDays} Days / {tour.durationNights} Nights Private Tour
                 </span>
                 <div className="flex items-center gap-1 text-xs text-amber-600 dark:text-[#D4AF37]">
-                  <Star className="w-3.5 h-3.5 fill-[#D4AF37] text-amber-600 dark:text-[#D4AF37]" />
+                  <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-600 dark:text-[#D4AF37]" />
                   <span>{tour.ratings.score} ({tour.ratings.reviewCount} reviews)</span>
                 </div>
                 <span className="text-xs text-stone-500 dark:text-stone-400">&bull; 100% Tailor-Made & Flexible</span>
@@ -190,7 +190,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
                                 <div className="text-xs text-amber-600 dark:text-[#D4AF37] font-semibold uppercase tracking-wider">
                                   {day.location}
                                 </div>
-                                <h4 className="text-sm sm:text-base font-bold text-white">
+                                <h4 className="text-sm sm:text-base font-bold text-stone-900">
                                   {day.title}
                                 </h4>
                               </div>
@@ -243,7 +243,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
 
                               {/* Insider Tip if present */}
                               {day.insiderTip && (
-                                <div className="bg-amber-500 dark:bg-[#D4AF37]/10 border border-amber-600 dark:border-[#D4AF37]/30 text-amber-200 p-3 rounded-xl flex items-start gap-2 text-xs">
+                                <div className="bg-amber-50 border border-amber-200 text-amber-800 p-3 rounded-xl flex items-start gap-2 text-xs">
                                   <Sparkles className="w-4 h-4 text-amber-600 dark:text-[#D4AF37] shrink-0 mt-0.5" />
                                   <div>
                                     <span className="font-bold text-amber-600 dark:text-[#D4AF37]">Signature Insider Tip: </span>
@@ -332,7 +332,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
                       onClick={() => setSelectedTier('luxury')}
                       className={`p-4 rounded-2xl border-2 transition-all cursor-pointer ${
                         selectedTier === 'luxury'
-                          ? 'border-amber-500 bg-amber-950/40 text-white shadow-lg'
+                          ? 'border-amber-500 bg-amber-50 text-stone-900 shadow-lg'
                           : 'border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-[#0A0E14] hover:border-stone-200 dark:border-white/20'
                       }`}
                     >
@@ -445,7 +445,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
                     </div>
 
                     {discountPercentage > 0 && (
-                      <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold">
+                      <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/40 text-xs font-bold">
                         {discountPercentage}% Private Group Discount Applied!
                       </span>
                     )}
@@ -509,7 +509,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
                   onClose();
                   onOpenInquiry(tour.title, selectedTier, travelersCount);
                 }}
-                className="px-6 py-2.5 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-[#c49f2e] text-stone-900 dark:text-[#0A0E14] font-bold text-xs sm:text-sm shadow-lg transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-amber-600 text-stone-900 dark:text-[#0A0E14] font-bold text-xs sm:text-sm shadow-lg transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Request Tailored Quote (Free)</span>

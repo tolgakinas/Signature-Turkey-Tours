@@ -138,7 +138,7 @@ export const SubmitReviewModal: React.FC<SubmitReviewModalProps> = ({
         <div className="relative bg-stone-50 dark:bg-[#0A0E14] p-5 sm:p-6 border-b border-stone-200 dark:border-white/10 flex items-center justify-between">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-500 dark:bg-[#D4AF37]/15 border border-amber-600 dark:border-[#D4AF37]/30 text-amber-600 dark:text-[#D4AF37] text-[10px] font-extrabold uppercase tracking-wider mb-1">
-              <Star className="w-3 h-3 fill-[#D4AF37]" />
+              <Star className="w-3 h-3 fill-amber-500" />
               <span>Share Your Private Experience</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold font-serif-luxury text-stone-900 dark:text-white">
@@ -175,7 +175,7 @@ export const SubmitReviewModal: React.FC<SubmitReviewModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-6 py-3 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-[#c49f2e] text-stone-900 dark:text-[#0A0E14] font-bold text-xs shadow-lg transition-all"
+                  className="px-6 py-3 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-amber-600 text-stone-900 dark:text-[#0A0E14] font-bold text-xs shadow-lg transition-all"
                 >
                   Return to Reviews
                 </button>
@@ -214,7 +214,7 @@ export const SubmitReviewModal: React.FC<SubmitReviewModalProps> = ({
                       <Star
                         className={`w-7 h-7 transition-colors ${
                           (hoverRating || rating) >= star
-                            ? 'text-amber-600 dark:text-[#D4AF37] fill-[#D4AF37]'
+                            ? 'text-amber-600 dark:text-[#D4AF37] fill-amber-500'
                             : 'text-stone-600'
                         }`}
                       />
@@ -435,7 +435,7 @@ export const SubmitReviewModal: React.FC<SubmitReviewModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-[#c49f2e] text-stone-900 dark:text-[#0A0E14] font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                  className="w-full py-3.5 rounded-xl bg-amber-500 dark:bg-[#D4AF37] hover:bg-amber-600 text-stone-900 dark:text-[#0A0E14] font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <span>Publishing Review...</span>

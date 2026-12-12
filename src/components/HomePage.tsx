@@ -317,7 +317,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 ))}
                 <PortraitCard
                   title="Combine them your way"
-                  image={img('photo-1564166489229-dfb970a591bf', 800)}
+                  image={img('photo-1570799088236-903069fde316', 800)}
                   cta="Plan my route"
                   onClick={() => goTo('/custom-planner')}
                 />

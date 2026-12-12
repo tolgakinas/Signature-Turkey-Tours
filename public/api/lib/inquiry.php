@@ -32,6 +32,9 @@ if (!defined('STT_DATA_DIR')) {
 
 const STT_BUSINESS_EMAIL = 'concierge@signatureturkeytours.com';
 const STT_WHATSAPP = '+90 544 836 28 45';
+// Default recipient of new-inquiry alerts until stt-config.php sets admin_email
+// (same default as ADMIN_NOTIFICATION_EMAIL in server/email.ts).
+const STT_DEFAULT_ADMIN_EMAIL = 'tolgakinas@gmail.com';
 
 function stt_config(): array
 {
@@ -232,7 +235,7 @@ function stt_mail_send(string $to, string $subject, string $html, string $replyT
 function stt_send_inquiry_emails(array $inq): array
 {
     $cfg = stt_config();
-    $admin = !empty($cfg['admin_email']) ? $cfg['admin_email'] : STT_BUSINESS_EMAIL;
+    $admin = !empty($cfg['admin_email']) ? $cfg['admin_email'] : STT_DEFAULT_ADMIN_EMAIL;
     $from = !empty($cfg['from_email']) ? $cfg['from_email'] : 'Signature Turkey Tours <' . STT_BUSINESS_EMAIL . '>';
     $status = ['guestSent' => false, 'adminSent' => false, 'provider' => 'none'];
 

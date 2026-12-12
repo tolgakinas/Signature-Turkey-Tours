@@ -11,7 +11,7 @@ export const TOURS_DATA: TourPackage[] = [
     destinations: ['Istanbul', 'Cappadocia', 'Pamukkale', 'Hierapolis', 'Ephesus', 'Kusadasi', 'Sirince'],
     startingCity: 'Istanbul (IST / SAW)',
     endingCity: 'Istanbul / Izmir',
-    heroImage: 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1600&q=80', // Cappadocia balloons
+    heroImage: 'https://images.unsplash.com/photo-1623621534850-d325a1980c7e?auto=format&fit=crop&w=1600&q=80', // Hagia Sophia, Istanbul
     galleryImages: [
       'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=80', // Istanbul Hagia Sophia
@@ -240,7 +240,7 @@ export const TOURS_DATA: TourPackage[] = [
     destinations: ['Istanbul', 'Cappadocia', 'Antalya', 'Perge & Aspendos', 'Kas', 'Pamukkale', 'Ephesus', 'Sirince'],
     startingCity: 'Istanbul',
     endingCity: 'Istanbul',
-    heroImage: 'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=1600&q=80', // Turquoise Coast / Mediterranean
+    heroImage: 'https://images.unsplash.com/photo-1689130033348-1ebe2612a3d8?auto=format&fit=crop&w=1600&q=80', // Kas panorama, Turquoise Coast
     galleryImages: [
       'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=80',
@@ -520,7 +520,7 @@ export const TOURS_DATA: TourPackage[] = [
     destinations: ['Istanbul', 'Bosphorus Strait', 'Cappadocia', 'Goreme', 'Uchisar', 'Avanos'],
     startingCity: 'Istanbul',
     endingCity: 'Istanbul',
-    heroImage: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1600&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1623439844752-524658b16ce6?auto=format&fit=crop&w=1600&q=80', // Suleymaniye Mosque, Istanbul
     galleryImages: [
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1200&q=80',
@@ -684,7 +684,7 @@ export const TOURS_DATA: TourPackage[] = [
     destinations: ['Cappadocia', 'Goreme', 'Uchisar', 'Urgup', 'Avanos', 'Derinkuyu'],
     startingCity: 'Istanbul / Kayseri / Nevsehir',
     endingCity: 'Istanbul / Kayseri / Nevsehir',
-    heroImage: 'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1600&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1792173622608-d0b161c1fff8?auto=format&fit=crop&w=1600&q=80', // Balloons over Goreme, Cappadocia
     galleryImages: [
       'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1200&q=80',
     ],
@@ -776,7 +776,7 @@ export const TOURS_DATA: TourPackage[] = [
     destinations: ['Bodrum', 'Göcek Islands', 'Fethiye', 'Ölüdeniz Blue Lagoon', 'Kas', 'Kekova Sunken City'],
     startingCity: 'Bodrum / Dalaman',
     endingCity: 'Antalya / Dalaman',
-    heroImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1598114694861-ee40abbdf824?auto=format&fit=crop&w=1600&q=80', // Sailing boat off the Turquoise Coast
     galleryImages: [
       'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1570799088236-903069fde316?auto=format&fit=crop&w=1200&q=80',
@@ -948,7 +948,7 @@ export const TOURS_DATA: TourPackage[] = [
     destinations: ['Istanbul', 'Urla Wine Valley', 'Cappadocia', 'Gaziantep', 'Sanliurfa', 'Göbeklitepe (12,000-Year-Old Temple)'],
     startingCity: 'Istanbul',
     endingCity: 'Istanbul / Gaziantep',
-    heroImage: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1654346970959-efc9a1edbdc3?auto=format&fit=crop&w=1600&q=80', // Gobekli Tepe
     galleryImages: [
       'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=80',
@@ -1189,7 +1189,7 @@ export const TOURS_DATA: TourPackage[] = [
     ],
     startingCity: 'Istanbul',
     endingCity: 'Istanbul',
-    heroImage: 'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=1600&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1770122969341-8dbdcbacf305?auto=format&fit=crop&w=1600&q=80', // Pamukkale travertine terraces
     galleryImages: [
       'https://images.unsplash.com/photo-1582380625189-423697e32b92?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1666856097914-a5375130c0a7?auto=format&fit=crop&w=1200&q=80',

@@ -132,7 +132,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     >
       {/* Row 1: brand + contact */}
       <div className="border-b border-stone-200/70">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-[68px] lg:h-[84px] flex items-center justify-between gap-6">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-[68px] lg:h-[96px] flex items-center justify-between gap-6">
           <a
             href="/"
             onClick={(e) => go(e, '/')}
@@ -144,7 +144,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               alt="Signature Turkey Tours"
               width={900}
               height={435}
-              className="h-11 lg:h-[62px] w-auto object-contain"
+              className="h-12 lg:h-[74px] w-auto object-contain"
             />
           </a>
 

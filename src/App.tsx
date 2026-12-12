@@ -665,6 +665,39 @@ export function App() {
           </main>
         );
 
+      case 'not-found':
+        return (
+          <main className="flex-1">
+            <PageHeader
+              badge="Error 404"
+              title="Page Not Found"
+              subtitle="Sorry, this page does not exist. It may have been moved or the address may be mistyped."
+              breadcrumb="Page Not Found"
+              onNavigate={navigate}
+            />
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 flex flex-wrap gap-4">
+              <button
+                onClick={() => navigate('/')}
+                className="px-6 py-3 rounded-full bg-amber-700 text-white font-bold hover:bg-amber-800 transition-colors"
+              >
+                Back to Homepage
+              </button>
+              <button
+                onClick={() => navigate('/tours')}
+                className="px-6 py-3 rounded-full border border-stone-300 dark:border-stone-700 font-bold hover:border-amber-700 transition-colors"
+              >
+                Browse Private Tours
+              </button>
+              <button
+                onClick={() => navigate('/contact')}
+                className="px-6 py-3 rounded-full border border-stone-300 dark:border-stone-700 font-bold hover:border-amber-700 transition-colors"
+              >
+                Contact Our Concierge
+              </button>
+            </section>
+          </main>
+        );
+
       case 'home':
       default:
         return (

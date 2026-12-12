@@ -1050,7 +1050,12 @@ Design a 100% private Turkey itinerary tailored to your preferred regions, pace,
     };
   }
 
-  // ---- HOMEPAGE (default) ----
+  // ---- NOT FOUND (anything that is not the homepage) ----
+  if (normalized !== "/" && normalized !== "/index.html") {
+    return buildNotFoundPage();
+  }
+
+  // ---- HOMEPAGE ----
   const canonical = `${SITE_URL}/`;
   const title = "Signature Turkey Tours | Luxury Private Tours of Turkey";
   const description = BUSINESS_INFO.description;
@@ -1139,6 +1144,42 @@ ${FAQS_DATA.slice(0, 5)
 /**
  * Inject route-specific head tags, JSON-LD, and server-rendered body into index.html
  */
+/**
+ * 404 page for any path that is not a real page. Served with HTTP 404 by
+ * server.ts and, on static hosting, as dist/404.html via ErrorDocument.
+ */
+export function buildNotFoundPage(): RenderedPage {
+  const { nav, footer } = buildNavFooterHtml();
+  const title = "Page Not Found (404) | Signature Turkey Tours";
+  const description =
+    "The page you requested does not exist on Signature Turkey Tours. Browse our private Turkey tours or contact our concierge.";
+  const bodyHtml = `${nav}<main><h1>Page Not Found</h1><p>Sorry, this page does not exist (HTTP 404). It may have been moved or the address may be mistyped.</p><ul><li><a href="/">Homepage</a></li><li><a href="/tours">Signature Private Tours</a></li><li><a href="/destinations">Destinations</a></li><li><a href="/contact">Contact our concierge</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></main>${footer}`;
+  const markdown = `# Page Not Found
+
+This page does not exist on Signature Turkey Tours (HTTP 404).
+
+- [Homepage](${SITE_URL}/)
+- [Signature Private Tours](${SITE_URL}/tours)
+- [Destinations](${SITE_URL}/destinations)
+- [Contact](${SITE_URL}/contact)
+- [Sitemap](${SITE_URL}/sitemap.xml)
+`;
+  return {
+    title,
+    description,
+    canonical: `${SITE_URL}/404`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: title,
+      description,
+    },
+    bodyHtml,
+    markdown,
+    statusCode: 404,
+  };
+}
+
 export function injectPageIntoHtml(
   templateHtml: string,
   page: RenderedPage
@@ -1186,6 +1227,15 @@ export function injectPageIntoHtml(
       /<meta\s+property="og:url"[^>]*>/i,
       `<meta property="og:url" content="${safeCanonical}" />`
     );
+  }
+
+  // A 404 page must not be indexed or claim a canonical URL
+  if (page.statusCode === 404) {
+    html = html.replace(
+      /<link\s+rel="canonical"[^>]*>/i,
+      `<meta name="robots" content="noindex" />`
+    );
+    html = html.replace(/\s*<meta\s+property="og:url"[^>]*>/i, "");
   }
 
   // Replace or inject JSON-LD

@@ -1336,7 +1336,7 @@ Keep answers concise (2-4 paragraphs), warm, elegant, accurate, and helpful. Inc
 
       // 16: Serve clean Markdown when agent sends Accept: text/markdown (or ?format=markdown)
       if (wantsMarkdown(req)) {
-        res.status(200).setHeader("Content-Type", "text/markdown; charset=utf-8");
+        res.status(page.statusCode ?? 200).setHeader("Content-Type", "text/markdown; charset=utf-8");
         return res.send(page.markdown);
       }
 
@@ -1357,7 +1357,7 @@ Keep answers concise (2-4 paragraphs), warm, elegant, accurate, and helpful. Inc
       }
 
       const renderedHtml = injectPageIntoHtml(template, page);
-      res.status(200).setHeader("Content-Type", "text/html; charset=utf-8");
+      res.status(page.statusCode ?? 200).setHeader("Content-Type", "text/html; charset=utf-8");
       return res.send(renderedHtml);
     } catch (err) {
       if (vite && err instanceof Error) {
